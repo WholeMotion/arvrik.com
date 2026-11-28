@@ -57,8 +57,8 @@
       </div>
       <div>
         <div class="stacks"><div class="stack" aria-hidden="false" tabindex="0" role="region" aria-label="Sample screens for a creator">
-          <figure class="frame" style="--w:80%;--x:0%;--y:4%"><div class="frame-bar"><span class="label">Game Plan</span><span class="pill">Sample, made up</span></div><img src="https://arvrik.com/img/gameplan-cover.webp" srcset="https://arvrik.com/img/gameplan-cover-960.webp 960w, https://arvrik.com/img/gameplan-cover.webp 1880w" sizes="(min-width: 1024px) 46vw, 86vw" width="940" height="640" alt="Cover of a sample Game Plan for Sprout &amp; Soil, a made-up creator who teaches small-space vegetable gardening." fetchpriority="high"></figure>
-          <figure class="frame front small" style="--w:40%;--x:58%;--y:40%"><div class="frame-bar"><span class="label">Launch plan</span><span class="pill">Sample, made up</span></div><img src="https://arvrik.com/img/launch.webp" width="486" height="458" alt="Sample launch plan card for a made-up creator’s 5-week course: launch dates, doors open and close, and days posted." fetchpriority="low" loading="lazy" decoding="async"></figure>
+          <figure class="frame" style="--w:80%;--x:0%;--y:4%"><div class="frame-bar"><span class="label">Game Plan</span></div><img src="https://arvrik.com/img/gameplan-cover.webp" srcset="https://arvrik.com/img/gameplan-cover-960.webp 960w, https://arvrik.com/img/gameplan-cover.webp 1880w" sizes="(min-width: 1024px) 46vw, 86vw" width="940" height="640" alt="Cover of a sample Game Plan for Sprout &amp; Soil, a made-up creator who teaches small-space vegetable gardening." fetchpriority="high"></figure>
+          <figure class="frame front small" style="--w:40%;--x:53%;--y:54%"><div class="frame-bar"><span class="label">Launch plan</span></div><img src="https://arvrik.com/img/launch.webp" width="486" height="458" alt="Sample launch plan card for a made-up creator’s 5-week course: launch dates, doors open and close, and days posted." fetchpriority="low" loading="lazy" decoding="async"></figure>
         </div></div>
         <p class="cap">Sample screens for a made-up creator, Sprout &amp; Soil.</p>
       </div>
@@ -69,16 +69,20 @@
     <div class="wrap viewer">
       <div>
         <h2 id="plan-h">What the free Game Plan contains. <span class="q">Yours to keep, either way.</span></h2>
-        <div class="tabs" role="tablist" aria-label="Sample Game Plan pages">
+        <div class="tabs" id="plan-tabs" role="tablist" aria-label="Sample Game Plan pages">
           <button type="button" role="tab" id="t-asks" aria-controls="p-asks" aria-selected="true"><span class="label">Page 1</span>What your audience asks for<small>The questions and requests that keep coming up, from your comments, messages and posts.</small></button>
           <button type="button" role="tab" id="t-ideas" aria-controls="p-ideas" aria-selected="false" tabindex="-1"><span class="label">Page 3</span>Three product ideas<small>How to test demand first, before anything is built.</small></button>
           <button type="button" role="tab" id="t-launch" aria-controls="p-launch" aria-selected="false" tabindex="-1"><span class="label">If you go ahead</span>A launch plan<small>Fourteen days of posts, planned in advance.</small></button>
         </div>
       </div>
-      <div class="pages">
-        <div role="tabpanel" id="p-asks" aria-labelledby="t-asks"><figure class="frame"><div class="frame-bar"><span class="label">Game Plan · page 1</span><span class="pill">Sample, made up</span></div><img src="https://arvrik.com/img/gameplan-asks.webp" width="860" height="608" alt="Sample Game Plan page: what a made-up creator’s audience keeps asking, ranked by how often each question comes up." loading="lazy" decoding="async"></figure></div>
-        <div role="tabpanel" id="p-ideas" aria-labelledby="t-ideas" hidden><figure class="frame"><div class="frame-bar"><span class="label">Game Plan · page 3</span><span class="pill">Sample, made up</span></div><img src="https://arvrik.com/img/gameplan-ideas.webp" width="860" height="294" alt="Sample Game Plan page: three products a made-up creator’s audience would buy, starting with a 5-week balcony gardening course." loading="lazy" decoding="async"></figure></div>
-        <div role="tabpanel" id="p-launch" aria-labelledby="t-launch" hidden><figure class="frame"><div class="frame-bar"><span class="label">Launch plan · 14 days</span><span class="pill">Sample, made up</span></div><img src="https://arvrik.com/img/launch-days.webp" width="1084" height="279" alt="Sample 14-day launch plan for a made-up creator: days 1 to 3 warm-up, days 4 to 9 value, days 10 to 14 open cart." loading="lazy" decoding="async"></figure></div>
+      <div>
+        <div class="pages" id="plan-pages" tabindex="0" role="region" aria-label="The sample plan pages">
+          <div role="tabpanel" id="p-asks" aria-labelledby="t-asks"><figure class="frame"><div class="frame-bar"><span class="label">Game Plan · page 1</span></div><img src="https://arvrik.com/img/gameplan-asks.webp" width="860" height="608" alt="Sample Game Plan page: what a made-up creator’s audience keeps asking, ranked by how often each question comes up." loading="lazy" decoding="async"></figure></div>
+          <div role="tabpanel" id="p-ideas" aria-labelledby="t-ideas" hidden><figure class="frame"><div class="frame-bar"><span class="label">Game Plan · page 3</span></div><img src="https://arvrik.com/img/gameplan-ideas.webp" width="860" height="629" alt="Sample Game Plan page: three products a made-up creator’s audience would buy, a course, a guide and a coaching session, each with a suggested price." loading="lazy" decoding="async"></figure></div>
+          <div role="tabpanel" id="p-launch" aria-labelledby="t-launch" hidden style="--bg:var(--ground)"><figure class="frame"><div class="frame-bar"><span class="label">Launch plan · 14 days</span></div><img src="https://arvrik.com/img/launch.webp" width="486" height="458" alt="Sample launch plan card for a made-up creator’s 5-week course: launch dates, doors open and close, and days posted." loading="lazy" decoding="async"></figure></div>
+        </div>
+        <div class="pnav" data-pnav="plan-tabs"><p class="count" aria-hidden="true">1 / 3</p><span><button type="button" data-step="-1" aria-label="Previous page"></button><button type="button" class="nx" data-step="1" aria-label="Next page"></button></span></div>
+        <p class="cap">Designed in the creator’s own brand, as your plan would be in yours.</p>
       </div>
     </div>
   </section>
@@ -89,11 +93,11 @@
         <h2 id="build-h">Everything between your audience and a sale.</h2>
         <p class="lead"><strong>Small audiences welcome.</strong> You need people who listen to you and keep asking the same questions. That is where a good product starts.</p>
       </div>
-      <div class="quad">
-        <div><h3>The product</h3><p>A course, a program or a community, shaped around what your audience already asks you for.</p></div>
-        <div><h3>The offer</h3><p>What it includes, what it costs and why it is worth it, written in your voice.</p></div>
-        <div><h3>The funnel</h3><p>The page, the checkout and the follow-up that take someone from interested to enrolled.</p></div>
-        <div><h3>The launch content</h3><p>The posts, emails and videos that announce it, made by us and approved by you.</p></div>
+      <div class="quad four">
+        <div><span class="label">01</span><h3>The product</h3><p>A course, a program or a community, shaped around what your audience already asks you for.</p></div>
+        <div><span class="label">02</span><h3>The offer</h3><p>What it includes, what it costs and why it is worth it, written in your voice.</p></div>
+        <div><span class="label">03</span><h3>The funnel</h3><p>The page, the checkout and the follow-up that take someone from interested to enrolled.</p></div>
+        <div><span class="label">04</span><h3>The launch content</h3><p>The posts, emails and videos that announce it, made by us and approved by you.</p></div>
       </div>
     </div>
   </section>
@@ -104,21 +108,21 @@
       <ol class="steps four">
         <li><h3>Find</h3><p>We learn what your audience asks for and where they already listen, and test demand before building.</p></li>
         <li><h3>Build</h3><p>We build the product, the offer and the funnel. You review it and add what only you can.</p></li>
-        <li><h3>Launch</h3><p>We make the launch content and you approve every piece. Any ads run on your own account.</p></li>
+        <li><h3>Launch</h3><p>We make the launch content and you approve every piece. Any ads run on your ad account.</p></li>
         <li><h3>Run</h3><p>We follow up, track every sale after refunds and fees, and keep improving what sells.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="sec" id="deal" aria-labelledby="deal-h">
-    <div class="wrap split al-top">
+    <div class="wrap split">
       <div>
         <h2 id="deal-h">The deal. <span class="q">We are paid from sales, so we only do well when you do.</span></h2>
         <dl class="ledger" style="margin-top:32px">
           <div><dt>Our share</dt><dd><strong>We keep 30% of new sales</strong>, after refunds and fees.</dd></div>
           <div><dt>Fees</dt><dd>No setup fee, no monthly fee. You pay nothing up front.</dd></div>
           <div><dt>Ads</dt><dd>You pay for any ads, on your own ad account.</dd></div>
-          <div><dt>What stays yours</dt><dd>Your existing ads and sponsor income stay yours.</dd></div>
+          <div><dt>What stays yours</dt><dd>Your existing ads and sponsor income.</dd></div>
         </dl>
       </div>
       <figure class="slip">
@@ -137,24 +141,23 @@
   <section class="sec band" id="your-yes" aria-labelledby="yes-h">
     <div class="wrap yes">
       <figure class="approve" data-approve data-at="0">
-          <figcaption class="sr">A sample win-back message for a made-up studio, waiting for the owner’s approval.</figcaption>
+          <figcaption class="sr">A sample launch post, waiting for the creator’s approval.</figcaption>
           <div class="card">
-            <div class="frame-bar"><span class="label">Win-back · 1 of 32</span><span class="pill">Sample, made up</span></div>
+            <div class="frame-bar"><span class="label">Launch post · day 4 of 14</span></div>
             <div class="q">
-              <div class="who"><div><b>Ray K.</b><small>Tried one class in November, never bought</small></div><div class="chips-row"><span class="chip-s">Email yes</span><span class="chip-s">Text yes</span></div></div>
-              <p class="msg">Hi Ray, thanks for trying a class in November. Your second class is on us this week if you’d like it. Book with code NSY-TRIAL.</p>
+              <div class="who"><div><b>Sprout &amp; Soil</b><small>Instagram carousel, value week</small></div><div class="chips-row"><span class="chip-s">Your voice</span><span class="chip-s">No ad spend</span></div></div>
+              <p class="msg">Three things I wish I knew before my first balcony tomato. Swipe for the pot size, the soil and the one hour of sun that matters. The full course opens December 9.</p>
               <div class="acts" aria-hidden="true"><span class="fake ok">Approve</span><span class="fake">Edit</span></div>
             </div>
-            <div class="state"><span class="waiting">Checked by Lucas. Waiting for your yes.</span><span class="done-chip">Approved by you</span><span class="sent">Sent</span></div>
+            <div class="state"><span class="waiting">Checked by Sam. Waiting for your yes.</span><span class="done-chip">Approved by you</span><span class="sent">Posted</span><button class="pause" type="button" aria-pressed="false" hidden>Pause animation</button></div>
           </div>
-          <button class="pause" type="button" aria-pressed="false" hidden>Pause animation</button>
         </figure>
       <div>
-        <h2 id="yes-h">Nothing goes out without your yes. <span class="q">One of us checks it first. Then it waits for you.</span></h2>
+        <h2 id="yes-h">Nothing goes out without your yes. <span class="q">Every post, email and ad waits for you.</span></h2>
         <ul class="promises">
             <li>Your accounts stay yours. You add us as a partner.</li>
-            <li>Your own card stays on your own ad account. We never pay for your ads.</li>
-            <li>Texts go only to people who agreed to hear from you.</li>
+            <li>Any ads run on your ad account, with your card. We never pay for your ads.</li>
+            <li>Texts go only to people who agreed to hear from you, and so do emails.</li>
             <li>You can remove our access any time.</li>
           </ul>
       </div>
@@ -163,7 +166,7 @@
 
   <section class="sec" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-grid">
-      <div><h2 id="faq-h">Questions from creators.</h2></div>
+      <div class="faq-side"><h2 id="faq-h">Questions from creators.</h2><p>Still unsure? Email <a href="mailto:hello@arvrik.com">hello@arvrik.com</a> and Lucas or Sam answers.</p></div>
       <div class="faq"><details><summary>How big does my audience need to be?</summary><p>There is no minimum. A small audience that trusts you is a fine place to start. The Game Plan includes a way to test demand before anything is built.</p></details><details><summary>What counts toward the 30%?</summary><p>New sales of the product we build and launch with you, after refunds and fees. Your existing ads and sponsor income stay yours.</p></details><details><summary>Is there a setup fee or a monthly fee?</summary><p>No. No setup fee, no monthly fee. We keep 30% of new sales and you keep 70%.</p></details><details><summary>What do I need to do?</summary><p>Be yourself in front of your audience. You approve the plan, add the parts only you can, and say yes or no before anything goes out.</p></details><details><summary>Can I stop?</summary><p>Yes. The written terms we agree before any work starts set out how ending works.</p></details></div>
     </div>
   </section>
@@ -184,6 +187,8 @@
     <div>
       <a class="mark" href="https://arvrik.com/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#EDEFEC"/><path d="M8 23.5L14.5 8.5l6.5 15M10.8 17.5h7.4" stroke="#13212B" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.6" cy="23.2" r="2.6" fill="#D9774B"/></svg>Arvrik</a>
       <p>Growth for creators and local businesses, paid from what comes in. Run by Lucas and Sam in Southern Maine. A Halvorn company.</p>
+      <p class="mail"><a href="mailto:hello@arvrik.com">hello@arvrik.com</a></p>
+      <p class="mail"><a href="mailto:hello@arvrik.com">hello@arvrik.com</a></p>
     </div>
     <nav aria-label="Pages">
       <h2>Pages</h2>
@@ -191,10 +196,10 @@
     </nav>
     <nav aria-label="Start">
       <h2>Start</h2>
-      <ul><li><a href="https://arvrik.com/start/?track=creator">Free Game Plan</a></li><li><a href="https://arvrik.com/start/?track=business">Free Leak Audit</a></li><li><a href="https://arvrik.com/start/">Talk to Lucas</a></li></ul>
+      <ul><li><a href="https://arvrik.com/start/?track=creator">Free Game Plan</a></li><li><a href="https://arvrik.com/start/?track=business">Free Leak Audit</a></li><li><a href="https://arvrik.com/start/">Talk to Lucas or Sam</a></li></ul>
     </nav>
     <div class="base">
-      <span>Arvrik is a business name of Halvorn LLC. A Halvorn company. We make no promises about income or results.</span>
+      <span>Arvrik is a business name of Halvorn LLC. We make no promises about income or results.</span>
       <nav class="legal" aria-label="Legal"><a href="https://arvrik.com/privacy.html#privacy">Privacy</a> · <a href="https://arvrik.com/privacy.html#terms">Terms</a></nav>
     </div>
   </div>
