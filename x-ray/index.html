@@ -53,43 +53,10 @@
         <h1 id="x-h">Your free Growth X-Ray: a diagnosis of where customers slip away.</h1>
         <p class="lead">Tell us about your business. Within 24 hours Lucas or Sam emails you the diagnosis: what we found and the three changes we’d recommend first.</p>
       </div>
-      <form class="card-form" data-xray novalidate aria-labelledby="x-h">
-        <fieldset>
-          <legend>Your business</legend>
-          <div class="fields">
-            <label class="f wide">Type of business<select name="type" required aria-required="true"><option value="">Choose one</option><option value="gyms">Gyms and studios</option><option value="wellness">Wellness and beauty</option><option value="dental">Dental and health</option><option value="trades">Home services and trades</option><option value="professional">Professional services</option><option value="restaurants">Restaurants</option><option value="stores">Online stores</option><option value="creators">Creators and coaches</option><option value="influencers">Influencers</option><option value="schools">Schools and classes</option><option value="hospitality">Hospitality</option><option value="auto">Auto and local shops</option><option value="multi">Several locations</option></select></label>
-            <label class="f">Business name<input name="business" maxlength="80" autocomplete="organization" required aria-required="true"></label>
-            <label class="f">City or town<input name="city" maxlength="60" autocomplete="address-level2" required aria-required="true"></label>
-            <label class="f wide">Google Business Profile link <span class="opt">(optional)</span><input name="gbp" maxlength="300" inputmode="url" placeholder="maps.app.goo.gl/…"></label>
-            <label class="f">Website <span class="opt">(optional)</span><input name="website" maxlength="300" inputmode="url" autocomplete="url" placeholder="yoursite.com"></label>
-            <label class="f">Instagram or Facebook <span class="opt">(optional)</span><input name="social" maxlength="300" placeholder="@handle or link"></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>You</legend>
-          <div class="fields">
-            <label class="f">First name<input name="first" maxlength="40" autocomplete="given-name" required aria-required="true"></label>
-            <label class="f">Email<input name="email" type="email" maxlength="254" autocomplete="email" required aria-required="true"></label>
-            <label class="f">Mobile <span class="opt">(optional)</span><input name="mobile" type="tel" maxlength="30" autocomplete="tel"></label>
-          </div>
-        </fieldset>
-        <fieldset class="consent">
-          <legend class="sr">How we may contact you about your X-Ray</legend>
-          <label class="check"><input type="checkbox" name="consent_email" value="yes" required aria-required="true"><span>Email me about my X-Ray<small>Needed: your X-Ray arrives by email.</small></span></label>
-          <label class="check"><input type="checkbox" name="consent_sms" value="yes"><span>Text me about my X-Ray<small>Only messages about your X-Ray, at most 3 texts. Reply STOP to stop at any time, or HELP for help. Message and data rates may apply. Not needed to get your X-Ray.</small></span></label>
-        </fieldset>
-        <label class="hp" aria-hidden="true">Leave this empty<input name="website2" tabindex="-1" autocomplete="off"></label>
-        <div class="nav"><button class="btn" type="submit">Get your free diagnosis</button></div>
-        <div class="form-end">
-          <p class="err" id="xray-err" role="alert" hidden></p>
-          <div class="done" role="status" tabindex="-1" hidden>
-            <span class="tick" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <h2 data-done-title>Your Growth X-Ray is on its way.</h2>
-            <p class="ok" data-done-text>We’ll email you within 24 hours.</p>
-          </div>
-          <p class="privacy">We use these details only to make your X-Ray and to contact you about it in the ways you tick above. We never sell them or add you to a mailing list. Google Analytics, which never sees what you type here, only counts visits. <a href="https://arvrik.com/privacy.html#xray">Privacy and terms</a>. Prefer email? <a href="mailto:hello@arvrik.com">hello@arvrik.com</a></p>
-        </div>
-      </form>
+      <div class="card-form ghl-form">
+        <iframe src="https://api.leadconnectorhq.com/widget/form/6Ru69PNFR6PKNexCziol" id="inline-6Ru69PNFR6PKNexCziol" title="Growth X-Ray request" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Growth X-Ray request" data-layout-iframe-id="inline-6Ru69PNFR6PKNexCziol" data-form-id="6Ru69PNFR6PKNexCziol"></iframe>
+        <p class="privacy">We use these details only to make your X-Ray and to contact you about it in the ways you tick above. We never sell them or add you to a mailing list. Google Analytics, which never sees what you type here, only counts visits. <a href="https://arvrik.com/privacy.html#xray">Privacy and terms</a>. Prefer email? <a href="mailto:hello@arvrik.com">hello@arvrik.com</a></p>
+      </div>
       <div class="side-more">
         <dl class="items gets">
           <div><dt>What we look at</dt><dd>Your Google profile, website, social pages and reviews: the public side of your business.</dd></div>
@@ -125,8 +92,8 @@
     </div>
   </div>
 </footer>
-<script src="https://arvrik.com/xray-form.js" defer></script>
 <script src="https://arvrik.com/site.js" defer></script>
 <script src="https://arvrik.com/kit/family.js" defer></script>
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 </body>
 </html>
