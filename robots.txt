@@ -1,3 +1,5 @@
 User-agent: *
+Disallow: /preview-new/
 Allow: /
+
 Sitemap: https://arvrik.com/sitemap.xml
