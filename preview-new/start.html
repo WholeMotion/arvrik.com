@@ -517,7 +517,7 @@ dialog.founding form { margin-top: 14px; }
     var about = [C.choices[v.go], v.trade, v.town, v.help, v.mobile, consent].filter(Boolean).join(' · ');
     var lines = [C.kind, 'Track: ' + C.track, 'Name: ' + v.business, 'Contact: ' + v.name, 'Business: ' + v.business, 'Trade: ' + v.trade,
       'Town: ' + v.town, 'Cell: ' + v.mobile, 'Email: ' + v.email, 'Website: ' + (v.website || 'none given'), 'Helps most: ' + (v.help || 'none given'),
-      consent, 'Chose: ' + C.choices[v.go], 'Page: ' + v.page, 'Link: ' + (link(v.website) || 'none given'), 'About: ' + about];
+      consent, 'Chose: ' + C.choices[v.go], 'Go: ' + (v.go === 'trial' ? 'trial' : 'call'), 'Page: ' + v.page, 'Link: ' + (link(v.website) || 'none given'), 'About: ' + about];
     return { name: (C.prefix + v.business).slice(0, 80), email: v.email, phone: v.mobile, wants_to_test: false, details: lines.join('\n').slice(0, 800) };
   }
   function finish(v, already) {
