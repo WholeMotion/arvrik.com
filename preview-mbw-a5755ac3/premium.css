@@ -2,8 +2,8 @@
    same pages, layout, words and colours. Brief: premium/BRIEF.md. Everything here is safe to remove: the site underneath
    still works without it. */
 :root {
-  --pm-terracotta: #9a4a23;        /* the logo's orange, deepened so linen text on it passes AA (5.5:1) */
-  --pm-terracotta-deep: #843d1b;
+  --pm-sage: #587331;              /* the logo's sage green, deepened so linen text on it passes AA (4.8:1). Lucas, Dec 19: highlights are the sage, not the orange */
+  --pm-sage-deep: #4a6228;
   --pm-leaf: #709040;              /* the logo's green, for small accents */
   --pm-out: cubic-bezier(0.16, 1, 0.3, 1);      /* entrances */
   --pm-inout: cubic-bezier(0.65, 0, 0.35, 1);   /* moves */
@@ -19,13 +19,15 @@ body.pm-flow section.bg-secondary\/60, body.pm-flow section.bg-secondary\/50, bo
 body.pm-flow section.bg-muted\/40, body.pm-flow section.bg-muted\/50, body.pm-flow section.bg-muted { background-color: color-mix(in oklab, var(--muted) 50%, transparent); }
 [data-flow-spiral] { z-index: -1 !important; }
 
-/* Main buttons take the logo's terracotta; they are also bigger (6. Clean-up). */
-a.bg-primary, button.bg-primary { background-color: var(--pm-terracotta); color: #f6f1eb; padding: 1.15rem 2.25rem; font-size: 12.5px; letter-spacing: 0.2em; }
-a.bg-primary:hover, button.bg-primary:hover { background-color: var(--pm-terracotta-deep); box-shadow: 0 14px 34px -18px var(--pm-terracotta); }
+/* Main buttons take the logo's sage green; they are also bigger (6. Clean-up). */
+a.bg-primary, button.bg-primary { background-color: var(--pm-sage); color: #f6f1eb; padding: 1.15rem 2.25rem; font-size: 12.5px; letter-spacing: 0.2em; }
+a.bg-primary:hover, button.bg-primary:hover { background-color: var(--pm-sage-deep); box-shadow: 0 14px 34px -18px var(--pm-sage); }
 header a.bg-primary { padding: 0.85rem 1.5rem; font-size: 11.5px; }
 a.border.border-primary\/25.inline-flex, a.inline-flex.border-primary\/25 { padding: 1.15rem 2.25rem; font-size: 12.5px; letter-spacing: 0.2em; }
-/* On the dark gift band the light button stays light; its text takes the terracotta. */
-section.bg-primary a.bg-background, .bg-foreground a.bg-background { color: var(--pm-terracotta-deep); }
+/* The phone's bottom bar is narrow (it leaves room for the chat bubble): its two buttons stay on one line. */
+div.fixed.bottom-0 a.inline-flex { padding: 0.9rem 0.6rem; font-size: 11px; letter-spacing: 0.16em; white-space: nowrap; }
+/* On the dark gift band the light button stays light; its text takes the sage. */
+section.bg-primary a.bg-background, .bg-foreground a.bg-background { color: var(--pm-sage-deep); }
 /* Small accents in the logo's green: eyebrow labels, link hovers, focus rings. */
 .text-sage-deep { color: #526a2c; }                 /* the logo's green, deep enough to read at 10px (5.6:1 on linen) */
 /* The base site's grey text sits just under the readable line (about 4.1:1). A touch darker reads clearly (6:1). */
@@ -90,16 +92,11 @@ header.sticky { view-transition-name: pm-header; }
 .pm-hero .pm-photo img.pm-next.pm-on { opacity: 1; }
 .pm-pause { position: absolute; right: 10px; top: 10px; z-index: 3; font: 500 10px/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #f6f1eb; background: rgba(40, 34, 28, 0.55); border: 0; border-radius: 2px; padding: 9px 12px; cursor: pointer; }
 .pm-pause:focus-visible { outline: 2px solid #f6f1eb; outline-offset: 2px; }
-/* The particle logo overlaps the photo's lower left corner, like a seal, and stands in front of it. */
-.pm-logo { position: absolute; z-index: 2; left: -30%; bottom: -11%; width: 58%; aspect-ratio: 1; pointer-events: none; }
-.pm-logo img { filter: drop-shadow(0 10px 24px rgba(64, 58, 52, 0.14)); border-radius: 50%; }
-@media (max-width: 1023px) { .pm-logo { left: auto; right: 4%; bottom: -9%; width: 34%; } }
 /* Layers shift a few pixels with the cursor (the script sets --pm-x and --pm-y between -1 and 1). */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .pm-hero .pm-l1 { transform: translate3d(calc(var(--pm-x, 0) * -6px), calc(var(--pm-y, 0) * -4px), 0); }
   .pm-hero .pm-l2 { transform: translate3d(calc(var(--pm-x, 0) * 10px), calc(var(--pm-y, 0) * 7px), 0); }
-  .pm-hero .pm-l3 { transform: translate3d(calc(var(--pm-x, 0) * 22px), calc(var(--pm-y, 0) * 15px), 0); }
-  .pm-hero .pm-l1, .pm-hero .pm-l2, .pm-hero .pm-l3 { will-change: transform; }
+  .pm-hero .pm-l1, .pm-hero .pm-l2 { will-change: transform; }
 }
 /* The hero arrives in steps, with a held beat on the headline (laptops only; phones show it at once to stay fast). */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
