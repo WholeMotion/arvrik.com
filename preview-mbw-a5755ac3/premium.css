@@ -1,0 +1,116 @@
+/* Maine Bodyworks premium layer (Atelier, Dec 19 2026). Loads AFTER the site's own stylesheet and only refines it:
+   same pages, layout, words and colours. Brief: premium/BRIEF.md. Everything here is safe to remove: the site underneath
+   still works without it. */
+:root {
+  --pm-terracotta: #9a4a23;        /* the logo's orange, deepened so linen text on it passes AA (5.5:1) */
+  --pm-terracotta-deep: #843d1b;
+  --pm-leaf: #709040;              /* the logo's green, for small accents */
+  --pm-out: cubic-bezier(0.16, 1, 0.3, 1);      /* entrances */
+  --pm-inout: cubic-bezier(0.65, 0, 0.35, 1);   /* moves */
+  --pm-enter: 420ms; --pm-exit: 336ms;          /* exits are 20% shorter than entrances */
+}
+
+/* ---------- 3. Look and colour ---------- */
+/* The flowing background sits behind the page; the page's own ground becomes see-through so it shows. */
+body { background: #f6f1eb; }
+body.pm-flow > div.bg-background, body.pm-flow #root > div.bg-background, body.pm-flow .min-h-screen.bg-background { background-color: transparent; }
+body.pm-flow section.bg-card\/60, body.pm-flow section.bg-card\/50 { background-color: color-mix(in oklab, var(--card) 46%, transparent); }
+body.pm-flow section.bg-secondary\/60, body.pm-flow section.bg-secondary\/50, body.pm-flow section.bg-secondary { background-color: color-mix(in oklab, var(--secondary) 52%, transparent); }
+body.pm-flow section.bg-muted\/40, body.pm-flow section.bg-muted\/50, body.pm-flow section.bg-muted { background-color: color-mix(in oklab, var(--muted) 50%, transparent); }
+[data-flow-spiral] { z-index: -1 !important; }
+
+/* Main buttons take the logo's terracotta; they are also bigger (6. Clean-up). */
+a.bg-primary, button.bg-primary { background-color: var(--pm-terracotta); color: #f6f1eb; padding: 1.15rem 2.25rem; font-size: 12.5px; letter-spacing: 0.2em; }
+a.bg-primary:hover, button.bg-primary:hover { background-color: var(--pm-terracotta-deep); box-shadow: 0 14px 34px -18px var(--pm-terracotta); }
+header a.bg-primary { padding: 0.85rem 1.5rem; font-size: 11.5px; }
+a.border.border-primary\/25.inline-flex, a.inline-flex.border-primary\/25 { padding: 1.15rem 2.25rem; font-size: 12.5px; letter-spacing: 0.2em; }
+/* On the dark gift band the light button stays light; its text takes the terracotta. */
+section.bg-primary a.bg-background, .bg-foreground a.bg-background { color: var(--pm-terracotta-deep); }
+/* Small accents in the logo's green: eyebrow labels, link hovers, focus rings. */
+.text-sage-deep { color: #526a2c; }                 /* the logo's green, deep enough to read at 10px (5.6:1 on linen) */
+/* The base site's grey text sits just under the readable line (about 4.1:1). A touch darker reads clearly (6:1). */
+:root { --muted-foreground: oklch(47% 0.018 67.4); }
+/* Small links get a taller tap area without moving anything. */
+footer a { display: inline-flex; align-items: center; min-height: 28px; min-width: 28px; }
+main a[href^="tel:"]:not(.inline-flex), main a[href^="mailto:"]:not(.inline-flex) { padding-block: 6px; }
+a:hover.hover\:text-sage-deep { color: var(--pm-leaf); }
+
+/* ---------- 6. Clean-up ---------- */
+/* The short line in front of eyebrow labels, and the rule lines between sections, are not needed. */
+p > span.h-px.w-8 { display: none; }
+main section.border-y, main section.border-b, main section.border-t { border-color: transparent; }
+/* An eyebrow that only repeats its headline is removed (the script marks it). */
+.pm-dup { display: none !important; }
+/* Room to breathe: more space around sections, looser lines. */
+@media (min-width: 1024px) {
+  main section > .mx-auto.py-16, main section.mx-auto.py-16, main section > div.lg\:py-24, main section.lg\:py-24 { padding-top: 7rem; padding-bottom: 7rem; }
+}
+main p.leading-relaxed { line-height: 1.8; }
+main .text-\[15px\] { line-height: 1.95; }
+main h2.font-serif { line-height: 1.18; }
+/* The front desk photo (its chalkboard shows 2018 names and offers) is left out everywhere (Lucas, Dec 19). */
+button:has(> img[src*="website-studio-02-front-desk"]), figure:has(img[src*="website-studio-02-front-desk"]) { display: none !important; }
+
+/* ---------- 5. Motion rules ---------- */
+/* Buttons give a little when pressed. Nothing bounces. */
+a.inline-flex, button { transition-timing-function: var(--pm-out); }
+a.inline-flex:active, button:active:not([aria-label*="Enlarge"]) { transform: scale(0.97); transition: transform 90ms var(--pm-out); }
+/* The phone menu opens in about 150 ms and closes a little faster; it grows from the menu button. */
+div.fixed.inset-0.z-40 { transition: opacity 150ms var(--pm-out), transform 150ms var(--pm-out), clip-path 150ms var(--pm-out) !important; transform-origin: calc(100% - 40px) 40px; clip-path: circle(140% at calc(100% - 40px) 40px); }
+div.fixed.inset-0.z-40.opacity-0 { transition-duration: 120ms !important; transform: scale(0.95); clip-path: circle(0% at calc(100% - 40px) 40px); }
+/* "Read more": opens with ease-out, closes 20% sooner; the plus sign turns and softens while it changes. */
+div.grid.transition-\[grid-template-rows\] { transition: grid-template-rows var(--pm-enter) var(--pm-out) !important; }
+div.grid.grid-rows-\[0fr\].transition-\[grid-template-rows\] { transition-duration: var(--pm-exit) !important; }
+button[aria-expanded] > span[aria-hidden="true"] { display: inline-block; transition: transform var(--pm-enter) var(--pm-out), filter 180ms var(--pm-out); }
+button[aria-expanded="true"] > span[aria-hidden="true"] { transform: rotate(45deg); }
+button[aria-expanded]:active > span[aria-hidden="true"] { filter: blur(1.5px); }
+/* Sections arrive with ease-out; the site's own "reveal" keeps its distance but uses our curve. */
+.reveal { transition: opacity 0.9s var(--pm-out), transform 0.9s var(--pm-out); }
+/* Photos are uncovered by a mask instead of fading (the script adds the classes; without it photos simply show). */
+.pm-mask { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--pm-out); }
+.pm-mask.pm-in { clip-path: inset(0 0 0 0); }
+/* List rows follow one another 30 ms apart. */
+.pm-row { opacity: 0; transform: translateY(10px); transition: opacity 0.6s var(--pm-out), transform 0.6s var(--pm-out); transition-delay: calc(var(--pm-i, 0) * 30ms); }
+.pm-row.pm-in { opacity: 1; transform: none; }
+/* A short pulse confirms success (for example after a message is sent). */
+@keyframes pm-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--pm-leaf) 55%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+.pm-ok { animation: pm-pulse 0.7s var(--pm-out) 1; border-radius: 4px; }
+/* Pages change with a short overlap of old and new; the top bar and logo stay put as one shared object. */
+@view-transition { navigation: auto; }
+header.sticky { view-transition-name: pm-header; }
+::view-transition-old(root) { animation: 200ms var(--pm-out) both pm-vt-out; }
+::view-transition-new(root) { animation: 250ms var(--pm-out) both pm-vt-in; }
+@keyframes pm-vt-out { to { opacity: 0; } }
+@keyframes pm-vt-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- 4. Hero ---------- */
+.pm-hero { position: relative; }
+.pm-hero .pm-photo { position: relative; }
+.pm-hero .pm-photo img.pm-next { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2s var(--pm-inout); border-radius: inherit; }
+.pm-hero .pm-photo img.pm-next.pm-on { opacity: 1; }
+.pm-pause { position: absolute; right: 10px; top: 10px; z-index: 3; font: 500 10px/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #f6f1eb; background: rgba(40, 34, 28, 0.55); border: 0; border-radius: 2px; padding: 9px 12px; cursor: pointer; }
+.pm-pause:focus-visible { outline: 2px solid #f6f1eb; outline-offset: 2px; }
+/* The particle logo overlaps the photo's lower left corner, like a seal, and stands in front of it. */
+.pm-logo { position: absolute; z-index: 2; left: -30%; bottom: -11%; width: 58%; aspect-ratio: 1; pointer-events: none; }
+.pm-logo img { filter: drop-shadow(0 10px 24px rgba(64, 58, 52, 0.14)); border-radius: 50%; }
+@media (max-width: 1023px) { .pm-logo { left: auto; right: 4%; bottom: -9%; width: 34%; } }
+/* Layers shift a few pixels with the cursor (the script sets --pm-x and --pm-y between -1 and 1). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pm-hero .pm-l1 { transform: translate3d(calc(var(--pm-x, 0) * -6px), calc(var(--pm-y, 0) * -4px), 0); }
+  .pm-hero .pm-l2 { transform: translate3d(calc(var(--pm-x, 0) * 10px), calc(var(--pm-y, 0) * 7px), 0); }
+  .pm-hero .pm-l3 { transform: translate3d(calc(var(--pm-x, 0) * 22px), calc(var(--pm-y, 0) * 15px), 0); }
+  .pm-hero .pm-l1, .pm-hero .pm-l2, .pm-hero .pm-l3 { will-change: transform; }
+}
+/* The hero arrives in steps, with a held beat on the headline (laptops only; phones show it at once to stay fast). */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pm-stagger .pm-s { opacity: 0; transform: translateY(14px); }
+  .pm-stagger .pm-s.pm-h1 { transform: none; clip-path: inset(0 0 100% 0); opacity: 1; }
+  .pm-stagger.pm-go .pm-s { opacity: 1; transform: none; clip-path: inset(-10% 0 -10% 0); transition: opacity 0.8s var(--pm-out), transform 0.8s var(--pm-out), clip-path 1s var(--pm-out); transition-delay: var(--pm-d, 0ms); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-mask, .pm-row { clip-path: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .pm-pause { display: none; }
+  a.inline-flex:active, button:active { transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
