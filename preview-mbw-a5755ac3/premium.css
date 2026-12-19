@@ -14,9 +14,9 @@
 /* The flowing background sits behind the page; the page's own ground becomes see-through so it shows. */
 body { background: #f6f1eb; }
 body.pm-flow > div.bg-background, body.pm-flow #root > div.bg-background, body.pm-flow .min-h-screen.bg-background { background-color: transparent; }
-body.pm-flow section.bg-card\/60, body.pm-flow section.bg-card\/50 { background-color: color-mix(in oklab, var(--card) 46%, transparent); }
-body.pm-flow section.bg-secondary\/60, body.pm-flow section.bg-secondary\/50, body.pm-flow section.bg-secondary { background-color: color-mix(in oklab, var(--secondary) 52%, transparent); }
-body.pm-flow section.bg-muted\/40, body.pm-flow section.bg-muted\/50, body.pm-flow section.bg-muted { background-color: color-mix(in oklab, var(--muted) 50%, transparent); }
+body.pm-flow section.bg-card\/60, body.pm-flow section.bg-card\/50 { background-color: color-mix(in oklab, var(--card) 24%, transparent); }
+body.pm-flow section.bg-secondary\/60, body.pm-flow section.bg-secondary\/50, body.pm-flow section.bg-secondary { background-color: color-mix(in oklab, var(--secondary) 28%, transparent); }
+body.pm-flow section.bg-muted\/40, body.pm-flow section.bg-muted\/50, body.pm-flow section.bg-muted { background-color: color-mix(in oklab, var(--muted) 26%, transparent); }
 [data-flow-spiral] { z-index: -1 !important; }
 
 /* Main buttons take the logo's sage green; they are also bigger (6. Clean-up). */
@@ -29,9 +29,9 @@ div.fixed.bottom-0 a.inline-flex { padding: 0.9rem 0.6rem; font-size: 11px; lett
 /* On the dark gift band the light button stays light; its text takes the sage. */
 section.bg-primary a.bg-background, .bg-foreground a.bg-background { color: var(--pm-sage-deep); }
 /* Small accents in the logo's green: eyebrow labels, link hovers, focus rings. */
-.text-sage-deep { color: #526a2c; }                 /* the logo's green, deep enough to read at 10px (5.6:1 on linen) */
+.text-sage-deep { color: #3a4c1d; }                 /* the logo's green, deep enough to read at 10px on the strongest part of the flowing background */
 /* The base site's grey text sits just under the readable line (about 4.1:1). A touch darker reads clearly (6:1). */
-:root { --muted-foreground: oklch(47% 0.018 67.4); }
+:root { --muted-foreground: oklch(40% 0.018 67.4); }
 /* Small links get a taller tap area without moving anything. */
 footer a { display: inline-flex; align-items: center; min-height: 28px; min-width: 28px; }
 main a[href^="tel:"]:not(.inline-flex), main a[href^="mailto:"]:not(.inline-flex) { padding-block: 6px; }

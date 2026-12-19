@@ -118,7 +118,7 @@
     if ($('[data-flow-spiral]') || !window.AtelierFlowSpiral) return;
     var d = document.createElement('div');
     d.setAttribute('data-flow-spiral', ''); d.setAttribute('data-base', '#f6f1eb'); d.setAttribute('data-color-a', '#778643'); d.setAttribute('data-color-b', '#e2915a');
-    d.setAttribute('data-speed', '1.3'); d.setAttribute('data-twist', '1.9'); d.setAttribute('data-strength', wide ? '0.62' : '0.5');
+    d.setAttribute('data-speed', '1.3'); d.setAttribute('data-twist', '1.9'); d.setAttribute('data-strength', wide ? '1' : '0.9'); // full strength, as in the demo Lucas approved (Dec 19: "not so dull and faded")
     document.body.appendChild(d); document.body.classList.add('pm-flow'); window.AtelierFlowSpiral();
   }
   /* 4. Hero: slow dissolve between rooms, layers that shift with the cursor, a staggered arrival. */
