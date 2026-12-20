@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className+=' orb-live'</script>
 <!-- PRIVATE PREVIEW of the arvrik.com rebuild. noindex; the live site is unchanged. -->
 <meta name="robots" content="noindex, nofollow">
 <title>Guides for contractors and trades · Arvrik</title>
@@ -282,10 +283,8 @@ background: conic-gradient(from 20deg, #9fcdee, #f4a8ca 22%, #fbd764 44%, #fff0b
 .mo { scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: no-preference) {
 @view-transition { navigation: auto; }
-.roam, .orbit .sphere { view-transition-name: orb; }
 .top { view-transition-name: top; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; }
-::view-transition-group(orb) { animation-duration: 0.8s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
 .mo .pic__stage { transform: perspective(1100px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform 0.6s var(--ease); }
 @media print { .roam, .cur { display: none; } }
@@ -394,6 +393,21 @@ box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba
 .intro__n::after { content: counter(n, decimal-leading-zero); }
 @property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
 @keyframes intro-count { from { --n: 0; } to { --n: 100; } }
+.orb-live .sphere__clip { opacity: 0 !important; }
+.is-live .sphere__clip { opacity: 0; filter: blur(10px); transition: opacity 0.8s ease, filter 0.8s ease !important; } 
+.sphere__gl { transition: opacity 0.9s ease !important; }
+.roam .sphere::after { content: none !important; }
+.roam--calm .sphere { animation: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+.roam:not(.roam--calm) .sphere { animation: orb-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both !important; }
+@keyframes orb-in { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: none; } }
+}
+.from { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -16px 0 30px; }
+.from b { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 18px 9px; border-radius: 999px; background: linear-gradient(100deg, #9fcdee, #f4a8ca 52%, #fbd764); color: var(--ink); font: 400 clamp(20px, 4.6vw, 28px)/1 var(--font); letter-spacing: -0.01em; text-transform: uppercase; }
+.from b small { font-size: 0.56em; letter-spacing: 0.04em; font-weight: 700; }
+.from span { color: var(--ink-2); font-size: 16px; }
+@media (min-width: 900px) { .from { margin: -40px 0 40px; } }
+.from--page { margin-top: 0; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arvrik.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://arvrik.com/guides.html"}]}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N94S21WL5H');addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-N94S21WL5H';document.head.appendChild(s)})})</script>
@@ -419,12 +433,13 @@ w.arvrikLive = function (f) { fb = f; if (dead) f(); }; // the clip's script han
 function fail() {
 if (dead) return;
 dead = 1; live = run = 0;
+root.classList.remove('orb-live'); // the still picture (and its clip) take over
 el.classList.remove('is-live');
 hero.classList.remove('is-orb', 'is-grab');
 if (cv) setTimeout(function () { cv.remove(); }, 700);
 if (fb) fb();
 }
-if (!el || !mq || mq.matches) { dead = 1; return; }
+if (!el || !mq || mq.matches) { dead = 1; root.classList.remove('orb-live'); return; }
 if (mq.addEventListener) mq.addEventListener('change', fail);
 var VS = 'attribute vec3 p;uniform mediump mat3 R;uniform float T;uniform vec4 A,B,G;varying vec3 vN,vQ;varying float vI,vD;' +
 'float W(vec3 q){vec3 s=q+.25*sin(q.zxy*2.4+T*vec3(.13,.17,.11));' +
@@ -483,10 +498,8 @@ var x = gl && gl.getExtension('WEBGL_debug_renderer_info'); // no graphics chip:
 if (!gl || (!sw && /swiftshader|llvmpipe|software/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) return fail();
 cv.addEventListener('webglcontextlost', fail);
 } catch (e) { return fail(); }
-(w.requestIdleCallback || setTimeout)(function wait() {
-if (root.classList.contains('intro-on') || performance.now() < 1500) return setTimeout(wait, 150);
-init();
-}, { timeout: 2000 });
+if (root.classList.contains('intro-on')) root.classList.remove('orb-live'); else root.classList.add('orb-live');
+(function wait() { if (root.classList.contains('intro-on')) return setTimeout(wait, 100); init(); })();
 }
 function init() {
 if (dead) return;
@@ -511,7 +524,7 @@ function tune(i, best) {
 if (dead) return;
 var t0 = performance.now();
 draw();
-if (!i) return setTimeout(tune, 150, 1, best); // the first frame carries the start-up cost
+if (!i) return setTimeout(tune, 60, 1, best); // the first frame carries the start-up cost
 gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
 best = Math.min(best, performance.now() - t0);
 if (i < 3) return setTimeout(tune, 20, i + 1, best);
@@ -596,7 +609,7 @@ root.addEventListener('pointerleave', function () { hover = 0; });
 w.addEventListener('resize', function () { if (live) size(); });
 d.addEventListener('visibilitychange', go);
 if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; go(); }).observe(el);
-if (d.readyState === 'complete') pre(); else w.addEventListener('load', function () { setTimeout(pre); });
+pre(); // at once: this script sits right after the sphere, so the check runs before the first paint
 })();
 </script><main id="main">
 <section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Guides</li></ol></nav><h1 class="display"><span>Guides for</span><span>the trades.</span></h1><p class="lead">Five short guides you can act on today, with the phone you already own and nothing to buy.</p></div></section>
@@ -633,7 +646,7 @@ $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); },
 clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; }, ease = function (t) { return t * t * (3 - 2 * t); };
 var W = w.innerWidth, H = w.innerHeight, sy = w.scrollY || 0, vel = 0, lastY = sy, lastT = 0, mx = -1, my = -1;
 /* 1. The travelling sphere */
-var sp = $('.orbit .sphere'), home = $('.sphere-home'), roam = $('.roam'), stops = [], cur = null, D = 0, isHome = !!sp, closeEl = $('.close--home');
+var sp = $('.orbit .sphere'), home = $('.sphere-home'), roam = $('.roam'), stops = [], cur = null, D = 0, isHome = !!home, closeEl = $('.close--home'); // on the home page the sphere may already be in .roam (build.mjs: sphereJoin)
 function place(y, x, yv, dia, o) { stops.push([y, x, yv, dia / D, o === undefined ? 1 : o]); }
 function plan() {
 W = w.innerWidth; H = w.innerHeight; var u = Math.min(W, H), wide = W >= 900, docH = root.scrollHeight, top = function (el) { return el.getBoundingClientRect().top + (w.scrollY || 0); };
@@ -678,10 +691,14 @@ a = stops[i]; b = stops[i + 1] || a; t = b === a ? 0 : ease(clamp((y - a[0]) / M
 var ay = a[2] - (isHome && i === 0 ? y : 0), by = b[2] - (isHome && i === 0 ? y : 0);
 return [a[1] + (b[1] - a[1]) * t, ay + (by - ay) * t, a[3] + (b[3] - a[3]) * t, a[4] + (b[4] - a[4]) * t];
 }
-function startRoam() {
+function startRoam(late) {
 if (isHome) {
-if (!home) return; roam = d.createElement('div'); roam.className = 'roam'; roam.setAttribute('aria-hidden', 'true');
+if (roam) { // already there since the hero was read: take it over from where it stands, so it glides to its place and never jumps
+plan(); cur = want(sy); if (roam.__p) { cur[0] = roam.__p[0]; cur[1] = roam.__p[1] - sy; } move(); root.classList.add('mo-roam');
+} else {
+if (!sp) return; roam = d.createElement('div'); roam.className = 'roam' + (late ? ' roam--calm' : ''); roam.setAttribute('aria-hidden', 'true'); // after the opening it is already on screen: no second entrance
 d.body.insertBefore(roam, d.body.firstChild); plan(); cur = want(sy); move(); roam.appendChild(sp); root.classList.add('mo-roam');
+}
 } else if (roam) { plan(); cur = want(sy); root.classList.add('mo-roam'); } else return;
 halo = d.createElement('div'); halo.className = 'halo'; halo.setAttribute('aria-hidden', 'true'); halo.innerHTML = '<i></i><i></i>';
 roam.parentNode.insertBefore(halo, roam.nextSibling); hp = [cur[0], cur[1]];
@@ -793,7 +810,7 @@ if (closeOn) { var p = clamp((sy - closeTop + H * 0.04) / (H * 1.05), 0, 1); if 
 }
 function boot() {
 root.classList.add('mo'); arrive(); measureClose(); measureBits(); w.addEventListener('resize', function () { measureClose(); measureBits(); }); w.addEventListener('load', function () { measureClose(); measureBits(); });
-(function wait() { if (root.classList.contains('intro-on') || (isHome && performance.now() < 1700)) return setTimeout(wait, 120); startRoam(); })();
+if (!root.classList.contains('intro-on')) startRoam(0); else (function wait() { if (root.classList.contains('intro-on') || performance.now() < 1900) return setTimeout(wait, 120); startRoam(1); })();
 requestAnimationFrame(frame);
 }
 if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
