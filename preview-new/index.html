@@ -427,6 +427,8 @@ background: linear-gradient(var(--ash), var(--ash)) 0 0 / 100% var(--line) no-re
 .gallery__bar { position: relative; display: flex; align-items: center; height: min(5.56 * var(--q), 20px); padding-left: min(2.78 * var(--q), 10px); border-bottom: var(--hair); }
 .gallery__bar::before { content: ""; width: min(9.2 * var(--q), 33px); height: min(1.67 * var(--q), 6px); background: linear-gradient(90deg, var(--ash) 0 19%, transparent 19% 40.5%, var(--ash) 40.5% 59.5%, transparent 59.5% 81%, var(--ash) 81%); }
 .gallery__bar i { position: absolute; left: calc(30 * var(--q)); width: calc(40 * var(--q)); top: 50%; height: min(1.67 * var(--q), 6px); transform: translateY(-50%); background: var(--parchment); }
+.gallery__bar b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0 min(2.2 * var(--q), 8px); background: var(--parchment); font: 400 min(2.9 * var(--q), 10.5px)/min(4 * var(--q), 14px) var(--font); letter-spacing: 0.01em; white-space: nowrap; } 
+.gallery__site--real .gallery__shot img { aspect-ratio: 1200 / 805; object-fit: cover; object-position: 50% 0; }
 .gallery__nav { display: flex; align-items: center; justify-content: space-between; padding: min(2.78 * var(--q), 10px) min(3.9 * var(--q), 14px); font-size: min(3.6 * var(--q), 13px); line-height: 1.2; white-space: nowrap; }
 .gallery__nav i { width: min(25 * var(--q), 90px); height: min(0.56 * var(--q), 2px); background: linear-gradient(90deg, var(--ink) 0 24%, transparent 24% 38%, var(--ink) 38% 62%, transparent 62% 76%, var(--ink) 76%); }
 .gallery__shot { position: relative; }
@@ -679,7 +681,6 @@ background: linear-gradient(rgba(29, 29, 29, 0.06), rgba(29, 29, 29, 0.06)) 0 0 
 .hero { position: relative; }
 .hero__scroll { display: none; }
 @media (min-width: 1000px) and (min-height: 620px) {
-.hero .display .line:nth-child(1) { translate: -11% 0; } .hero .display .line:nth-child(2) { translate: 13% 0; } .hero .display .line:nth-child(3) { translate: -6% 0; }
 .hero__scroll { display: inline-flex; align-items: center; gap: 8px; position: absolute; left: var(--pad); bottom: 30px; margin: 0; } 
 .hero__scroll svg { width: 9px; height: 11px; }
 }
@@ -709,11 +710,11 @@ box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba
 @keyframes intro-count { from { --n: 0; } to { --n: 100; } }
 .orb-live .sphere__clip { opacity: 0 !important; }
 .is-live .sphere__clip { opacity: 0; filter: blur(10px); transition: opacity 0.8s ease, filter 0.8s ease !important; } 
-.sphere__gl { transition: opacity 0.9s ease !important; }
-.roam .sphere::after { content: none !important; }
+.sphere__gl { transition: opacity 0.4s ease !important; } 
+.roam:not(.roam--intro) .sphere::after { content: none !important; } 
 .roam--calm .sphere { animation: none !important; }
 @media (prefers-reduced-motion: no-preference) {
-.roam:not(.roam--calm) .sphere { animation: orb-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both !important; }
+.roam:not(.roam--calm):not(.roam--intro) .sphere { animation: orb-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both !important; }
 @keyframes orb-in { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: none; } }
 }
 .from { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -16px 0 30px; }
@@ -782,7 +783,7 @@ box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba
   </div>
   <div class="actions"><a class="btn btn--solid" href="https://api.leadconnectorhq.com/widget/booking/wMbs5WKUtmR2TenAD4WJ">Book a 30-minute call</a><a class="btn" href="start.html">Start my free 2 weeks</a></div>
   <p class="label terms">Free for 2 weeks · No contract · Live in 72 hours</p>
-</div><p class="label hero__scroll" aria-hidden="true">Scroll <svg viewBox="0 0 10 12" focusable="false"><path d="M5 1v9.500M1.200 6.800 5 10.600l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></svg></p></section><script>(function(){var d=document,r=d.documentElement,h=d.querySelector('.sphere-home'),s=d.querySelector('.orbit .sphere');if(!h||!s||r.classList.contains('intro-on')||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var b=h.getBoundingClientRect(),m=d.createElement('div');m.className='roam';m.setAttribute('aria-hidden','true');m.style.setProperty('--orb',b.width+'px');m.__p=[b.left+b.width/2,b.top+b.height/2];m.style.transform='translate3d('+m.__p[0]+'px,'+m.__p[1]+'px,0)';d.body.insertBefore(m,d.body.firstChild);m.appendChild(s);})();</script>
+</div><p class="label hero__scroll" aria-hidden="true">Scroll <svg viewBox="0 0 10 12" focusable="false"><path d="M5 1v9.500M1.200 6.800 5 10.600l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></svg></p></section><script>(function(){var d=document,r=d.documentElement,h=d.querySelector('.sphere-home'),s=d.querySelector('.orbit .sphere');if(!h||!s||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var b=h.getBoundingClientRect(),m=d.createElement('div');m.className=r.classList.contains('intro-on')?'roam roam--intro':'roam';m.setAttribute('aria-hidden','true');m.style.setProperty('--orb',b.width+'px');m.__p=[b.left+b.width/2,b.top+b.height/2];m.style.transform='translate3d('+m.__p[0]+'px,'+m.__p[1]+'px,0)';d.body.insertBefore(m,d.body.firstChild);m.appendChild(s);})();</script>
 <script>(function () {
 var d = document, w = window, root = d.documentElement, el = d.querySelector('.hero .sphere, .roam .sphere'), hero = (el && el.closest('.hero')) || root, // every page: the hero's sphere on the home page, the roaming one elsewhere
 sw = /[?&]sphere=(hq|sw)/.exec(location.search), hq = sw && sw[1] === 'hq', // checks: sw allows WebGL with no graphics chip, hq also skips the speed test
@@ -859,8 +860,8 @@ var x = gl && gl.getExtension('WEBGL_debug_renderer_info'); // no graphics chip:
 if (!gl || (!sw && /swiftshader|llvmpipe|software/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) return fail();
 cv.addEventListener('webglcontextlost', fail);
 } catch (e) { return fail(); }
-if (root.classList.contains('intro-on')) root.classList.remove('orb-live'); else root.classList.add('orb-live');
-(function wait() { if (root.classList.contains('intro-on')) return setTimeout(wait, 100); init(); })();
+root.classList.add('orb-live');
+init();
 }
 function init() {
 if (dead) return;
@@ -974,7 +975,7 @@ pre(); // at once: this script sits right after the sphere, so the check runs be
 })();
 </script>
 <script>(function(){var v=document.querySelector('.sphere__video');if(!v||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;var s=v.closest('.sphere');function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}function off(){s.classList.remove('is-video');}function go(){v.addEventListener('playing',function(){s.classList.add('is-video');});v.addEventListener('error',off);[].forEach.call(v.querySelectorAll('source'),function(e){e.src=e.getAttribute('data-src');});v.lastElementChild.addEventListener('error',off);v.load();play();if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting)play();else v.pause();}).observe(v);}if(window.arvrikLive)arvrikLive(go);else if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
-<script>(function(){var h=document.documentElement,o=document.querySelector('.orbit'),s=o&&o.querySelector('.sphere'),l=document.querySelector('.logo svg'),E=['pointerdown','keydown','wheel','touchstart','scroll'],m,t;if(!h.classList.contains('intro-on'))return;function place(){var r=m.lastChild.getBoundingClientRect(),c=o.getBoundingClientRect(),y=h.style;y.setProperty('--intro-x',(r.left+0.02496*r.width-c.left)+'px');y.setProperty('--intro-y',(r.top+0.08242*r.width-c.top)+'px');y.setProperty('--intro-s',0.01645*r.width/(s.offsetWidth||1));y.setProperty('--intro-l',c.top>r.top+0.08242*r.width?1:-1);}function off(k){clearTimeout(t);h.classList.remove('intro-on');E.forEach(function(e){removeEventListener(e,skip,true);});removeEventListener('resize',place);if(m){if(k){m.style.cssText='animation:none;opacity:0';setTimeout(function(){m.remove();},350);}else m.remove();}}function skip(){off(1);h.classList.remove('intro');if(s)s.style.animation='none';}if(!s||!l){skip();return;}m=document.createElement('div');m.className='intro__mark';m.setAttribute('aria-hidden','true');m.style.setProperty('--intro-cut','3.95%');m.innerHTML='<b class="intro__n"></b>'+l.outerHTML+l.outerHTML;document.body.appendChild(m);place();E.forEach(function(e){addEventListener(e,skip,{capture:true,passive:true});});addEventListener('resize',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(m.parentNode)place();});t=setTimeout(off,2300);})();</script>
+<script>(function(){var h=document.documentElement,o=document.querySelector('.orbit'),s=o&&document.querySelector('.orbit .sphere, .roam .sphere'),l=document.querySelector('.logo svg'),E=['pointerdown','keydown','wheel','touchstart','scroll'],m,t;if(!h.classList.contains('intro-on'))return;function place(){var r=m.lastChild.getBoundingClientRect(),c=o.getBoundingClientRect(),y=h.style;y.setProperty('--intro-x',(r.left+0.02496*r.width-c.left)+'px');y.setProperty('--intro-y',(r.top+0.08242*r.width-c.top)+'px');y.setProperty('--intro-s',0.01645*r.width/(s.offsetWidth||1));y.setProperty('--intro-l',c.top>r.top+0.08242*r.width?1:-1);}function off(k){clearTimeout(t);h.classList.remove('intro-on');var q=document.querySelector('.roam--intro');if(q){q.classList.add('roam--calm');q.classList.remove('roam--intro');}E.forEach(function(e){removeEventListener(e,skip,true);});removeEventListener('resize',place);if(m){if(k){m.style.cssText='animation:none;opacity:0';setTimeout(function(){m.remove();},350);}else m.remove();}}function skip(){off(1);h.classList.remove('intro');if(s)s.style.animation='none';}if(!s||!l){skip();return;}m=document.createElement('div');m.className='intro__mark';m.setAttribute('aria-hidden','true');m.style.setProperty('--intro-cut','3.95%');m.innerHTML='<b class="intro__n"></b>'+l.outerHTML+l.outerHTML;document.body.appendChild(m);place();E.forEach(function(e){addEventListener(e,skip,{capture:true,passive:true});});addEventListener('resize',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(m.parentNode)place();});t=setTimeout(off,2300);})();</script>
 <section id="wall" aria-labelledby="wall-title">
   <div class="wrap wall__head"><h2 class="label" id="wall-title">Built for the trades</h2></div>
   <div class="wall" data-wall><div class="wall__track"><ul class="wall__set"><li><span class="cell">Roofers</span></li><li><span class="cell">Builders</span></li><li><span class="cell">Plumbers</span></li><li><span class="cell">Electricians</span></li><li><span class="cell">HVAC</span></li><li><span class="cell">Landscapers</span></li><li><span class="cell">Painters</span></li><li><span class="cell">Auto shops</span></li><li><span class="cell">Detailers</span></li><li><span class="cell">Cleaners</span></li></ul><ul class="wall__set" aria-hidden="true"><li><span class="cell">Roofers</span></li><li><span class="cell">Builders</span></li><li><span class="cell">Plumbers</span></li><li><span class="cell">Electricians</span></li><li><span class="cell">HVAC</span></li><li><span class="cell">Landscapers</span></li><li><span class="cell">Painters</span></li><li><span class="cell">Auto shops</span></li><li><span class="cell">Detailers</span></li><li><span class="cell">Cleaners</span></li></ul></div></div>
@@ -1114,124 +1115,70 @@ pre(); // at once: this script sits right after the sphere, so the check runs be
 <section class="band gallery" id="gallery" aria-labelledby="gallery-title">
   <div class="gallery__track"><div class="gallery__stage">
     <div class="gallery__head">
-      <p class="label">Example sites</p>
+      <p class="label">Sites we built</p>
       <h2 class="heading" id="gallery-title"><span>Built for</span><span>your trade.</span></h2>
       <p class="label gallery__hint gallery__hint--wide">Scroll or drag to look around.</p>
       <p class="label gallery__hint gallery__hint--touch">Swipe to look around.</p>
     </div>
     <ul class="gallery__list" aria-labelledby="gallery-title">
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/roofing.html" aria-labelledby="ex-roofing" draggable="false"><h3 class="label gallery__tag" id="ex-roofing">Example · Roofing</h3>
-        <div class="gallery__site">
-          <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/roofing.webp" alt="A new shingle roof on a two-storey house with a ladder at the eaves" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>A roof you don’t have to think about.</p><span class="gallery__btn">Book a roof check</span></div>
-          </div>
+        <a class="gallery__link" href="https://mainebodyworks.com/" target="_blank" rel="noopener" aria-labelledby="site-maine-bodyworks" draggable="false"><h3 class="label gallery__tag" id="site-maine-bodyworks">Client · Maine Bodyworks<span class="vh"> (opens in a new tab)</span></h3>
+        <div class="gallery__site gallery__site--real">
+          <div class="gallery__bar" aria-hidden="true"><b>mainebodyworks.com</b></div>
+          <div class="gallery__shot"><img src="img/sites/maine-bodyworks.webp" alt="The Maine Bodyworks website: “Massage and bodywork in Knightville, South Portland”, with a photo of a treatment room" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
         </div></a>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/building.html" aria-labelledby="ex-building" draggable="false"><h3 class="label gallery__tag" id="ex-building">Example · Building</h3>
-        <div class="gallery__site">
+        <a class="gallery__link" href="trades/roofing.html" aria-labelledby="site-roofing" draggable="false"><h3 class="label gallery__tag" id="site-roofing">Example · Roofing</h3>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/building.webp" alt="A timber-framed house addition under construction" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Additions and remodels, built right.</p><span class="gallery__btn">Plan my project</span></div>
-          </div>
+          <div class="gallery__shot"><img src="img/sites/roofing.webp" alt="A roofing company’s website: “Commercial roofing in Maine since 1978”, with a call button and a bid button" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
         </div></a>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/plumbing.html" aria-labelledby="ex-plumbing" draggable="false"><h3 class="label gallery__tag" id="ex-plumbing">Example · Plumbing</h3>
-        <div class="gallery__site">
+        <a class="gallery__link" href="trades/detailing.html" aria-labelledby="site-detailing" draggable="false"><h3 class="label gallery__tag" id="site-detailing">Example · Detailing</h3>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/plumbing.webp" alt="Neat new pipework under a kitchen sink with a wrench beside it" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Leak today? We answer today.</p><span class="gallery__btn">Call a plumber</span></div>
-          </div>
+          <div class="gallery__shot"><img src="img/sites/detailing.webp" alt="A car detailer’s website with its name in large letters over a foam-covered car, and a quote button" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
         </div></a>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/electrical.html" aria-labelledby="ex-electrical" draggable="false"><h3 class="label gallery__tag" id="ex-electrical">Example · Electrical</h3>
-        <div class="gallery__site">
+        <a class="gallery__link" href="trades/cleaning.html" aria-labelledby="site-cleaning" draggable="false"><h3 class="label gallery__tag" id="site-cleaning">Example · Cleaning</h3>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/electrical.webp" alt="An open electrical panel with tidy wiring and a work light" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Safe wiring, done to code.</p><span class="gallery__btn">Book an electrician</span></div>
-          </div>
+          <div class="gallery__shot"><img src="img/sites/cleaning.webp" alt="A cleaning company’s website: “Professional cleaning for homes and businesses”, with a photo of a clean kitchen" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
         </div></a>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/hvac.html" aria-labelledby="ex-hvac" draggable="false"><h3 class="label gallery__tag" id="ex-hvac">Example · HVAC</h3>
-        <div class="gallery__site">
+        <h3 class="label gallery__tag" id="site-food-truck">Example · Food truck</h3>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/hvac.webp" alt="A heat pump unit on a gravel pad beside a shingled house" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Warm in January. Cool in July.</p><span class="gallery__btn">Book a service</span></div>
-          </div>
-        </div></a>
+          <div class="gallery__shot"><img src="img/sites/food-truck.webp" alt="A breakfast sandwich truck’s website in red, with the menu board and where the truck is today" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/landscaping.html" aria-labelledby="ex-landscaping" draggable="false"><h3 class="label gallery__tag" id="ex-landscaping">Example · Landscaping</h3>
-        <div class="gallery__site">
+        <h3 class="label gallery__tag" id="site-window-washing">Example · Window washing</h3>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/landscaping.webp" alt="A new stone patio, lawn and planting beds with a wheelbarrow" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>A yard you’re proud of.</p><span class="gallery__btn">Get a quote</span></div>
-          </div>
-        </div></a>
+          <div class="gallery__shot"><img src="img/sites/window-washing.webp" alt="A window cleaning and house washing company’s website: “Home services, done right”, with a photo of a house" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/painting.html" aria-labelledby="ex-painting" draggable="false"><h3 class="label gallery__tag" id="ex-painting">Example · Painting</h3>
-        <div class="gallery__site">
+        <h3 class="label gallery__tag" id="site-detailing-sales">Example · Detailing and sales</h3>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/painting.webp" alt="A freshly painted room with drop cloths, a roller tray and a step ladder" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Fresh paint, clean lines.</p><span class="gallery__btn">Get a quote</span></div>
-          </div>
-        </div></a>
+          <div class="gallery__shot"><img src="img/sites/detailing-sales.webp" alt="A dark website for a detailing shop that also sells cars, with a booking button, address and hours" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/auto-repair.html" aria-labelledby="ex-auto-repair" draggable="false"><h3 class="label gallery__tag" id="ex-auto-repair">Example · Auto repair</h3>
-        <div class="gallery__site">
+        <h3 class="label gallery__tag" id="site-moving">Example · Moving and yard work</h3>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/auto.webp" alt="A car raised on a lift in a clean repair bay" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Honest repairs, fair prices.</p><span class="gallery__btn">Book a repair</span></div>
-          </div>
-        </div></a>
-      </li>
-      <li class="gallery__card">
-        <a class="gallery__link" href="trades/detailing.html" aria-labelledby="ex-detailing" draggable="false"><h3 class="label gallery__tag" id="ex-detailing">Example · Detailing</h3>
-        <div class="gallery__site">
-          <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/detailing.webp" alt="A dark car covered in wash foam with a bucket and cloths beside it" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Looks new again.</p><span class="gallery__btn">Book a detail</span></div>
-          </div>
-        </div></a>
-      </li>
-      <li class="gallery__card">
-        <a class="gallery__link" href="trades/cleaning.html" aria-labelledby="ex-cleaning" draggable="false"><h3 class="label gallery__tag" id="ex-cleaning">Example · Cleaning</h3>
-        <div class="gallery__site">
-          <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/cleaning.webp" alt="A spotless kitchen with a cleaning caddy on the counter" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Come home to clean.</p><span class="gallery__btn">Book a clean</span></div>
-          </div>
-        </div></a>
+          <div class="gallery__shot"><img src="img/sites/moving.webp" alt="A moving and property care company’s website: “Careful hands, honest work since 1998”, with a photo of a yard" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
       </li>
     </ul>
-    <div class="gallery__note"><p class="small">Examples only. These are not real businesses.</p><p class="gallery__more"><a class="go" href="trades.html">See all trades<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M4 10h12M11.500 5.500 16 10l-4.500 4.500"/></svg></a><a class="go" href="examples.html">See the example sites<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M4 10h12M11.500 5.500 16 10l-4.500 4.500"/></svg></a></p></div>
+    <div class="gallery__note"><p class="small">Maine Bodyworks is a client and its site is live. The other sites are examples we built, with the names and details changed.</p><p class="gallery__more"><a class="go" href="trades.html">See all trades<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M4 10h12M11.500 5.500 16 10l-4.500 4.500"/></svg></a><a class="go" href="examples.html">See all the sites<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M4 10h12M11.500 5.500 16 10l-4.500 4.500"/></svg></a></p></div>
   </div></div>
   <script>(function(){var g=document.getElementById('gallery'),M=window.matchMedia;if(!g||!M||!('IntersectionObserver' in window)||M('(prefers-reduced-motion: reduce)').matches)return;g.classList.add('is-live');var q=M('(min-width:1024px) and (min-height:600px)'),st=g.querySelector('.gallery__stage'),hd=g.querySelector('.gallery__head'),nt=g.querySelector('.gallery__note'),ul=g.querySelector('ul'),c=[].slice.call(ul.children),N=c.length,P=[490,-157,40,-70,-370,253,-60,110,490,233,150,40,200,248,120,30,480,-162,10,60,-372,250,80,170,495,238,190,-120,190,252,-150,60,500,-152,90,20,-366,255,220,130],wd=[],cu=-1,tx=0,ty=0,cx=0,cy=0,raf=0,dn=0,mv=0,px,py,sx,W,H,vx,vy,K,gw,h0;ul.tabIndex=0;function lim(v,a,b){return v<a?a:v>b?b:v;}function go(){if(!raf)raf=requestAnimationFrame(draw);}function size(){wd=[];c.forEach(function(e){e.style.cssText='';});if(!q.matches)return;var a=st.getBoundingClientRect(),b=hd.getBoundingClientRect(),n=nt.getBoundingClientRect();W=a.width;H=a.height;vx=Math.max(Math.max(b.right,n.right)-a.left+40,.44*W);vy=Math.max(n.bottom-a.top+30,.44*H);K=lim(Math.min((W-vx)/800,(H-vy)/460,(vy-10)/384),.5,1.2);gw=Math.round(440*K);ul.style.setProperty('--gw',gw+'px');h0=c[0].offsetHeight;cu=-1;go();}function draw(){raf=0;if(!q.matches)return;var r=st.parentNode.getBoundingClientRect();if(r.bottom<-200||r.top>H+200)return;var u=lim((.35*H-r.top)/(r.height-.65*H),0,1)*(N+1.4),i,k,s,f,m,X,Y,x,y,w,a,h,o,e;if(cu<0)cu=u;cu+=(u-cu)*.2;cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;for(i=0;i<N;i++){k=i+2.9-cu;if(k<=-2.4)k+=N;X=P[4*i];Y=P[4*i+1];w=gw;if(k>1){s=1/(.45+.55*k);f=Math.pow(s,.8);x=(X+cx)*f+P[4*i+2]*(1-s);y=(Y+cy)*f+P[4*i+3]*(1-s);}else{m=1-k;s=1;f=1+.3*m;w=Math.round(gw*(1+.15*m));x=X+cx*f+(X>400?200:X<0?25:90)*m;y=Y+cy*f+(X>400?Y<0?-35:40:160)*m;}a=w*s;h=(h0+.6708*(w-gw))*s;x=Math.round(vx+x*K-a/2);y=Math.round(vy+y*K-h/2);o=lim(Math.min((7.6-k)/.12,1+Math.max(Math.min(x+8,W-x-165,y+4,H-y-44)/12,Math.min(Math.min(x+a,W)-Math.max(x,0)-150,Math.min(y+h,H)-Math.max(y,0)-190)/24)),0,1);e=c[i].style;if(wd[i]!=w)e.width=(wd[i]=w)+'px';e.transform='translate('+x+'px,'+y+'px) scale('+s.toFixed(4)+')';e.setProperty('--s',s.toFixed(4));e.opacity=o.toFixed(3);e.visibility=o>0?'visible':'hidden';e.zIndex=100-Math.round(9*k);}if(Math.abs(u-cu)+Math.abs(tx-cx)+Math.abs(ty-cy)>.002)go();}function init(){ul.tabIndex=0;addEventListener('scroll',go,{passive:true});addEventListener('resize',size);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);ul.addEventListener('pointerdown',function(e){if(e.button)return;dn=1;mv=0;px=sx=e.clientX;py=e.clientY;});ul.addEventListener('click',function(e){if(mv>8)e.preventDefault();},true);addEventListener('pointermove',function(e){if(!dn)return;mv+=Math.abs(e.clientX-px)+Math.abs(e.clientY-py);if(!q.matches){px=e.clientX;py=e.clientY;return;}tx=lim(tx+(e.clientX-px)/K,-200,120);ty=lim(ty+(e.clientY-py)/K,-40,60);px=e.clientX;py=e.clientY;go();});addEventListener('pointerup',function(e){if(dn&&!q.matches&&e.pointerType=='mouse'&&Math.abs(e.clientX-sx)>30)ul.scrollBy({left:(e.clientX<sx?1:-1)*(c[0].offsetWidth+19),behavior:'smooth'});dn=0;setTimeout(function(){mv=0;},0);});addEventListener('pointercancel',function(){dn=0;});ul.addEventListener('keydown',function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d&&q.matches){e.preventDefault();scrollBy({top:d*(st.parentNode.offsetHeight-.65*H)/(N+1.4),behavior:'smooth'});}});size();}new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){o.disconnect();init();}},{rootMargin:'50% 0px'}).observe(g);})();</script>
 </section>
@@ -1491,7 +1438,7 @@ if (closeOn) { var p = clamp((sy - closeTop + H * 0.04) / (H * 1.05), 0, 1); if 
 }
 function boot() {
 root.classList.add('mo'); arrive(); measureClose(); measureBits(); w.addEventListener('resize', function () { measureClose(); measureBits(); }); w.addEventListener('load', function () { measureClose(); measureBits(); });
-if (!root.classList.contains('intro-on')) startRoam(0); else (function wait() { if (root.classList.contains('intro-on') || performance.now() < 1900) return setTimeout(wait, 120); startRoam(1); })();
+if (!root.classList.contains('intro-on') || roam) startRoam(0); else (function wait() { if (root.classList.contains('intro-on') || performance.now() < 1900) return setTimeout(wait, 120); startRoam(1); })();
 requestAnimationFrame(frame);
 }
 if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
