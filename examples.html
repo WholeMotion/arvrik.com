@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className+=' orb-live'</script>
 <link rel="canonical" href="https://arvrik.com/examples.html">
-<title>Example sites and reports · Arvrik</title>
-<meta name="description" content="Example websites Arvrik made for the trades, and what your day-7 and Friday reports show. Examples only. These are not real businesses.">
+<title>Sites we built and reports · Arvrik</title>
+<meta name="description" content="Websites Arvrik built: a client’s live site and examples for other trades. Plus what your day-7 and Friday reports show.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arvrik">
-<meta property="og:title" content="Example sites and reports · Arvrik">
-<meta property="og:description" content="Example websites Arvrik made for the trades, and what your day-7 and Friday reports show. Examples only. These are not real businesses.">
+<meta property="og:title" content="Sites we built and reports · Arvrik">
+<meta property="og:description" content="Websites Arvrik built: a client’s live site and examples for other trades. Plus what your day-7 and Friday reports show.">
 <meta property="og:url" content="https://arvrik.com/examples.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Example sites and reports · Arvrik">
-<meta name="twitter:description" content="Example websites Arvrik made for the trades, and what your day-7 and Friday reports show. Examples only. These are not real businesses.">
+<meta name="twitter:title" content="Sites we built and reports · Arvrik">
+<meta name="twitter:description" content="Websites Arvrik built: a client’s live site and examples for other trades. Plus what your day-7 and Friday reports show.">
 <meta name="twitter:url" content="https://arvrik.com/examples.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23e5e4e0%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%231d1d1d%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -207,6 +207,8 @@ background: linear-gradient(var(--ash), var(--ash)) 0 0 / 100% var(--line) no-re
 .gallery__bar { position: relative; display: flex; align-items: center; height: min(5.56 * var(--q), 20px); padding-left: min(2.78 * var(--q), 10px); border-bottom: var(--hair); }
 .gallery__bar::before { content: ""; width: min(9.2 * var(--q), 33px); height: min(1.67 * var(--q), 6px); background: linear-gradient(90deg, var(--ash) 0 19%, transparent 19% 40.5%, var(--ash) 40.5% 59.5%, transparent 59.5% 81%, var(--ash) 81%); }
 .gallery__bar i { position: absolute; left: calc(30 * var(--q)); width: calc(40 * var(--q)); top: 50%; height: min(1.67 * var(--q), 6px); transform: translateY(-50%); background: var(--parchment); }
+.gallery__bar b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0 min(2.2 * var(--q), 8px); background: var(--parchment); font: 400 min(2.9 * var(--q), 10.5px)/min(4 * var(--q), 14px) var(--font); letter-spacing: 0.01em; white-space: nowrap; } 
+.gallery__site--real .gallery__shot img { aspect-ratio: 1200 / 805; object-fit: cover; object-position: 50% 0; }
 .gallery__nav { display: flex; align-items: center; justify-content: space-between; padding: min(2.78 * var(--q), 10px) min(3.9 * var(--q), 14px); font-size: min(3.6 * var(--q), 13px); line-height: 1.2; white-space: nowrap; }
 .gallery__nav i { width: min(25 * var(--q), 90px); height: min(0.56 * var(--q), 2px); background: linear-gradient(90deg, var(--ink) 0 24%, transparent 24% 38%, var(--ink) 38% 62%, transparent 62% 76%, var(--ink) 76%); }
 .gallery__shot { position: relative; }
@@ -370,7 +372,6 @@ background: linear-gradient(rgba(29, 29, 29, 0.06), rgba(29, 29, 29, 0.06)) 0 0 
 .hero { position: relative; }
 .hero__scroll { display: none; }
 @media (min-width: 1000px) and (min-height: 620px) {
-.hero .display .line:nth-child(1) { translate: -11% 0; } .hero .display .line:nth-child(2) { translate: 13% 0; } .hero .display .line:nth-child(3) { translate: -6% 0; }
 .hero__scroll { display: inline-flex; align-items: center; gap: 8px; position: absolute; left: var(--pad); bottom: 30px; margin: 0; } 
 .hero__scroll svg { width: 9px; height: 11px; }
 }
@@ -400,11 +401,11 @@ box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba
 @keyframes intro-count { from { --n: 0; } to { --n: 100; } }
 .orb-live .sphere__clip { opacity: 0 !important; }
 .is-live .sphere__clip { opacity: 0; filter: blur(10px); transition: opacity 0.8s ease, filter 0.8s ease !important; } 
-.sphere__gl { transition: opacity 0.9s ease !important; }
-.roam .sphere::after { content: none !important; }
+.sphere__gl { transition: opacity 0.4s ease !important; } 
+.roam:not(.roam--intro) .sphere::after { content: none !important; } 
 .roam--calm .sphere { animation: none !important; }
 @media (prefers-reduced-motion: no-preference) {
-.roam:not(.roam--calm) .sphere { animation: orb-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both !important; }
+.roam:not(.roam--calm):not(.roam--intro) .sphere { animation: orb-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both !important; }
 @keyframes orb-in { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: none; } }
 }
 .from { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -16px 0 30px; }
@@ -510,8 +511,8 @@ var x = gl && gl.getExtension('WEBGL_debug_renderer_info'); // no graphics chip:
 if (!gl || (!sw && /swiftshader|llvmpipe|software/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) return fail();
 cv.addEventListener('webglcontextlost', fail);
 } catch (e) { return fail(); }
-if (root.classList.contains('intro-on')) root.classList.remove('orb-live'); else root.classList.add('orb-live');
-(function wait() { if (root.classList.contains('intro-on')) return setTimeout(wait, 100); init(); })();
+root.classList.add('orb-live');
+init();
 }
 function init() {
 if (dead) return;
@@ -624,121 +625,67 @@ if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { vis = e
 pre(); // at once: this script sits right after the sphere, so the check runs before the first paint
 })();
 </script><main id="main">
-<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Examples</li></ol></nav><h1 class="display"><span>Example</span><span>sites.</span></h1><p class="lead">We made these examples to show the style of website we build for each trade.</p></div></section>
-<section class="band" aria-label="Example sites">
+<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Examples</li></ol></nav><h1 class="display"><span>Sites we</span><span>built.</span></h1><p class="lead">Maine Bodyworks is a client and its site is live. The others are examples we built, with the names and details changed.</p></div></section>
+<section class="band" aria-label="Sites we built">
   <ul class="gallery__list">
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/roofing.html" aria-labelledby="ex-roofing" draggable="false"><h2 class="label gallery__tag" id="ex-roofing">Example · Roofing</h2>
-        <div class="gallery__site">
-          <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/roofing.webp" alt="A new shingle roof on a two-storey house with a ladder at the eaves" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>A roof you don’t have to think about.</p><span class="gallery__btn">Book a roof check</span></div>
-          </div>
+        <a class="gallery__link" href="https://mainebodyworks.com/" target="_blank" rel="noopener" aria-labelledby="site-maine-bodyworks" draggable="false"><h2 class="label gallery__tag" id="site-maine-bodyworks">Client · Maine Bodyworks<span class="vh"> (opens in a new tab)</span></h2>
+        <div class="gallery__site gallery__site--real">
+          <div class="gallery__bar" aria-hidden="true"><b>mainebodyworks.com</b></div>
+          <div class="gallery__shot"><img src="img/sites/maine-bodyworks.webp" alt="The Maine Bodyworks website: “Massage and bodywork in Knightville, South Portland”, with a photo of a treatment room" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
         </div></a>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/building.html" aria-labelledby="ex-building" draggable="false"><h2 class="label gallery__tag" id="ex-building">Example · Building</h2>
-        <div class="gallery__site">
+        <a class="gallery__link" href="trades/roofing.html" aria-labelledby="site-roofing" draggable="false"><h2 class="label gallery__tag" id="site-roofing">Example · Roofing</h2>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/building.webp" alt="A timber-framed house addition under construction" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Additions and remodels, built right.</p><span class="gallery__btn">Plan my project</span></div>
-          </div>
+          <div class="gallery__shot"><img src="img/sites/roofing.webp" alt="A roofing company’s website: “Commercial roofing in Maine since 1978”, with a call button and a bid button" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
         </div></a>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/plumbing.html" aria-labelledby="ex-plumbing" draggable="false"><h2 class="label gallery__tag" id="ex-plumbing">Example · Plumbing</h2>
-        <div class="gallery__site">
+        <a class="gallery__link" href="trades/detailing.html" aria-labelledby="site-detailing" draggable="false"><h2 class="label gallery__tag" id="site-detailing">Example · Detailing</h2>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/plumbing.webp" alt="Neat new pipework under a kitchen sink with a wrench beside it" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Leak today? We answer today.</p><span class="gallery__btn">Call a plumber</span></div>
-          </div>
+          <div class="gallery__shot"><img src="img/sites/detailing.webp" alt="A car detailer’s website with its name in large letters over a foam-covered car, and a quote button" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
         </div></a>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/electrical.html" aria-labelledby="ex-electrical" draggable="false"><h2 class="label gallery__tag" id="ex-electrical">Example · Electrical</h2>
-        <div class="gallery__site">
+        <a class="gallery__link" href="trades/cleaning.html" aria-labelledby="site-cleaning" draggable="false"><h2 class="label gallery__tag" id="site-cleaning">Example · Cleaning</h2>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/electrical.webp" alt="An open electrical panel with tidy wiring and a work light" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Safe wiring, done to code.</p><span class="gallery__btn">Book an electrician</span></div>
-          </div>
+          <div class="gallery__shot"><img src="img/sites/cleaning.webp" alt="A cleaning company’s website: “Professional cleaning for homes and businesses”, with a photo of a clean kitchen" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
         </div></a>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/hvac.html" aria-labelledby="ex-hvac" draggable="false"><h2 class="label gallery__tag" id="ex-hvac">Example · HVAC</h2>
-        <div class="gallery__site">
+        <h2 class="label gallery__tag" id="site-food-truck">Example · Food truck</h2>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/hvac.webp" alt="A heat pump unit on a gravel pad beside a shingled house" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Warm in January. Cool in July.</p><span class="gallery__btn">Book a service</span></div>
-          </div>
-        </div></a>
+          <div class="gallery__shot"><img src="img/sites/food-truck.webp" alt="A breakfast sandwich truck’s website in red, with the menu board and where the truck is today" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/landscaping.html" aria-labelledby="ex-landscaping" draggable="false"><h2 class="label gallery__tag" id="ex-landscaping">Example · Landscaping</h2>
-        <div class="gallery__site">
+        <h2 class="label gallery__tag" id="site-window-washing">Example · Window washing</h2>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/landscaping.webp" alt="A new stone patio, lawn and planting beds with a wheelbarrow" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>A yard you’re proud of.</p><span class="gallery__btn">Get a quote</span></div>
-          </div>
-        </div></a>
+          <div class="gallery__shot"><img src="img/sites/window-washing.webp" alt="A window cleaning and house washing company’s website: “Home services, done right”, with a photo of a house" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/painting.html" aria-labelledby="ex-painting" draggable="false"><h2 class="label gallery__tag" id="ex-painting">Example · Painting</h2>
-        <div class="gallery__site">
+        <h2 class="label gallery__tag" id="site-detailing-sales">Example · Detailing and sales</h2>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/painting.webp" alt="A freshly painted room with drop cloths, a roller tray and a step ladder" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Fresh paint, clean lines.</p><span class="gallery__btn">Get a quote</span></div>
-          </div>
-        </div></a>
+          <div class="gallery__shot"><img src="img/sites/detailing-sales.webp" alt="A dark website for a detailing shop that also sells cars, with a booking button, address and hours" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
       </li>
       <li class="gallery__card">
-        <a class="gallery__link" href="trades/auto-repair.html" aria-labelledby="ex-auto-repair" draggable="false"><h2 class="label gallery__tag" id="ex-auto-repair">Example · Auto repair</h2>
-        <div class="gallery__site">
+        <h2 class="label gallery__tag" id="site-moving">Example · Moving and yard work</h2>
+        <div class="gallery__site gallery__site--real">
           <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/auto.webp" alt="A car raised on a lift in a clean repair bay" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Honest repairs, fair prices.</p><span class="gallery__btn">Book a repair</span></div>
-          </div>
-        </div></a>
-      </li>
-      <li class="gallery__card">
-        <a class="gallery__link" href="trades/detailing.html" aria-labelledby="ex-detailing" draggable="false"><h2 class="label gallery__tag" id="ex-detailing">Example · Detailing</h2>
-        <div class="gallery__site">
-          <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/detailing.webp" alt="A dark car covered in wash foam with a bucket and cloths beside it" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Looks new again.</p><span class="gallery__btn">Book a detail</span></div>
-          </div>
-        </div></a>
-      </li>
-      <li class="gallery__card">
-        <a class="gallery__link" href="trades/cleaning.html" aria-labelledby="ex-cleaning" draggable="false"><h2 class="label gallery__tag" id="ex-cleaning">Example · Cleaning</h2>
-        <div class="gallery__site">
-          <div class="gallery__bar" aria-hidden="true"><i></i></div>
-          <div class="gallery__nav"><span>Your business name</span><i aria-hidden="true"></i></div>
-          <div class="gallery__shot">
-            <img src="img/gallery/cleaning.webp" alt="A spotless kitchen with a cleaning caddy on the counter" width="720" height="483" loading="lazy" decoding="async" draggable="false">
-            <div class="gallery__pitch"><p>Come home to clean.</p><span class="gallery__btn">Book a clean</span></div>
-          </div>
-        </div></a>
+          <div class="gallery__shot"><img src="img/sites/moving.webp" alt="A moving and property care company’s website: “Careful hands, honest work since 1998”, with a photo of a yard" width="1200" height="805" loading="lazy" decoding="async" draggable="false"></div>
+        </div>
       </li>
   </ul>
-  <p class="small gallery__note">Examples only. These are not real businesses. Real customer results will appear here once our customers have them and agree to share them.</p>
+  <p class="small gallery__note">Maine Bodyworks is a client and its site is live. The other sites are examples we built, with the names and details changed. Real customer results will appear here once our customers have them and agree to share them.</p>
 </section>
 <section class="band" id="reports" aria-labelledby="reports-title"><div class="wrap split">
   <div class="band__head"><p class="label">Your reports</p><h2 class="heading" id="reports-title"><span>What came in,</span><span>every Friday.</span></h2></div>
@@ -939,7 +886,7 @@ if (closeOn) { var p = clamp((sy - closeTop + H * 0.04) / (H * 1.05), 0, 1); if 
 }
 function boot() {
 root.classList.add('mo'); arrive(); measureClose(); measureBits(); w.addEventListener('resize', function () { measureClose(); measureBits(); }); w.addEventListener('load', function () { measureClose(); measureBits(); });
-if (!root.classList.contains('intro-on')) startRoam(0); else (function wait() { if (root.classList.contains('intro-on') || performance.now() < 1900) return setTimeout(wait, 120); startRoam(1); })();
+if (!root.classList.contains('intro-on') || roam) startRoam(0); else (function wait() { if (root.classList.contains('intro-on') || performance.now() < 1900) return setTimeout(wait, 120); startRoam(1); })();
 requestAnimationFrame(frame);
 }
 if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
