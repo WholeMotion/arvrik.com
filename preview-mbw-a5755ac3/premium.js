@@ -5,15 +5,40 @@
      data-speed="1.3"        data-twist="1.9"                              pace and how tightly it curls
      data-scope="page"       "page" = fixed behind the whole page; "section" = fills its parent (give the parent position:relative)
      data-strength="1"       0.5 = paler, 1.3 = stronger
+     data-shape="spiral"     "spiral" = the yin and yang; "figures" = two figures holding each other in a circle (head, a back
+                             that sweeps round the rim, an inner arm and an outer arm), same pace, size and softness
    No images, no libraries. People who switch off motion see one still picture. It stops drawing when the tab is hidden. */
 (function () {
   function hex(v, fallback) { var m = /^#?([0-9a-f]{6})$/i.exec(v || ''); var h = m ? m[1] : fallback; return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
   function smooth(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+  /* "figures": distance (in units of the circle's radius) from a point to one figure. Negative = inside it.
+     r, th = the point in polar form; lx, ly = the same point as x and y. The second figure is the first turned half a circle. */
+  var TAU = 6.28318531, DEG = 0.01745329;
+  function limb(r, th, mid, half, r0, r1, h0, h1) {      // a band along part of a circle, with rounded ends
+    var d = th - mid; d -= TAU * Math.round(d / TAU);
+    var u = d / half, past = u < -1 ? -1 - u : u > 1 ? u - 1 : 0; u = u < -1 ? -1 : u > 1 ? 1 : u;
+    var k = (u + 1) / 2, dc = r - (r0 + (r1 - r0) * k), h = h0 + (h1 - h0) * k, da = past * half * r;
+    return Math.sqrt(dc * dc + da * da) - h;
+  }
+  function join(a, b) { var h = 0.09 - Math.abs(a - b); return (a < b ? a : b) - (h > 0 ? h * h * 2.78 : 0); }   // two parts melt into each other, no crease
+  function figure(r, th, lx, ly) {
+    // torso and tail: a thick torso on one side of the circle that thins into a tail sweeping round the rim to a point
+    var d = th + 94 * DEG; d -= TAU * Math.round(d / TAU);
+    var u = d / (74 * DEG), past = u < -1 ? -1 - u : u > 1 ? u - 1 : 0; u = u < -1 ? -1 : u > 1 ? 1 : u;
+    var k = (u + 1) / 2, a = k / 0.24; a = a > 1 ? 1 : a; var b = (k - 0.3) / 0.25; b = b < 0 ? 0 : b > 1 ? 1 : b; var c = (k - 0.5) / 0.5; c = c < 0 ? 0 : c;
+    var h = (0.105 + 0.1 * a * a * (3 - 2 * a)) * (1 - b * b * (3 - 2 * b)) + 0.072 * (1 - c * c * (3 - 2 * c)) + 0.004;
+    var dc = r - (0.98 - h), da = past * 74 * DEG * r, best = Math.sqrt(dc * dc + da * da) - h;
+    var hx = lx + 0.65, hy = ly - 0.09, v = Math.sqrt(hx * hx + hy * hy) - 0.19; best = join(best, v);        // the head
+    v = limb(r, th, -37.5 * DEG, 87.5 * DEG, 0.46, 0.22, 0.1, 0.07); best = join(best, v);                    // the arm that reaches in to the middle
+    v = limb(r, th, 144 * DEG, 26 * DEG, 0.69, 0.92, 0.068, 0.072); best = join(best, v);                     // the arm that reaches round the outside
+    return best;
+  }
   function start(host) {
     if (host.__flowSpiral) return; host.__flowSpiral = true;
     var A = hex(host.getAttribute('data-color-a'), '778643'), B = hex(host.getAttribute('data-color-b'), 'e2915a'), base = hex(host.getAttribute('data-base'), 'ffffff');
     var speed = parseFloat(host.getAttribute('data-speed')) || 1.3, twist = parseFloat(host.getAttribute('data-twist')) || 1.9;
     var strength = parseFloat(host.getAttribute('data-strength')) || 1, page = (host.getAttribute('data-scope') || 'page') !== 'section';
+    var figures = host.getAttribute('data-shape') === 'figures';
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cv = document.createElement('canvas'), ctx = cv.getContext('2d'); if (!ctx) return;
     host.setAttribute('aria-hidden', 'true');
@@ -37,6 +62,18 @@
         for (var x = 0; x < W; x++, i += 4) {
           var px = (x / W - cx) * (asp > 1 ? asp : 1), py = (y / H - cy) * (asp > 1 ? 1 : 1 / asp);
           var r = Math.sqrt(px * px + py * py) + 0.0001, th = Math.atan2(py, px);
+          if (figures) {
+            // the same turning, wandering and breathing as the spiral; only the shape of the two colours differs
+            var R = 0.8 * (1 + 0.03 * Math.sin(t * 0.19)), rl = r / R, tl = th + turn + 0.1 * Math.sin(r * 5.5 - t * 0.23);
+            var lx = rl * Math.cos(tl), ly = rl * Math.sin(tl);
+            var fb = 1 - smooth(-0.09, 0.09, figure(rl, tl, lx, ly)), fa = 1 - smooth(-0.09, 0.09, figure(rl, tl + 3.14159265, -lx, -ly));
+            var env = (1 - smooth(0.75, 1.35, r)) * 0.5 * strength, aa = fa * env, ab = fb * env;
+            if (aa > 0.7) aa = 0.7; if (ab > 0.7) ab = 0.7;
+            d[i] = base[0] + (A[0] - base[0]) * aa + (B[0] - base[0]) * ab;
+            d[i + 1] = base[1] + (A[1] - base[1]) * aa + (B[1] - base[1]) * ab;
+            d[i + 2] = base[2] + (A[2] - base[2]) * aa + (B[2] - base[2]) * ab;
+            d[i + 3] = 255; continue;
+          }
           var s = Math.sin(th + k * Math.log(r * 3.2 + 0.25) + turn + 0.35 * Math.sin(r * 5.5 - t * 0.23));
           var w = smooth(-0.55, 0.55, s);
           var d1 = (px - ex) * (px - ex) + (py - ey) * (py - ey), d2 = (px + ex) * (px + ex) + (py + ey) * (py + ey);
@@ -70,11 +107,6 @@
    The flow spiral kit script is joined in front of this file by build-premium.mjs.
    (The large moving logo in the hero was removed for good on Dec 19 2026, Lucas.) */
 (function () {
-  var CDN = 'https://images.leadconnectorhq.com/image/f_webp/q_80/r_1600/u_https://files.leadconnectorhq.com/file/';
-  var ROOMS = [
-    [CDN + '6b2357396d7ec56cae3606d0/website-studio-08-cream-treatment-room-wave-art.jpg', 'A treatment room with a framed photograph of a wave above the massage table'],
-    [CDN + '6b23573508b5b4cd19e5ba9b/website-studio-03-waiting-room.jpg', 'The waiting room: three armchairs by the window'],
-  ];
   var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
   var calm = mq('(prefers-reduced-motion: reduce)'), fine = mq('(hover: hover) and (pointer: fine)'), wide = mq('(min-width: 1024px)');
   var hasApp = !!document.querySelector('script[type="module"][src*="/assets/index-"]'); // the live site's own program
@@ -118,44 +150,21 @@
     if ($('[data-flow-spiral]') || !window.AtelierFlowSpiral) return;
     var d = document.createElement('div');
     d.setAttribute('data-flow-spiral', ''); d.setAttribute('data-base', '#f6f1eb'); d.setAttribute('data-color-a', '#778643'); d.setAttribute('data-color-b', '#e2915a');
+    d.setAttribute('data-shape', 'figures'); // the two figures of their logo, turning as the yin and yang did (Lucas, Dec 19)
     d.setAttribute('data-speed', '1.3'); d.setAttribute('data-twist', '1.9'); d.setAttribute('data-strength', wide ? '1' : '0.9'); // full strength, as in the demo Lucas approved (Dec 19: "not so dull and faded")
     document.body.appendChild(d); document.body.classList.add('pm-flow'); window.AtelierFlowSpiral();
   }
-  /* 4. Hero: slow dissolve between rooms, layers that shift with the cursor, a staggered arrival. */
-  var px = 0, py = 0, gx = 0, gy = 0, heroEl = null, raf = 0;
-  function heroPrep() {
+  /* 4. Hero: the one original photo, still (Lucas, Dec 19: no changing photos, nothing that moves with the cursor).
+     What remains is the staggered arrival of the words on first load (laptops only). Class names only, so it is safe at once. */
+  function hero() {
     var sec = $('main section'); if (!sec || sec.classList.contains('pm-hero')) return;
     var h1 = $('h1', sec), photo = $('.lg\\:col-span-5 > .relative', sec), first = photo && $('img', photo);
     if (!h1 || !photo || !first) return;            // only the home page has this shape
-    sec.classList.add('pm-hero'); heroEl = sec; photo.classList.add('pm-photo', 'pm-l2'); h1.parentNode.classList.add('pm-l1');
-    // staggered arrival with a held beat on the headline (first load on a laptop only)
+    sec.classList.add('pm-hero');
     if (fresh && wide && !calm) {
       var col = h1.parentNode, kids = [].slice.call(col.children), d = 0; col.classList.add('pm-stagger');
       kids.forEach(function (k) { k.classList.add('pm-s'); if (k === h1) { k.classList.add('pm-h1'); k.style.setProperty('--pm-d', '180ms'); d = 180 + 1000 + 600; } else { k.style.setProperty('--pm-d', d + 'ms'); d += d ? 140 : 0; } });
       requestAnimationFrame(function () { requestAnimationFrame(function () { col.classList.add('pm-go'); }); });
-    }
-  }
-  function hero() {
-    heroPrep();
-    var sec = $('main section.pm-hero'), photo = sec && $('.pm-photo', sec); if (!photo || photo.__pmBuilt) return; photo.__pmBuilt = true;
-    // slow dissolve: two more rooms, fetched only after the page has loaded
-    if (!calm) {
-      var shots = ROOMS.map(function (r) { var im = document.createElement('img'); im.className = 'pm-next'; im.alt = r[1]; im.decoding = 'async'; im.setAttribute('data-src', r[0]); photo.appendChild(im); return im; });
-      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pm-pause'; btn.textContent = 'Pause'; btn.setAttribute('aria-label', 'Pause the photos'); photo.appendChild(btn);
-      var at = 0, paused = false, held = false, timer = 0;
-      var show = function (n) { at = n % (shots.length + 1); shots.forEach(function (im, i) { im.classList.toggle('pm-on', i === at - 1); }); };
-      var tick = function () { if (paused || held || document.hidden) return; var nx = shots[at % shots.length]; if (at === shots.length || (nx && nx.complete && nx.naturalWidth)) show(at + 1); };
-      var begin = function () { shots.forEach(function (im) { im.src = im.getAttribute('data-src'); }); timer = setInterval(tick, 7000); };
-      btn.addEventListener('click', function () { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', paused ? 'Play the photos' : 'Pause the photos'); });
-      photo.addEventListener('pointerdown', function () { held = true; }); window.addEventListener('pointerup', function () { held = false; }); // nothing changes while held
-      if (document.readyState === 'complete') setTimeout(begin, 1500); else window.addEventListener('load', function () { setTimeout(begin, 1500); });
-    }
-    // layers follow the cursor a few pixels (laptops with a mouse only)
-    if (fine && !calm && !raf) {
-      window.addEventListener('pointermove', function (e) { gx = (e.clientX / window.innerWidth) * 2 - 1; gy = (e.clientY / window.innerHeight) * 2 - 1; }, { passive: true });
-      var step = function () { raf = requestAnimationFrame(step); if (!heroEl || !heroEl.isConnected) return;
-        px += (gx - px) * 0.06; py += (gy - py) * 0.06; heroEl.style.setProperty('--pm-x', px.toFixed(3)); heroEl.style.setProperty('--pm-y', py.toFixed(3)); };
-      raf = requestAnimationFrame(step);
     }
   }
   /* 5. Rows follow one another; photos are uncovered by a mask; prices count up. */
@@ -232,8 +241,8 @@
   var loaded = document.readyState === 'complete';
   /* The map is a picture for the eye; keyboard users get the "Open in Google Maps" link beside it instead of a trip through the map's own buttons. */
   function mapGuard() { $$('iframe[src*="google.com/maps"]').forEach(function (f) { if (f.tabIndex !== -1) f.tabIndex = -1; }); }
-  function early() { eyebrows(); menuGuard(); mapGuard(); if (wide) heroPrep(); if (!settled()) return; labels(); standIns(); if (wide) hero(); }
-  function late() { if (!settled()) return; hero(); rows(); masks(); numbers(); flow(); }
+  function early() { eyebrows(); menuGuard(); mapGuard(); if (wide) hero(); if (!settled()) return; labels(); standIns(); }
+  function late() { if (!settled()) return; rows(); masks(); numbers(); flow(); }
   function apply() { early(); if (loaded) late(); }
   var t = 0; function queue() { clearTimeout(t); t = setTimeout(apply, 120); }
   function boot() {

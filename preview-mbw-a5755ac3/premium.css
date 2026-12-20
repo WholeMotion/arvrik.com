@@ -87,17 +87,6 @@ header.sticky { view-transition-name: pm-header; }
 
 /* ---------- 4. Hero ---------- */
 .pm-hero { position: relative; }
-.pm-hero .pm-photo { position: relative; }
-.pm-hero .pm-photo img.pm-next { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2s var(--pm-inout); border-radius: inherit; }
-.pm-hero .pm-photo img.pm-next.pm-on { opacity: 1; }
-.pm-pause { position: absolute; right: 10px; top: 10px; z-index: 3; font: 500 10px/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #f6f1eb; background: rgba(40, 34, 28, 0.55); border: 0; border-radius: 2px; padding: 9px 12px; cursor: pointer; }
-.pm-pause:focus-visible { outline: 2px solid #f6f1eb; outline-offset: 2px; }
-/* Layers shift a few pixels with the cursor (the script sets --pm-x and --pm-y between -1 and 1). */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .pm-hero .pm-l1 { transform: translate3d(calc(var(--pm-x, 0) * -6px), calc(var(--pm-y, 0) * -4px), 0); }
-  .pm-hero .pm-l2 { transform: translate3d(calc(var(--pm-x, 0) * 10px), calc(var(--pm-y, 0) * 7px), 0); }
-  .pm-hero .pm-l1, .pm-hero .pm-l2 { will-change: transform; }
-}
 /* The hero arrives in steps, with a held beat on the headline (laptops only; phones show it at once to stay fast). */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .pm-stagger .pm-s { opacity: 0; transform: translateY(14px); }
@@ -107,7 +96,6 @@ header.sticky { view-transition-name: pm-header; }
 
 @media (prefers-reduced-motion: reduce) {
   .pm-mask, .pm-row { clip-path: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
-  .pm-pause { display: none; }
   a.inline-flex:active, button:active { transform: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
