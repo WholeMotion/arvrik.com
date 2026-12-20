@@ -314,6 +314,88 @@ background: conic-gradient(from 20deg, #9fcdee, #f4a8ca 22%, #fbd764 44%, #fff0b
 }
 .mo .pic__stage { transform: perspective(1100px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform 0.6s var(--ease); }
 @media print { .roam, .cur { display: none; } }
+.crm { --dark: #14161b; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: var(--lift); font-size: 13px; line-height: 1.35; letter-spacing: 0; color: var(--ink); }
+.crm__bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #1d2027; }
+.crm__bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .crm__bar i:nth-child(2) { background: #febc2e; } .crm__bar i:nth-child(3) { background: #28c840; }
+.crm__bar span { flex: 0 1 300px; height: 18px; margin: 0 auto; border-radius: 9px; background: rgba(255, 255, 255, 0.1); }
+.crm__side { display: flex; gap: 4px; padding: 10px; overflow-x: auto; background: var(--dark); scrollbar-width: none; }
+.crm__side button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: #a9adb8; font: 400 14px/1 var(--font); white-space: nowrap; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
+.crm__side button svg { width: 18px; height: 18px; flex: none; }
+.crm__side button:hover { color: #fff; } .crm__side button[aria-selected="true"] { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.crm__side button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.crm__main { min-width: 0; background: #f6f6f4; }
+.crm__panel { padding: 18px 16px 22px; } .crm__panel + .crm__panel { border-top: 1px solid rgba(29, 29, 29, 0.1); }
+.crm.is-tabs .crm__panel { display: none; border-top: 0; } .crm.is-tabs .crm__panel.is-on { display: block; }
+.crm__line { margin: 0 0 16px; font-size: 16px; line-height: 1.3; color: var(--ink); }
+.crm b { font-weight: 600; } .crm small { color: var(--ink-2); font-size: 12px; } .crm ul, .crm ol { list-style: none; margin: 0; padding: 0; } .crm p { margin: 0; }
+.crm-av { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--sky-soft); font-weight: 600; }
+.crm-card, .crm-threads, .crm-open, .crm-cal, .crm-flow li, .crm-rev { background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(29, 29, 29, 0.08), 0 6px 14px -10px rgba(29, 29, 29, 0.25); }
+.crm-talk { display: grid; gap: 12px; }
+.crm-threads li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-top: 1px solid rgba(29, 29, 29, 0.07); }
+.crm-threads li:first-child { border-top: 0; } .crm-threads li.on { background: #f1f6fd; border-radius: 12px 12px 0 0; }
+.crm-threads div { display: grid; min-width: 0; } .crm-threads div span { color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.crm-threads em { display: grid; justify-items: end; gap: 5px; font-style: normal; font-size: 12px; color: var(--ink-2); } .crm-threads em i { width: 9px; height: 9px; border-radius: 50%; background: #0a6ee0; }
+.crm-open { display: grid; gap: 12px; align-content: start; padding: 12px; }
+.crm-chips { display: flex; flex-wrap: wrap; gap: 6px; } .crm-chips span { padding: 3px 10px; border-radius: 12px; background: #f0f0ee; color: var(--ink-2); font-size: 12px; } .crm-chips .on { background: var(--ink); color: #fff; }
+.crm-msgs { display: grid; gap: 7px; } .crm-msgs li { max-width: 84%; padding: 8px 12px; border-radius: 16px; }
+.crm-msgs .out { justify-self: end; background: #0a6ee0; color: #fff; border-bottom-right-radius: 5px; } .crm-msgs .in { justify-self: start; background: #ececee; border-bottom-left-radius: 5px; }
+.crm-msgs .meta { justify-self: end; max-width: none; padding: 0; margin-top: -3px; font-size: 11px; color: #6b6b70; }
+.crm-type { display: grid; grid-template-columns: 1fr 34px; gap: 8px; } .crm-type span { height: 34px; border-radius: 17px; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.14); } .crm-type i { height: 34px; border-radius: 50%; background: #0a6ee0; }
+.crm-pipe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.crm-pipe > li { display: grid; gap: 8px; align-content: start; padding: 10px; border-radius: 12px; background: #ecece9; }
+.crm-pipe p { display: flex; justify-content: space-between; align-items: center; padding: 0 2px 2px; } .crm-pipe p span { min-width: 22px; padding: 1px 7px; border-radius: 10px; background: #fff; text-align: center; font-size: 12px; }
+.crm-card { display: grid; gap: 3px; padding: 10px 12px; border-left: 3px solid var(--sky); } .crm-card span { color: var(--ink-2); }
+.crm-pipe > li:nth-child(2) .crm-card { border-left-color: var(--rose); } .crm-pipe > li:nth-child(3) .crm-card { border-left-color: var(--sun); } .crm-pipe > li:nth-child(4) .crm-card { border-left-color: #28c840; }
+.crm-cal { overflow: hidden; }
+.crm-days { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid rgba(29, 29, 29, 0.08); } .crm-days li { padding: 9px 6px; text-align: center; font-weight: 600; }
+.crm-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 54px); gap: 6px; padding: 8px;
+background: linear-gradient(rgba(29, 29, 29, 0.06), rgba(29, 29, 29, 0.06)) 0 0 / 100% 1px, repeating-linear-gradient(#fff 0 59px, rgba(29, 29, 29, 0.06) 59px 60px); }
+.crm-slot { display: grid; align-content: center; gap: 1px; min-width: 0; padding: 4px 8px; border-radius: 8px; background: #dcebfb; border-left: 3px solid #0a6ee0; font-size: 12px; overflow: hidden; } .crm-slot b, .crm-slot span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crm-slot--1 { background: #fde3ee; border-left-color: #d6337a; } .crm-slot--2 { background: #fdf1c4; border-left-color: #c79a00; }
+.crm-auto { display: grid; gap: 12px; justify-items: center; }
+.crm-live { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 14px; background: #e3f6e6; font-weight: 600; } .crm-live i, .crm-toggle i { width: 9px; height: 9px; border-radius: 50%; background: #1f9d3a; }
+.crm-flow { display: grid; gap: 22px; width: min(100%, 440px); }
+.crm-flow li { position: relative; display: grid; gap: 2px; padding: 10px 14px; border-left: 3px solid var(--ink); }
+.crm-flow li + li::before { content: ""; position: absolute; left: 50%; top: -22px; width: 1.500px; height: 22px; background: rgba(29, 29, 29, 0.35); }
+.crm-flow .yes { border-left-color: #1f9d3a; } .crm-flow .no { border-left-color: #c79a00; }
+.crm-rev { padding: 6px 14px; } .crm-toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; } .crm-toggle span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 14px; background: #e3f6e6; font-weight: 600; }
+.crm-rev li { display: grid; grid-template-columns: auto auto 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(29, 29, 29, 0.08); }
+.crm-stars { display: inline-flex; gap: 2px; } .crm-stars svg { width: 15px; height: 15px; fill: var(--sun); stroke: #b98b00; stroke-width: 0.8; stroke-linejoin: round; }
+.crm-rev em { font-style: normal; font-size: 12px; color: var(--ink-2); } .crm-rev em.new { padding: 3px 9px; border-radius: 10px; background: var(--sky-soft); color: var(--ink); font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+.app .band__head .lead, .plans-band .band__head .lead { max-width: 34em; color: var(--ink-2); }
+.app__note { margin-top: 16px; color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) { .crm.is-tabs .crm__panel.is-on { animation: crm-in 0.5s var(--ease) both; } @keyframes crm-in { from { opacity: 0; transform: translateY(10px); } } }
+@media (min-width: 900px) {
+.crm__body { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 470px; }
+.crm__side { flex-direction: column; overflow: visible; padding: 14px 10px; } .crm__side button { width: 100%; }
+.crm__panel { padding: 26px 28px 30px; } .crm__line { font-size: 18px; margin-bottom: 20px; }
+.crm-talk { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; } .crm-threads li.on { border-radius: 12px 12px 0 0; }
+.crm-grid { grid-template-rows: repeat(4, 60px); }
+}
+.plans { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+@media (min-width: 700px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .plans { grid-template-columns: repeat(5, 1fr); gap: 12px; } }
+.plan { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; align-content: start; padding: 26px 22px 22px; background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.plan h3 { font: 400 clamp(24px, 6vw, 28px)/1 var(--font); min-height: 2em; letter-spacing: -0.01em; text-transform: uppercase; }
+.plan__line { color: var(--ink-2); font-size: 15px; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; align-content: start; font-size: 15px; }
+.plan ul li, .every li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; } .plan ul svg, .every svg { width: 20px; height: 20px; margin-top: 1px; }
+.plan .btn { margin-top: 10px; width: 100%; padding-inline: 12px; font-size: 15px; }
+.plan--star { background: var(--ink); color: var(--parchment); box-shadow: var(--lift); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.plan--star .plan__line { color: #c9c8c3; } .plan--star .btn--solid { background: var(--parchment); color: var(--ink); border-color: var(--parchment); } .plan--star .btn--solid:hover { background: #fff; }
+.plan__most { position: absolute; right: 14px; top: 14px; padding: 4px 9px 3px; border-radius: 10px; background: var(--iris-line, linear-gradient(90deg, #78bae6, #f06ba8, #facb0e)); color: var(--ink); }
+@media (min-width: 1200px) { .plan--star { margin-block: -14px; padding-top: 44px; } .plan__most { left: 22px; right: auto; top: 16px; } }
+.every { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 12px 30px; font-size: 16px; }
+@media (min-width: 700px) { .every { grid-template-columns: repeat(2, 1fr); } } @media (min-width: 1200px) { .every { grid-template-columns: repeat(4, 1fr); } }
+.plans__more { margin-top: 30px; }
+.hero { position: relative; }
+.hero__scroll { display: none; }
+@media (min-width: 1000px) and (min-height: 620px) {
+.hero .display .line:nth-child(1) { translate: -11% 0; } .hero .display .line:nth-child(2) { translate: 13% 0; } .hero .display .line:nth-child(3) { translate: -6% 0; }
+.hero__scroll { display: inline-flex; align-items: center; gap: 8px; position: absolute; left: var(--pad); bottom: 30px; margin: 0; } 
+.hero__scroll svg { width: 9px; height: 11px; }
+}
+@media (min-width: 1000px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) { .hero__scroll svg { animation: nudge 1.8s ease-in-out infinite; } @keyframes nudge { 50% { transform: translateY(4px); } } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arvrik.com/"},{"@type":"ListItem","position":2,"name":"Trades","item":"https://arvrik.com/trades.html"},{"@type":"ListItem","position":3,"name":"Electrical","item":"https://arvrik.com/trades/electrical.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can the site show my license number?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send us your license and insurance details and we put them where customers look."}},{"@type":"Question","name":"Most of my work comes from referrals. Why would I need this?","acceptedAnswer":{"@type":"Answer","text":"People who get your name still look you up before they call. The site gives them something to see, and the system answers when you can’t."}},{"@type":"Question","name":"Is there a contract?","acceptedAnswer":{"@type":"Answer","text":"No. It’s free for 2 weeks, then month to month, and you can cancel any time."}}]}</script>
@@ -323,12 +405,203 @@ background: conic-gradient(from 20deg, #9fcdee, #f4a8ca 22%, #fbd764 44%, #fff0b
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top__in">
   <a class="logo" href="../" aria-label="Arvrik home"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 76" role="img" aria-label="Arvrik"><path id="mark" fill="currentColor" fill-rule="evenodd" d="M 197.4 13.1 C 194.8 13.4, 192.4 15.2, 191.1 17.9 C 190.6 18.9, 190.5 19, 189 23.7 C 188.4 25.6, 187.7 27.7, 187.5 28.4 C 186.9 30.1, 186.3 32, 185 36 C 184.4 37.7, 183.9 39.6, 183.7 40 C 183.5 40.5, 183.2 41.5, 183 42.1 C 182.4 44, 178.6 55.7, 178.3 56.4 C 178 57.5, 178 58.7, 178.4 58.9 C 178.5 59, 179.9 59, 183.2 59 C 188.9 59, 188.5 59.1, 188.9 57.5 C 189 57.1, 189.2 56.4, 189.4 56 C 189.5 55.6, 189.8 54.9, 189.9 54.4 C 189.9 54, 190.2 53.3, 190.4 52.8 C 190.5 52.4, 190.8 51.6, 190.9 51.2 C 191 50.7, 191.2 50, 191.4 49.5 C 191.6 49.1, 191.9 48.4, 191.9 48 C 192 47.5, 192.2 46.9, 192.4 46.5 C 192.6 46.1, 192.8 45.4, 192.9 44.9 C 193 44.4, 193.2 43.7, 193.4 43.4 C 193.6 43, 193.8 42.3, 193.9 41.8 C 194 41.3, 194.2 40.7, 194.4 40.4 C 194.5 40, 194.8 39.3, 194.9 38.8 C 195.1 38.2, 195.3 37.3, 195.5 36.8 C 195.9 35.8, 196.3 34.5, 197.5 30.7 C 197.8 29.6, 198.3 28.3, 198.5 27.8 C 198.6 27.3, 198.9 26.4, 199.1 25.8 C 199.4 24.7, 199.8 24.2, 200.4 24 C 201 23.7, 261.3 23.8, 262.9 24 C 267.2 24.7, 269.3 28.5, 266.7 31 C 265.9 31.8, 263.3 32.8, 261.9 33 C 261.4 33.1, 260.6 33.2, 260 33.2 C 259.2 33.3, 252.5 33.4, 232.2 33.4 C 205.6 33.5, 205.6 33.5, 204.7 33.7 C 203.5 34.1, 203.3 34.2, 202.1 35.1 C 199.5 37, 198.9 38.1, 198.9 40.5 C 198.9 43.4, 199.9 44.1, 204.9 44.5 C 208 44.8, 208.3 44.8, 210.6 44.9 C 212.6 45, 213.8 45.2, 214.6 45.5 C 214.8 45.5, 215.7 45.7, 216.5 45.9 C 217.3 46.1, 218.4 46.3, 219 46.5 C 219.5 46.7, 220.4 46.9, 220.9 47 C 222.6 47.3, 225.5 48.5, 229.2 50.3 C 230.9 51.2, 231.9 51.7, 234.6 53.2 C 235.2 53.6, 236.1 54.1, 236.7 54.4 C 243.5 58.3, 249.5 61.1, 252.9 61.9 C 253.9 62.2, 254.8 62.4, 254.9 62.5 C 255.4 62.7, 260.6 63.7, 262.3 64 C 265.8 64.5, 271.1 64.7, 271.5 64.3 C 271.9 64, 272.6 62.6, 272.9 61.2 C 273.1 60.6, 273.3 59.8, 273.5 59.4 C 273.6 59.1, 273.8 58.5, 273.9 58.1 C 274 57.7, 274.2 56.9, 274.4 56.5 C 274.8 55.4, 274.8 54.2, 274.5 54 C 274.4 53.9, 273.6 53.8, 272.7 53.7 C 268.4 53.4, 265.5 53.1, 264.6 52.8 C 264.2 52.7, 262.3 52.2, 260.6 51.8 C 255.3 50.4, 247 46.6, 246.3 45.2 C 245.9 44.4, 246.3 44.3, 250.9 44.3 C 252.9 44.3, 254.9 44.3, 255.5 44.2 C 256 44.1, 257.3 44, 258.4 44 C 259.7 43.9, 260.6 43.7, 261.1 43.6 C 261.4 43.5, 262.5 43.2, 263.4 42.9 C 265.1 42.5, 266.5 42, 267.2 41.5 C 267.4 41.4, 267.9 41.1, 268.4 40.9 C 271.1 39.5, 273.5 37.5, 275.2 35.3 C 275.7 34.6, 276.3 33.7, 276.7 33.2 C 277.4 32.2, 277.4 32.2, 277.9 31 C 278.1 30.5, 278.4 29.8, 278.6 29.4 C 279.5 27.1, 279.3 22, 278.2 19.9 C 276.7 17.3, 274.7 15.4, 272.3 14.5 C 269 13.2, 269.4 13.4, 267 13.2 C 265.3 13, 198.4 12.9, 197.4 13.1 M 423.5 13.1 C 421 13.5, 418.7 15.2, 417.4 17.7 C 416.9 18.7, 416.7 19.1, 414.9 24.6 C 414.3 26.6, 413.6 28.8, 413.4 29.4 C 413.2 30, 412.5 32, 411.9 33.9 C 411.4 35.7, 410.7 37.7, 410.5 38.5 C 409.9 40, 409.4 41.8, 408 46 C 407.4 47.7, 406.8 49.8, 406.5 50.6 C 406.2 51.5, 405.6 53.3, 405.2 54.7 C 404.2 57.8, 404 58.7, 404.6 58.9 C 404.7 59, 406.7 59, 409.5 59 C 414.8 59, 414.5 59, 414.9 58.1 C 415 57.9, 415.2 57.2, 415.4 56.7 C 415.6 56.2, 415.8 55.4, 415.9 55.1 C 416 54.7, 416.2 54.1, 416.4 53.6 C 416.6 53.2, 416.8 52.5, 416.9 52 C 417 51.5, 417.2 50.8, 417.4 50.4 C 417.6 50, 417.8 49.3, 417.9 48.9 C 418 48.4, 418.2 47.7, 418.4 47.3 C 418.6 46.9, 418.8 46.2, 418.9 45.7 C 419 45.3, 419.2 44.6, 419.4 44.2 C 419.6 43.8, 419.8 43.1, 419.9 42.6 C 420 42.2, 420.2 41.5, 420.4 41 C 420.6 40.6, 420.8 39.9, 420.9 39.5 C 421 39, 421.2 38.4, 421.4 38 C 421.5 37.7, 421.8 36.9, 422 36.3 C 422.1 35.7, 422.4 34.8, 422.6 34.3 C 422.7 33.8, 423.1 32.6, 423.5 31.6 C 423.8 30.7, 424.2 29.5, 424.3 29 C 424.5 28.5, 424.7 27.7, 424.9 27.2 C 425.6 24.6, 426 24.1, 426.9 23.9 C 427.6 23.8, 485.2 23.8, 487.4 23.9 C 490.1 24.1, 490.8 24.3, 492.3 25.4 C 493.8 26.6, 494.2 27.1, 494.1 28.5 C 494 30.4, 493.2 31.3, 490.7 32.3 C 487.8 33.4, 490 33.3, 458.6 33.4 C 431.9 33.5, 431.9 33.5, 431.1 33.7 C 425.7 35.2, 422.9 41.7, 426.9 43.7 C 428 44.2, 430.7 44.6, 436.8 44.9 C 439.2 45, 439.5 45.1, 441 45.5 C 441.6 45.7, 442.4 45.9, 442.9 45.9 C 443.4 46, 444.3 46.3, 445 46.4 C 445.7 46.6, 446.7 46.9, 447.2 47 C 448.3 47.2, 450 47.8, 452.1 48.8 C 454.1 49.6, 457.2 51.2, 457.7 51.4 C 457.9 51.6, 458.8 52.1, 459.8 52.7 C 460.8 53.2, 461.9 53.8, 462.3 54.1 C 462.7 54.3, 463.3 54.6, 463.6 54.7 C 464.1 55, 465.6 55.9, 466.8 56.5 C 470.7 58.7, 476.3 61.2, 478.6 61.8 C 479.3 62, 480.2 62.2, 480.7 62.4 C 481.6 62.6, 485.7 63.5, 487.3 63.8 C 487.8 63.8, 488.8 64, 489.5 64.1 C 490.8 64.3, 494.2 64.5, 496.3 64.5 C 498 64.5, 498.5 64, 498.9 62.1 C 499 61.5, 499.2 60.8, 499.4 60.4 C 499.6 60, 499.8 59.2, 499.9 58.7 C 500.1 58.2, 500.4 57.3, 500.5 56.8 C 500.8 55.9, 500.9 55.7, 500.9 55 C 500.9 53.9, 500.9 53.9, 498.9 53.7 C 492 53.1, 491.7 53.1, 489.7 52.5 C 489.2 52.3, 488.3 52.1, 487.8 52 C 483.5 50.9, 481.6 50.2, 477.1 48 C 473.8 46.3, 472.8 45.7, 472.4 45.1 C 472.1 44.4, 472.7 44.3, 477.1 44.3 C 479.1 44.3, 481.1 44.3, 481.7 44.2 C 482.3 44.1, 483.6 44, 484.7 44 C 486.4 43.8, 486.8 43.8, 487.6 43.5 C 488.1 43.3, 489.2 43.1, 489.9 42.9 C 493.5 41.9, 497.4 39.7, 500.2 36.8 C 501.2 35.8, 503.5 32.5, 504 31.5 C 504.5 30.3, 505 29.5, 505.4 29 C 506.2 28.2, 506.2 27.7, 506 24 C 505.7 19.4, 505.7 19.3, 504.9 19.2 C 504.3 19.1, 504.1 19, 503.4 18.1 C 502.2 16.5, 499.9 15, 497.4 14.1 C 494.2 12.9, 497.4 13, 457.7 13 C 439.1 13, 423.7 13.1, 423.5 13.1 M 129 13.3 C 127.3 13.6, 126.6 13.9, 123.2 15.4 C 121.6 16.1, 118 18.8, 116 20.7 C 115.3 21.5, 113.7 22.9, 112.5 24 C 110.3 26, 107.5 28.7, 101.9 34.4 C 100.4 36.1, 98.5 37.9, 97.8 38.5 C 97.2 39.1, 95.9 40.3, 95 41.2 C 94 42.1, 92.6 43.3, 91.9 43.9 C 91.1 44.4, 90.1 45.2, 89.7 45.6 C 88.7 46.4, 87.1 47.5, 85.1 48.7 C 84.5 49, 83.7 49.5, 83.4 49.7 C 82.3 50.4, 81.6 50.8, 78.3 51.9 C 77.7 52.1, 76.9 52.4, 76.5 52.6 C 76.1 52.8, 75.1 53, 74.2 53.1 C 73.4 53.3, 72.2 53.5, 71.5 53.7 C 70.2 53.9, 70.2 53.9, 51.6 54 C 30.3 54.1, 32.6 53.9, 32.3 55.1 C 32.2 55.4, 32 55.9, 31.9 56.2 C 31.4 57.7, 30.5 60.4, 30.1 61.9 C 29.7 63, 29.7 64.3, 30 64.5 C 30.3 64.6, 65.6 64.6, 67.1 64.5 C 67.7 64.4, 69.2 64.3, 70.5 64.2 C 72.9 64, 73.7 63.9, 74.6 63.5 C 74.9 63.4, 75.7 63.1, 76.4 63 C 78.7 62.3, 79.7 61.9, 82.6 60.6 C 85.8 59, 86.8 58.5, 88.3 57.4 C 89 57, 90.4 56.1, 91.5 55.4 C 92.6 54.7, 94 53.7, 94.5 53.3 C 95.1 52.8, 96.1 52, 96.8 51.5 C 98.3 50.4, 98.6 50.2, 102.4 46.6 C 106.1 43.2, 109.4 40, 115.5 34 C 122.5 26.9, 125.7 24.2, 127.3 24 C 128.4 23.9, 129.7 25.5, 130.7 28.3 C 130.9 28.8, 131.2 29.6, 131.4 30.2 C 131.6 30.8, 131.9 31.7, 132 32.2 C 132.1 32.7, 132.3 33.5, 132.5 34 C 132.7 34.5, 132.9 35.4, 133 35.9 C 133.2 36.4, 133.4 37.4, 133.6 38 C 133.8 38.7, 134.2 40.1, 134.6 41.2 C 135.2 43.5, 135.5 44.4, 136.1 46.1 C 136.4 46.8, 136.8 47.9, 137 48.5 C 138.6 52.9, 141.8 57.6, 144.5 59.5 C 145.5 60.2, 145.9 60.6, 146.3 61.3 C 146.8 62.4, 146.8 62.4, 147.7 62.4 C 148.6 62.4, 149.4 62.6, 151.3 63.4 C 153.1 64.2, 158.1 64.7, 158.5 64.2 C 158.7 64, 159.2 62.7, 159.7 61.4 C 160.1 60.1, 160.4 59.2, 161.1 57.3 C 162.1 54.2, 162.1 53.9, 160.1 53.6 C 157.7 53.2, 156.7 52.8, 154.2 51.3 C 153.1 50.6, 150.5 47.8, 149.9 46.5 C 149.3 45.2, 148.3 43.1, 147.7 41.5 C 146.1 37.2, 145.9 36.6, 145.9 35 C 145.9 31.9, 145.7 30.6, 145.1 30.6 C 144.4 30.6, 144.3 30.4, 143.5 28.1 C 141 20.2, 140.9 19.9, 139 17.3 C 136.6 13.9, 133.3 12.5, 129 13.3 M 305.7 13.3 C 305.5 13.5, 305.4 13.6, 305.2 14.2 C 305.1 14.6, 304.8 15.3, 304.6 15.8 C 304.5 16.2, 304.3 16.6, 304.3 16.7 C 304.3 16.7, 303.9 18, 303.4 19.5 C 302 23.9, 302 23.9, 304.5 24.2 C 306.6 24.5, 307.4 24.6, 308 24.9 C 311.7 26.8, 312.1 27.1, 314 29 C 316 31, 316.3 31.5, 317.9 34.5 C 319.5 37.6, 320.6 40.1, 321.5 42.9 C 321.9 43.8, 322.3 45, 322.5 45.5 C 322.9 46.5, 324.1 50.3, 324.1 50.4 C 324.1 50.8, 326 55.6, 326.8 57.1 C 328.3 60.2, 331.2 63.1, 333.4 63.9 C 337.1 65, 342.4 63.9, 346.4 61.1 C 347 60.7, 348 60, 348.7 59.5 C 351.1 58, 353 56.2, 362.4 46.8 C 374 35.3, 378.1 31.7, 382.4 29.3 C 386 27.2, 386.5 26.9, 389.5 25.7 C 391.8 24.7, 392.6 24.5, 395.3 24.2 C 398.1 23.8, 398.4 23.6, 398.9 21.4 C 399 21, 399.2 20.2, 399.4 19.9 C 399.6 19.5, 399.8 18.8, 399.9 18.4 C 400 18, 400.3 17.1, 400.6 16.4 C 401.1 15, 401.3 13.5, 401 13.3 C 400.3 12.8, 395.3 13.6, 391.9 14.6 C 391.3 14.8, 390.4 15.1, 389.9 15.2 C 388.8 15.6, 387.6 16.1, 385.6 17 C 381.6 18.8, 382 18.6, 379.9 19.9 C 379.3 20.3, 378.4 20.8, 378.1 21.1 C 377.7 21.4, 377.1 21.7, 376.7 22 C 376 22.4, 373.1 24.5, 372.1 25.2 C 369.8 27.1, 368.9 27.9, 368.1 28.6 C 365.5 30.9, 362.3 34, 356 40.3 C 350.8 45.4, 348.6 47.6, 346.6 49.2 C 345.3 50.4, 343.8 51.7, 343.4 52.1 C 340.9 54.4, 340.1 54.3, 338.5 51.9 C 337.5 50.3, 337.4 50.1, 335.9 46.2 C 334 41.2, 333.8 40.8, 332.4 37 C 331.7 34.9, 330.4 31.6, 329.1 28.8 C 328.6 27.7, 327.9 26.4, 327.3 25.4 C 327 25, 326.6 24.3, 326.4 23.9 C 325.9 23.3, 325.7 23, 323.5 20.5 C 322.1 19, 321.5 18.4, 320.1 17.5 C 317.5 15.9, 317 15.6, 315.6 15.1 C 315 14.9, 314.3 14.7, 314 14.5 C 311.8 13.6, 306.5 12.8, 305.7 13.3 M 635.1 13.2 C 634.7 13.2, 633.3 13.3, 632.1 13.4 C 624.5 14.1, 624.5 14.1, 622.6 14.6 C 622 14.8, 621.1 15, 620.6 15.1 C 620.2 15.1, 619.3 15.3, 618.6 15.5 C 618 15.7, 617 15.9, 616.3 16 C 614.5 16.4, 611.5 17.2, 610.2 17.5 C 609.6 17.7, 608.4 18.1, 607.5 18.4 C 605.9 18.9, 603.9 19.6, 601.1 20.6 C 599.6 21.2, 597.8 21.9, 595.2 23.1 C 593.7 23.7, 592.4 24.3, 590.4 25.2 C 590 25.3, 588.8 25.8, 587.9 26.2 C 586.9 26.7, 585.4 27.3, 584.6 27.6 C 583.9 27.9, 582.8 28.3, 582.2 28.5 C 581.2 28.9, 580.4 29.2, 577.6 30.2 C 576 30.8, 573.5 31.4, 569 32.2 C 568.6 32.3, 567.8 32.5, 567.3 32.6 C 566.2 32.8, 563.6 33.1, 561.1 33.2 C 558.1 33.3, 558.1 33.8, 560.6 26.1 C 562.7 19.7, 562.8 19.1, 562.1 18.8 C 561.3 18.5, 552.9 18.7, 552.6 19 C 552.2 19.3, 551.6 20.8, 551.2 22.4 C 551 23, 550.8 23.8, 550.6 24.2 C 550.4 24.6, 550.2 25.2, 550.1 25.7 C 550 26.2, 549.8 26.9, 549.6 27.3 C 549.4 27.7, 549.2 28.4, 549.1 28.9 C 549 29.3, 548.8 30, 548.6 30.4 C 548.4 30.8, 548.2 31.5, 548.1 31.9 C 548 32.4, 547.8 33.1, 547.6 33.5 C 547.4 33.8, 547.2 34.6, 547.1 35.2 C 546.9 35.7, 546.7 36.4, 546.6 36.7 C 546.4 37, 546.2 37.7, 546.1 38.1 C 546 38.6, 545.8 39.3, 545.6 39.7 C 545.4 40.1, 545.2 40.8, 545.1 41.2 C 545 41.6, 544.7 42.4, 544.6 42.9 C 544.4 43.4, 543.9 44.8, 543.5 46 C 542.8 48.2, 541.5 52.1, 540.4 55.4 C 539.7 57.7, 539.6 58.6, 540.1 58.9 C 540.6 59.2, 549.3 59, 549.7 58.7 C 550.1 58.3, 550.7 56.9, 550.9 55.9 C 551 55.4, 551.2 54.7, 551.4 54.3 C 551.6 54, 551.8 53.3, 551.9 52.8 C 552 52.4, 552.3 51.5, 552.5 50.9 C 552.7 50.3, 553.2 48.9, 553.6 47.6 C 554.6 44.5, 554.8 44.3, 556.6 44.4 C 561.9 44.7, 563.7 44.9, 564.8 45.3 C 565.1 45.4, 566 45.7, 566.7 45.8 C 570.2 46.7, 572.9 47.7, 574.9 48.8 C 575.6 49.2, 576.5 49.7, 576.8 49.9 C 577.2 50.1, 577.6 50.3, 577.6 50.4 C 577.7 50.4, 578.1 50.7, 578.5 50.9 C 579.5 51.5, 582.7 53.3, 584.5 54.3 C 588.5 56.7, 594.2 59.6, 595.5 59.9 C 595.6 60, 596.1 60.2, 596.6 60.4 C 597.6 60.7, 599.5 61.3, 601.9 61.9 C 602.8 62.1, 603.7 62.4, 604 62.5 C 604.4 62.6, 605.4 62.8, 606.4 63 C 607.3 63.1, 608.8 63.3, 609.6 63.5 C 611.8 63.9, 615.6 64.2, 620.7 64.5 C 622.4 64.6, 622.6 64.4, 622.9 62.9 C 623 62.5, 623.2 61.8, 623.4 61.3 C 623.6 60.9, 623.8 60.1, 623.9 59.7 C 624 59.2, 624.3 58.1, 624.6 57.3 C 625.7 54.1, 625.7 54, 622.5 53.7 C 616.3 53.3, 611.2 52.5, 608.4 51.6 C 607.9 51.5, 607 51.3, 606.3 51.1 C 603.6 50.5, 598.7 48.2, 594.1 45.6 C 593.7 45.3, 592.8 44.8, 592.3 44.5 C 591.8 44.2, 590.6 43.5, 589.6 42.9 C 588.6 42.4, 587.7 41.9, 587.5 41.8 C 587.1 41.5, 584.9 40.3, 584.3 40 C 582.7 39.2, 583.2 38.5, 585.9 37.4 C 589 36.2, 593.6 34.2, 598.5 32 C 599.6 31.5, 600.9 31, 601.4 30.8 C 601.9 30.6, 603 30.2, 604 29.9 C 607.7 28.6, 612.2 27.1, 613.5 26.8 C 614.2 26.6, 615.6 26.3, 616.5 26.2 C 617.5 26, 619 25.6, 620 25.4 C 623 24.7, 625.5 24.4, 630.8 24.1 C 635.8 23.8, 635.6 23.9, 636.2 22 C 636.3 21.5, 636.8 19.9, 637.2 18.6 C 637.7 17.3, 638.1 15.8, 638.3 15.4 C 639 13.1, 638.8 13, 635.1 13.2 M 530.6 18.7 C 530 19, 529.6 19.8, 529.1 21.4 C 529 21.9, 528.7 22.8, 528.5 23.4 C 528.1 24.6, 527.5 26.4, 526.6 29.4 C 526.2 30.4, 525.8 31.7, 525.7 32.2 C 525.5 32.7, 525.2 33.4, 525.2 33.8 C 525.1 34.1, 524.8 34.8, 524.7 35.3 C 524.5 35.8, 524 37.1, 523.7 38.2 C 523.4 39.3, 522.9 40.7, 522.7 41.5 C 522.4 42.2, 521.9 43.6, 521.6 44.7 C 521.3 45.8, 520.8 47.1, 520.7 47.6 C 520.5 48.1, 520 49.4, 519.7 50.5 C 519.4 51.6, 518.9 53, 518.7 53.8 C 517.6 57, 517.5 57.3, 517.5 58.1 C 517.5 59.1, 517.2 59, 522.7 59 C 527.3 59, 527.3 59, 527.5 58.7 C 527.8 58.4, 528.6 56.6, 528.9 55.3 C 529 54.8, 529.2 54.2, 529.4 53.9 C 529.5 53.5, 529.7 52.8, 529.9 52.4 C 530 51.9, 530.3 51, 530.4 50.5 C 530.6 50, 531.1 48.7, 531.4 47.6 C 531.7 46.5, 532.2 45.1, 532.4 44.5 C 532.6 43.9, 533.1 42.4, 533.5 41.2 C 533.8 40.1, 534.3 38.8, 534.4 38.4 C 534.6 37.9, 535 36.6, 535.4 35.5 C 536.6 31.7, 537 30.3, 537.4 29.3 C 537.5 28.8, 537.8 28, 537.9 27.6 C 538 27.2, 538.3 26.4, 538.4 25.9 C 540.2 20.8, 540.6 19, 539.9 18.7 C 539.5 18.5, 531 18.6, 530.6 18.7 M 14.9 48.4 C 8.8 50.1, 9.9 58.9, 16.2 58.9 C 18.9 58.9, 20.5 57.7, 21.4 55 C 22.5 51.4, 18.6 47.4, 14.9 48.4"/></svg></a>
-  <nav class="wide" aria-label="Main"><ul><li><a href="../">Home</a></li><li><details class="drop" name="nav"><summary>Products</summary><div class="drop__panel"><ul><li><a href="../products/website.html">Your website</a></li><li><a href="../products/missed-call-text-back.html">Missed-call text back</a></li><li><a href="../products/lead-follow-up.html">Lead replies and follow-up</a></li><li><a href="../products/google-reviews.html">Google reviews</a></li><li><a href="../products/one-inbox.html">One inbox app</a></li><li><a href="../products/social-posts.html">Social posts done for you</a></li></ul></div></details></li><li><a href="../examples.html">Examples</a></li><li><details class="drop" name="nav"><summary aria-current="true">About</summary><div class="drop__panel"><ul><li><a href="../about.html">About us</a></li><li><a href="../trades.html" aria-current="true">Trades</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../start.html">Contact</a></li></ul></div></details></li></ul></nav>
+  <nav class="wide" aria-label="Main"><ul><li><a href="../">Home</a></li><li><details class="drop" name="nav"><summary>Products</summary><div class="drop__panel"><ul><li><a href="../products/website.html">Your website</a></li><li><a href="../products/missed-call-text-back.html">Missed-call text back</a></li><li><a href="../products/lead-follow-up.html">Lead replies and follow-up</a></li><li><a href="../products/google-reviews.html">Google reviews</a></li><li><a href="../products/one-inbox.html">One inbox app</a></li><li><a href="../products/social-posts.html">Social posts done for you</a></li></ul></div></details></li><li><a href="../examples.html">Examples</a></li><li><a href="../plans.html">Plans</a></li><li><details class="drop" name="nav"><summary aria-current="true">About</summary><div class="drop__panel"><ul><li><a href="../about.html">About us</a></li><li><a href="../trades.html" aria-current="true">Trades</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../start.html">Contact</a></li></ul></div></details></li></ul></nav>
   <a class="btn" href="https://api.leadconnectorhq.com/widget/booking/wMbs5WKUtmR2TenAD4WJ"><span class="wide">Book a 30-minute call</span><span class="narrow">Book a call</span></a>
-  <details class="menu narrow"><summary>Menu</summary><nav class="menu__panel" aria-label="Main"><ul><li><a href="../">Home</a></li><li class="menu__group"><span class="label">Products</span><ul><li><a href="../products/website.html">Your website</a></li><li><a href="../products/missed-call-text-back.html">Missed-call text back</a></li><li><a href="../products/lead-follow-up.html">Lead replies and follow-up</a></li><li><a href="../products/google-reviews.html">Google reviews</a></li><li><a href="../products/one-inbox.html">One inbox app</a></li><li><a href="../products/social-posts.html">Social posts done for you</a></li></ul></li><li><a href="../examples.html">Examples</a></li><li class="menu__group"><span class="label">About</span><ul><li><a href="../about.html">About us</a></li><li><a href="../trades.html" aria-current="true">Trades</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../start.html">Contact</a></li></ul></li><li><a href="../start.html">Start my free 2 weeks</a></li></ul></nav></details>
+  <details class="menu narrow"><summary>Menu</summary><nav class="menu__panel" aria-label="Main"><ul><li><a href="../">Home</a></li><li class="menu__group"><span class="label">Products</span><ul><li><a href="../products/website.html">Your website</a></li><li><a href="../products/missed-call-text-back.html">Missed-call text back</a></li><li><a href="../products/lead-follow-up.html">Lead replies and follow-up</a></li><li><a href="../products/google-reviews.html">Google reviews</a></li><li><a href="../products/one-inbox.html">One inbox app</a></li><li><a href="../products/social-posts.html">Social posts done for you</a></li></ul></li><li><a href="../examples.html">Examples</a></li><li><a href="../plans.html">Plans</a></li><li class="menu__group"><span class="label">About</span><ul><li><a href="../about.html">About us</a></li><li><a href="../trades.html" aria-current="true">Trades</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../start.html">Contact</a></li></ul></li><li><a href="../start.html">Start my free 2 weeks</a></li></ul></nav></details>
 </div></header>
 <div class="roam roam--pic" aria-hidden="true"><div class="sphere"><img class="sphere__clip" src="../img/hero-sphere-poster.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div></div>
-<main id="main">
+
+<script>(function () {
+var d = document, w = window, root = d.documentElement, el = d.querySelector('.hero .sphere, .roam .sphere'), hero = (el && el.closest('.hero')) || root, // every page: the hero's sphere on the home page, the roaming one elsewhere
+sw = /[?&]sphere=(hq|sw)/.exec(location.search), hq = sw && sw[1] === 'hq', // checks: sw allows WebGL with no graphics chip, hq also skips the speed test
+mq = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'),
+fb, dead, cv, gl, pr, U = {}, n, q = 1, live, vis = 1, run, raf, last, t = 0, born = 0, slow = 0, cnt = 0, acc = 0,
+X = 0, Y = 0, hover, down, pid, p0, a0, grab, px = 0, py = 9,
+hx = 0, hy = 2, hs = 0, bx = 0, by = 0, pv = 0, pw = 0, gx = 0, gy = 0, gvx = 0, gvy = 0, yaw = 0, pit = 0, vy = 0, vp = 0;
+w.arvrikLive = function (f) { fb = f; if (dead) f(); }; // the clip's script hands over its starter; we call it only if we cannot run
+function fail() {
+if (dead) return;
+dead = 1; live = run = 0;
+el.classList.remove('is-live');
+hero.classList.remove('is-orb', 'is-grab');
+if (cv) setTimeout(function () { cv.remove(); }, 700);
+if (fb) fb();
+}
+if (!el || !mq || mq.matches) { dead = 1; return; }
+if (mq.addEventListener) mq.addEventListener('change', fail);
+var VS = 'attribute vec3 p;uniform mediump mat3 R;uniform float T;uniform vec4 A,B,G;varying vec3 vN,vQ;varying float vI,vD;' +
+'float W(vec3 q){vec3 s=q+.25*sin(q.zxy*2.4+T*vec3(.13,.17,.11));' +
+'return .38*sin(dot(s,vec3(1.9,1.2,-.8))+T*.17)+.33*sin(dot(s,vec3(-2.2,3.4,1.9))-T*.21+1.7)+.29*sin(dot(s,vec3(2.9,-2.5,3.1))+T*.26+4.);}' +
+'vec3 P(vec3 n){float a=dot(n,A.xyz)-1.,b=dot(n,B.xyz)-1.;' +
+'float e=G.w*.06*W(R*n)+A.w*(.21*exp(3.*a)-.02)+B.w*(.07*exp(5.*b)-.27*exp(16.*b));' +
+'vec3 v=n*(1.+e);v.xy=v.xy*(1.+.04*G.z)+G.xy*exp(1.6*b)+A.xy*A.w*.08;v.z*=1.-.22*G.z;v.xy*=1.+.14*v.z;return v;}' +
+'void main(){vec3 t=normalize(cross(p,abs(p.y)<.9?vec3(0,1,0):vec3(1,0,0))),u=cross(p,t);' +
+'vec3 a=P(p),b=P(normalize(p+t*.03)),c=P(normalize(p+u*.03));' +
+'vN=cross(b-a,c-a);vQ=R*p;vI=W(R*(p*.7-vec3(0,0,.5))*1.6+2.);vD=B.w*exp(16.*dot(p,B.xyz)-16.);gl_Position=vec4(a.xy*.625,0,1);}',
+FS = 'precision mediump float;uniform mat3 R;uniform vec3 H;uniform float E;varying vec3 vN,vQ;varying float vI,vD;vec3 c;float s;' +
+'void L(vec3 q,vec3 d,float k,vec4 l){float w=l.w*exp(k*(dot(q,d)-1.));c+=w*l.rgb;s+=w;}' +
+'vec3 K(vec3 q){q.z=abs(q.z);c=vec3(0);s=0.;' +
+'L(q,vec3(.34,.79,.51),4.5,vec4(1,.87,.2,1.4));' +
+'L(q,vec3(.86,.22,.46),4.5,vec4(.99,.52,.12,1));' +
+'L(q,vec3(.3,-.1,.95),3.,vec4(.97,.42,.34,1));' +
+'L(q,vec3(.55,-.68,.48),4.5,vec4(.97,.45,.68,1));' +
+'L(q,vec3(0,-.95,.31),5.,vec4(.78,.6,.95,1));' +
+'L(q,vec3(-.52,-.48,.71),5.,vec4(1,.98,.96,1.3));' +
+'L(q,vec3(-.93,-.2,.3),5.,vec4(.48,.77,1,1));' +
+'L(q,vec3(-.5,.5,.7),3.5,vec4(.86,.84,.92,1));' +
+'return c/s;}' +
+'void main(){vec3 n=normalize(vN);float z=max(n.z,0.),f=1.-z;' +
+'vec3 q=normalize(mix(normalize(vQ),R*n,.7)),k=K(q);' +
+'k=mix(k,max(k,K(normalize(vec3(-q.xy,q.z+.4)))),.6*z*smoothstep(-.3,.5,vI));' + // the far wall seen through the glass, in soft clouds
+'float e=clamp(vD,0.,1.),u=dot(n.xy,vec2(.707))/(length(n.xy)+.001);k=mix(k,k*k,.5*e)+.5*e*(1.-e);' + // pressed: deeper colour in the dent, light on its wall
+'k=mix(k,mix(mix(vec3(.45,.76,1),vec3(.9,.8,.96),smoothstep(-.7,0.,u)),mix(vec3(.98,.42,.16),vec3(1,.72,.2),smoothstep(0.,.5,n.y)),smoothstep(.1,.7,u)),.8*f*f*mix(1.,f,smoothstep(-.6,.2,u)));' + // the rim: sky lower left, orange upper right
+'float g=max(dot(n,vec3(-H.xy*.9,H.z)),0.);' +
+'k=mix(k,vec3(1,.98,.96),.7*pow(g,7.)+.35*pow(g,150.));' + // light gathered on the far side
+'float h=max(dot(n,H),0.);k=mix(k*k,k,min(1.,.5+.7*h));k+=(1.-k)*(.85*pow(h,70.)+.25*pow(h,12.));' + // one soft highlight
+'k=mix(k,k*k*(3.-2.*k),.35);' +
+'\n#ifdef D\nfloat a=clamp(n.z/fwidth(n.z),0.,1.);\n#else\nfloat a=smoothstep(0.,E,n.z);\n#endif\n' + // a crisp edge, one pixel soft
+'gl_FragColor=vec4(k*a,a);}';
+function sh(type, src) { var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+function make(dv) {
+var k = gl.getExtension('KHR_parallel_shader_compile');
+pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, (dv ? '#extension GL_OES_standard_derivatives : enable\n#define D\n' : '') + FS));
+gl.bindAttribLocation(pr, 0, 'p');
+gl.linkProgram(pr);
+(function ready() {
+if (dead) return;
+if (k && !gl.getProgramParameter(pr, k.COMPLETION_STATUS_KHR)) return setTimeout(ready, 30);
+if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return dv ? make(0) : fail();
+gl.useProgram(pr);
+'R T A B G H E'.split(' ').forEach(function (u) { U[u] = gl.getUniformLocation(pr, u); });
+size(); tune(0, 1e3);
+})();
+}
+function pre() {
+try {
+cv = d.createElement('canvas'); cv.className = 'sphere__gl'; cv.setAttribute('aria-hidden', 'true');
+gl = cv.getContext('webgl', { antialias: false, depth: false });
+var x = gl && gl.getExtension('WEBGL_debug_renderer_info'); // no graphics chip: too slow
+if (!gl || (!sw && /swiftshader|llvmpipe|software/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) return fail();
+cv.addEventListener('webglcontextlost', fail);
+} catch (e) { return fail(); }
+(w.requestIdleCallback || setTimeout)(function wait() {
+if (root.classList.contains('intro-on') || performance.now() < 1500) return setTimeout(wait, 150);
+init();
+}, { timeout: 2000 });
+}
+function init() {
+if (dead) return;
+var v = [], ix = [], i, j, a, th, NR = 72, NS = 120;
+for (i = 0; i <= NR; i++) for (j = 0, th = Math.PI * (1 - i / NR); j <= NS; j++) { a = 2 * Math.PI * j / NS; v.push(Math.sin(th) * Math.cos(a), Math.sin(th) * Math.sin(a), Math.cos(th)); }
+for (i = 0; i < NR; i++) for (j = 0; j < NS; j++) { a = i * (NS + 1) + j; ix.push(a, a + 1, a + NS + 1, a + NS + 1, a + 1, a + NS + 2); }
+n = ix.length;
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+gl.enable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+el.appendChild(cv);
+make(gl.getExtension('OES_standard_derivatives'));
+}
+function need() { return Math.min(1600, Math.round(cv.clientWidth * (w.arvrikOrbScale || 1) * Math.min(w.devicePixelRatio || 1, 2) * q)) || 2; }
+function size() {
+var s = need();
+if (cv.width !== s) { cv.width = cv.height = s; gl.viewport(0, 0, s, s); }
+gl.uniform1f(U.E, Math.min(.3, Math.sqrt(9.6 / s)));
+}
+function tune(i, best) {
+if (dead) return;
+var t0 = performance.now();
+draw();
+if (!i) return setTimeout(tune, 150, 1, best); // the first frame carries the start-up cost
+gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+best = Math.min(best, performance.now() - t0);
+if (i < 3) return setTimeout(tune, 20, i + 1, best);
+w.arvrikSphereMs = best;
+if (!hq && best > 18 && q > .6) { q *= .75; size(); return setTimeout(tune, 20, 1, 1e3); }
+if (!hq && best > 45) return fail();
+live = 1; born = t; el.classList.add('is-live'); go();
+}
+function go() {
+run = live && vis && !d.hidden;
+if (run && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+}
+function at(x, y) { var r = cv.getBoundingClientRect(), k = r.width * .3125; return [(x - r.left - r.width / 2) / k, (r.top + r.height / 2 - y) / k]; } // a point on the page, in sphere radii from the centre
+function draw() {
+var ca = Math.cos(pit), sa = Math.sin(pit), cb = Math.cos(yaw), sb = Math.sin(yaw), l, z,
+life = Math.min(1, Math.max(0, (t - born - .6) / 2.4)); // the shape wakes once the picture has handed over
+gl.uniformMatrix3fv(U.R, false, [cb, 0, sb, sa * sb, ca, -sa * cb, -ca * sb, sa, ca * cb]);
+gl.uniform1f(U.T, t);
+l = Math.hypot(hx, hy); z = Math.sqrt(Math.max(.04, 1 - l * l)); l = Math.hypot(l, z);
+gl.uniform4f(U.A, hx / l, hy / l, z / l, hs * (1 - .7 * Math.min(1, Math.abs(pv))));
+l = Math.hypot(bx, by); z = Math.sqrt(Math.max(.04, 1 - l * l)); l = Math.hypot(l, z);
+gl.uniform4f(U.B, bx / l, by / l, z / l, pv);
+gl.uniform4f(U.G, gx, gy, pv, life * life * (3 - 2 * life) * (w.arvrikOrbBlob || 1)); // motion.js: more liquid away from the hero
+var ax = .5 + .12 * Math.sin(.21 * t) + .3 * hx * hs, ay = .55 + .1 * Math.sin(.17 * t + 2) + .3 * hy * hs; l = Math.hypot(ax, ay, .72);
+gl.uniform3f(U.H, ax / l, ay / l, .72 / l);
+gl.clear(gl.COLOR_BUFFER_BIT);
+gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0);
+}
+function frame(now) {
+raf = 0;
+if (!run) return;
+var dt = last ? Math.min((now - last) / 1000, .05) : .016, k, e, ty = 0, tp = 0, tx = 0, tz = 0, near = 0, len, on;
+if (last && now - last < 250) { acc += now - last; if (++cnt === 60) { adapt(acc / 60); cnt = acc = 0; } }
+last = now; t += dt;
+if (!(cnt % 15)) { k = need(); if (k > cv.width * 1.3 || k < cv.width * 0.55) size(); } // grown or shrunk a lot on its travels: draw it at its new size
+if (hover || down) {
+k = at(X, Y); px = k[0]; py = k[1]; len = Math.hypot(px, py);
+near = Math.min(1, Math.max(0, (1.9 - len) / .8));
+on = len < 1;
+}
+if (hero.classList.contains('is-orb') !== !!(on && !down)) hero.classList.toggle('is-orb');
+e = 1 - Math.exp(-dt * 7);
+if (near) { len = Math.max(1, len / 1.5); if (hs < .01) e = 1; hx += (px / len - hx) * e; hy += (py / len - hy) * e; }
+hs += (near - hs) * (1 - Math.exp(-dt * 5));
+if (down) { // the dent follows the finger; the drag pulls and turns the body
+bx = px; by = py; tx = px - p0[0]; ty = py - p0[1];
+len = 1 + .45 * Math.hypot(tx, ty); tx /= len; tz = ty / len;
+ty = a0[0] + tx * 1.5; tp = a0[1] - tz * 1.5; tx *= .3; tz *= .3;
+}
+pw += (150 * ((down ? 1 : 0) - pv) - 11 * pw) * dt; pv += pw * dt;
+gvx += (95 * (tx - gx) - 9 * gvx) * dt; gx += gvx * dt;
+gvy += (95 * (tz + (w.arvrikOrbPull || 0) - gy) - 9 * gvy) * dt; gy += gvy * dt; // motion.js: the scroll tugs it a little
+ty += .1 * Math.sin(.17 * t) + .22 * hx * hs; tp += .07 * Math.sin(.13 * t + 1) - .22 * hy * hs; // a slow sway, and a lean toward the pointer
+k = down ? 70 : 9; e = down ? 15 : 3.4;
+vy += (k * (ty - yaw) - e * vy) * dt; yaw += vy * dt;
+vp += (k * (tp - pit) - e * vp) * dt; pit += vp * dt;
+draw();
+raf = requestAnimationFrame(frame);
+}
+function adapt(ms) {
+if (hq || ms < 40) { slow = 0; return; }
+if (q > .6) { q *= .75; size(); } else if (ms > 60 && ++slow > 1) fail();
+}
+function pos(e) { X = e.clientX; Y = e.clientY; }
+function up(e) { if (down && (!e || e.pointerId === pid)) { down = 0; hero.classList.remove('is-grab'); if (grab) hover = 0; } }
+w.addEventListener('pointermove', function (e) {
+if (e.pointerType === 'touch') { if (down && e.pointerId === pid) pos(e); return; }
+pos(e); hover = 1;
+if (down && !grab && !e.buttons) up(); // let go outside the window
+});
+w.addEventListener('pointerdown', function (e) {
+if (!run || e.button || down || (e.target.closest && e.target.closest('a,button,summary,input,label,dialog'))) return;
+var k = at(e.clientX, e.clientY);
+if (k[0] * k[0] + k[1] * k[1] > 1.1) return;
+pos(e); down = 1; pid = e.pointerId; grab = e.pointerType === 'touch'; p0 = k; a0 = [yaw, pit]; px = k[0]; py = k[1];
+hero.classList.add('is-grab');
+});
+w.addEventListener('pointerup', up);
+w.addEventListener('pointercancel', up);
+w.addEventListener('blur', function () { up(); hover = 0; });
+root.addEventListener('pointerleave', function () { hover = 0; });
+w.addEventListener('resize', function () { if (live) size(); });
+d.addEventListener('visibilitychange', go);
+if ('IntersectionObserver' in w) new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; go(); }).observe(el);
+if (d.readyState === 'complete') pre(); else w.addEventListener('load', function () { setTimeout(pre); });
+})();
+</script><main id="main">
 <section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../trades.html">Trades</a></li><li aria-current="page">Electrical</li></ol></nav><h1 class="display"><span>For electricians</span><span>on the job.</span></h1><div class="page-head__row"><p class="lead">People call an electrician when something feels unsafe, and they want an answer before they try the next number.</p><img class="page-head__photo" src="../img/gallery/electrical.webp" alt="An open electrical panel with tidy wiring and a work light" width="720" height="483" decoding="async" fetchpriority="high"></div></div></section>
 <section class="band" id="problem" aria-labelledby="problem-title"><div class="wrap">
   <div class="band__head band__head--label"><h2 class="label" id="problem-title">The problem</h2></div>
@@ -412,7 +685,9 @@ at('wall', -0.55, wide ? 0.84 : 0.8, 0.44, wide ? 0.95 : 0.8);
 at('products', -0.4, wide ? 0.1 : 0.16, 0.56, wide ? 1.15 : 0.95);
 if (pr) { place(top(pr) + ph * 0.36, (wide ? 0.9 : 0.86) * W, 0.5 * H, 1.05 * u); place(top(pr) + ph * 0.72, (wide ? 0.14 : 0.12) * W, 0.46 * H, 1.1 * u); }
 at('gallery', -0.35, 0.5, 0.56, 0.82);
+at('app', -0.4, wide ? 0.88 : 0.84, 0.3, 0.7);
 at('how', -0.4, wide ? 0.86 : 0.84, 0.38, 0.56);
+at('plans', -0.4, wide ? 0.12 : 0.14, 0.5, 1);
 at('why', -0.4, wide ? 0.07 : 0.1, 0.6, 0.92);
 at('faq', -0.4, wide ? 0.2 : 0.8, 0.62, 0.6);
 at('who', -0.4, wide ? 0.74 : 0.5, 0.52, 0.78);
@@ -426,7 +701,7 @@ var c = $('.close'); if (c) { place(top(c) - H * 0.7, 0.5 * W, 0.6 * H, 0.4 * u)
 }
 stops.sort(function (a, b) { return a[0] - b[0]; });
 }
-var stale = 0; function replan() { if (stale) return; stale = 1; requestAnimationFrame(function () { stale = 0; plan(); measureClose(); }); } // measure once a frame at most
+var stale = 0; function replan() { if (stale) return; stale = 1; requestAnimationFrame(function () { stale = 0; plan(); measureClose(); measureBits(); }); } // measure once a frame at most
 function want(y) {
 var i = 0, a, b, t; while (i < stops.length - 2 && stops[i + 1][0] <= y) i++;
 a = stops[i]; b = stops[i + 1] || a; t = b === a ? 0 : ease(clamp((y - a[0]) / Math.max(1, b[0] - a[0]), 0, 1));
@@ -460,7 +735,7 @@ var dot, dx = 0, dy = 0, ds = 1, dts = 1, seen = 0;
 if (fine) {
 dot = d.createElement('div'); dot.className = 'cur'; dot.setAttribute('aria-hidden', 'true'); d.body.appendChild(dot);
 w.addEventListener('pointermove', function (e) {
-if (e.pointerType === 'touch' || (!e.clientX && !e.clientY)) return; mx = e.clientX; my = e.clientY;
+if (e.pointerType === 'touch' || (!e.clientX && !e.clientY)) return; mx = e.clientX; my = e.clientY; moved = 1;
 if (!seen) { seen = 1; dx = mx; dy = my; dot.classList.add('is-on'); }
 var t = e.target && e.target.closest ? e.target.closest('a, button, summary, input, textarea, select, label, [role="button"]') : null;
 dts = t ? 3.4 : 1; if (!!t !== dot.__on) { dot.__on = !!t; dot.classList.toggle('is-over', !!t); }
@@ -522,6 +797,8 @@ if (!gliding) gliding = requestAnimationFrame(glide);
 /* 7. The ending */
 var closeTop = 0, closeOn = closeEl && $('.close__clip', closeEl), topBar = $('.top');
 if (closeOn) closeEl.addEventListener('focusin', function () { if ((closeEl.__p || 0) < 0.98) w.scrollTo(0, closeTop + H * 1.12); }); // a key press that lands on its buttons brings the words in
+var sayTop = 1e7, picMid = [], moved = 0, pulling = 0;
+function measureBits() { var y = w.scrollY || 0; if (say) sayTop = say.getBoundingClientRect().top + y; picMid = pics.map(function (p) { var r = p.getBoundingClientRect(); return r.top + y - (p.__o || 0) + r.height / 2; }); }
 function measureClose() { if (closeOn) closeTop = closeEl.getBoundingClientRect().top + (w.scrollY || 0); }
 /* One loop for all of it */
 function frame(now) {
@@ -530,17 +807,22 @@ var dt = lastT ? Math.min((now - lastT) / 1000, 0.05) : 0.016, k = 1 - Math.exp(
 sy = w.scrollY || 0; vel += ((sy - lastY) / Math.max(dt, 0.008) - vel) * (1 - Math.exp(-dt * 10)); lastY = sy;
 if (cur) {
 var t = want(sy); for (i = 0; i < 4; i++) cur[i] += (t[i] - cur[i]) * (i === 3 ? 1 - Math.exp(-dt * 9) : k); move(); if (halo) rings(dt);
-if (isHome) { w.arvrikOrbScale = cur[2]; w.arvrikOrbBlob = 1 + 0.75 * clamp(sy / (H * 0.9), 0, 1); w.arvrikOrbPull = clamp(vel / 9000, -0.22, 0.22); }
+w.arvrikOrbScale = cur[2]; w.arvrikOrbBlob = 1.55; w.arvrikOrbPull = clamp(vel / 9000, -0.22, 0.22); // one sphere, the same liquid body on every page and in every section
 }
 if (dot && seen) { var q = 1 - Math.exp(-dt * 16); dx += (mx - dx) * q; dy += (my - dy) * q; ds += (dts - ds) * (1 - Math.exp(-dt * 12)); dot.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + ds.toFixed(3) + ')'; }
-if (words.length) { r = say.getBoundingClientRect(); if (r.bottom > -50 && r.top < H + 50) { v = clamp((H * 0.86 - r.top) / (H * 0.5), 0, 1) * (words.length + 1); for (i = 0; i < words.length; i++) { var lit = i < v; if (words[i].__lit !== lit) { words[i].__lit = lit; words[i].classList.toggle('is-lit', lit); } } } }
-if (pics.length && W >= 900) for (i = 0; i < pics.length; i++) { r = pics[i].getBoundingClientRect(); if (r.bottom < -300 || r.top > H + 300) continue; var was = pics[i].__o || 0, o = ((r.top - was + r.height / 2) - H / 2) * (i % 2 ? 0.05 : -0.035); pics[i].__o = o; pics[i].style.translate = '0 ' + o.toFixed(1) + 'px'; }
-for (i = 0; i < magnets.length; i++) { r = magnets[i].getBoundingClientRect(); if (r.bottom < 0 || r.top > H) continue; var cx = r.left + r.width / 2, cy = r.top + r.height / 2, ax = mx - cx, ay = my - cy, near = seen && Math.abs(ax) < r.width / 2 + 46 && Math.abs(ay) < r.height / 2 + 46; var tx = near ? clamp(ax * 0.16, -8, 8) : 0, ty = near ? clamp(ay * 0.22, -6, 6) : 0; magnets[i].__x = (magnets[i].__x || 0) + (tx - (magnets[i].__x || 0)) * 0.18; magnets[i].__y = (magnets[i].__y || 0) + (ty - (magnets[i].__y || 0)) * 0.18; magnets[i].style.translate = Math.abs(magnets[i].__x) < 0.05 && Math.abs(magnets[i].__y) < 0.05 ? '' : magnets[i].__x.toFixed(1) + 'px ' + magnets[i].__y.toFixed(1) + 'px'; }
+if (words.length) { v = sayTop - sy; if (v > -500 && v < H + 50) { v = clamp((H * 0.86 - v) / (H * 0.5), 0, 1) * (words.length + 1); for (i = 0; i < words.length; i++) { var lit = i < v; if (words[i].__lit !== lit) { words[i].__lit = lit; words[i].classList.toggle('is-lit', lit); } } } }
+if (picMid.length && W >= 900) for (i = 0; i < pics.length; i++) { v = picMid[i] - sy; if (v < -700 || v > H + 700) continue; var o = (v - H / 2) * (i % 2 ? 0.05 : -0.035); if (Math.abs(o - (pics[i].__o || 0)) > 0.4) { pics[i].__o = o; pics[i].style.translate = '0 ' + o.toFixed(1) + 'px'; } }
+if (magnets.length && (moved || pulling)) {
+moved = 0; pulling = 0; var rs = magnets.map(function (m) { return m.getBoundingClientRect(); }); // read them all first, then write
+for (i = 0; i < magnets.length; i++) { r = rs[i]; var m = magnets[i], ax = mx - (r.left + r.width / 2 - (m.__x || 0)), ay = my - (r.top + r.height / 2 - (m.__y || 0)), near = seen && r.bottom > 0 && r.top < H && Math.abs(ax) < r.width / 2 + 46 && Math.abs(ay) < r.height / 2 + 46;
+var tx = near ? clamp(ax * 0.16, -8, 8) : 0, ty = near ? clamp(ay * 0.22, -6, 6) : 0; m.__x = (m.__x || 0) + (tx - (m.__x || 0)) * 0.18; m.__y = (m.__y || 0) + (ty - (m.__y || 0)) * 0.18;
+if (Math.abs(m.__x) < 0.05 && Math.abs(m.__y) < 0.05) { if (m.__x || m.__y) { m.__x = m.__y = 0; m.style.translate = ''; } } else { pulling = 1; m.style.translate = m.__x.toFixed(1) + 'px ' + m.__y.toFixed(1) + 'px'; } }
+}
 var stuck = sy > 24; if (topBar && topBar.__s !== stuck) { topBar.__s = stuck; topBar.classList.toggle('is-stuck', stuck); }
 if (closeOn) { var p = clamp((sy - closeTop + H * 0.04) / (H * 1.05), 0, 1); if (closeEl.__p !== p) { closeEl.__p = p; closeEl.style.setProperty('--p', p.toFixed(4)); closeEl.style.setProperty('--w', ease(clamp((p - 0.62) / 0.3, 0, 1)).toFixed(3)); closeEl.classList.toggle('is-full', p > 0.98); } }
 }
 function boot() {
-root.classList.add('mo'); arrive(); measureClose(); w.addEventListener('resize', measureClose);
+root.classList.add('mo'); arrive(); measureClose(); measureBits(); w.addEventListener('resize', function () { measureClose(); measureBits(); }); w.addEventListener('load', function () { measureClose(); measureBits(); });
 (function wait() { if (root.classList.contains('intro-on') || (isHome && performance.now() < 1700)) return setTimeout(wait, 120); startRoam(); })();
 requestAnimationFrame(frame);
 }
