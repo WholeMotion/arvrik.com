@@ -379,6 +379,13 @@ box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba
 .from span { color: var(--ink-2); font-size: 16px; }
 @media (min-width: 900px) { .from { margin: -40px 0 40px; } }
 .from--page { margin-top: 0; }
+.us { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 12px; margin: 0; }
+.us__shot { display: block; min-height: 0; overflow: hidden; background: var(--stone); box-shadow: var(--lift); }
+.us__shot:first-child { grid-row: span 2; aspect-ratio: 3 / 4; }
+.us__shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
+@media (hover: hover) { .us__shot:hover img { scale: 1.04; } }
+.us figcaption { grid-column: 1 / -1; margin-top: 2px; }
+.us--wide { max-width: 900px; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arvrik.com/"},{"@type":"ListItem","position":2,"name":"Privacy and terms","item":"https://arvrik.com/privacy.html"}]}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N94S21WL5H');addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-N94S21WL5H';document.head.appendChild(s)})})</script>

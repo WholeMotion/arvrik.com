@@ -568,6 +568,13 @@ box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba
 .from span { color: var(--ink-2); font-size: 16px; }
 @media (min-width: 900px) { .from { margin: -40px 0 40px; } }
 .from--page { margin-top: 0; }
+.us { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 12px; margin: 0; }
+.us__shot { display: block; min-height: 0; overflow: hidden; background: var(--stone); box-shadow: var(--lift); }
+.us__shot:first-child { grid-row: span 2; aspect-ratio: 3 / 4; }
+.us__shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
+@media (hover: hover) { .us__shot:hover img { scale: 1.04; } }
+.us figcaption { grid-column: 1 / -1; margin-top: 2px; }
+.us--wide { max-width: 900px; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arvrik.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://arvrik.com/#products"},{"@type":"ListItem","position":3,"name":"One inbox app","item":"https://arvrik.com/products/one-inbox.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to be good with tech?","acceptedAnswer":{"@type":"Answer","text":"No. We set everything up, and you use one app on your phone."}},{"@type":"Question","name":"What shows up in it?","acceptedAnswer":{"@type":"Answer","text":"Your calls, texts, bookings and reviews, in one inbox."}},{"@type":"Question","name":"Who sets it up?","acceptedAnswer":{"@type":"Answer","text":"We do. We put the app on your phone during setup, before you go live."}}]}</script>

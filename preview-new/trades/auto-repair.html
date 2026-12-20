@@ -433,6 +433,13 @@ box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba
 .from span { color: var(--ink-2); font-size: 16px; }
 @media (min-width: 900px) { .from { margin: -40px 0 40px; } }
 .from--page { margin-top: 0; }
+.us { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 12px; margin: 0; }
+.us__shot { display: block; min-height: 0; overflow: hidden; background: var(--stone); box-shadow: var(--lift); }
+.us__shot:first-child { grid-row: span 2; aspect-ratio: 3 / 4; }
+.us__shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
+@media (hover: hover) { .us__shot:hover img { scale: 1.04; } }
+.us figcaption { grid-column: 1 / -1; margin-top: 2px; }
+.us--wide { max-width: 900px; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arvrik.com/"},{"@type":"ListItem","position":2,"name":"Trades","item":"https://arvrik.com/trades.html"},{"@type":"ListItem","position":3,"name":"Auto repair","item":"https://arvrik.com/trades/auto-repair.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can customers book a repair online?","acceptedAnswer":{"@type":"Answer","text":"Yes. They can book through the chat on your website, straight onto your calendar."}},{"@type":"Question","name":"Will you only ask happy customers for reviews?","acceptedAnswer":{"@type":"Answer","text":"No. We ask every real customer, with the same Google link. We never fake, buy or filter reviews."}},{"@type":"Question","name":"We already have a website. Do we have to replace it?","acceptedAnswer":{"@type":"Answer","text":"No. We can add the lead replies, chat and booking to your current site, or build you a new one."}}]}</script>
