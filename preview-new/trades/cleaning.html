@@ -396,6 +396,29 @@ background: linear-gradient(rgba(29, 29, 29, 0.06), rgba(29, 29, 29, 0.06)) 0 0 
 .hero__scroll svg { width: 9px; height: 11px; }
 }
 @media (min-width: 1000px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) { .hero__scroll svg { animation: nudge 1.8s ease-in-out infinite; } @keyframes nudge { 50% { transform: translateY(4px); } } }
+.lap { width: min(100%, 600px); }
+.lap__screen { position: relative; padding: 12px 10px 10px; border-radius: 16px 16px 3px 3px; background: linear-gradient(#2b2b2e, #0d0d0e 70%); box-shadow: inset 0 0 0 1px #5d5d63, 0 2px 3px rgba(29, 29, 29, 0.2); }
+.lap__screen::before { content: ""; position: absolute; left: 50%; top: 4px; width: 5px; height: 5px; margin-left: -2.500px; border-radius: 50%; background: #3d3d42; }
+.lap__base { display: block; position: relative; height: 13px; margin: 0 -6.500%; border-radius: 2px 2px 12px 12px; background: linear-gradient(#e3e3e6, #b4b4b9 55%, #8e8e93); box-shadow: 0 22px 30px -16px rgba(29, 29, 29, 0.5), 0 40px 60px -30px rgba(29, 29, 29, 0.35); }
+.lap__base::before { content: ""; position: absolute; left: 50%; top: 0; width: 15%; height: 5px; margin-left: -7.500%; border-radius: 0 0 6px 6px; background: #8f8f95; }
+.lap .ui-browser, .lap .crm { border-radius: 5px; box-shadow: none; }
+.lap--app { width: 93%; margin-inline: auto; }
+@media (max-width: 699px) { .lap__screen { padding: 9px 6px 6px; border-radius: 12px 12px 2px 2px; } .lap__base { height: 9px; margin: 0 -3%; } .lap--app { width: 96%; } }
+.tab { position: relative; width: min(100%, 400px); padding: 13px; border-radius: 30px; background: linear-gradient(150deg, #47474b, #0e0e0f 36%, #232325 70%, #505055);
+box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba(29, 29, 29, 0.22), 0 20px 32px -14px rgba(29, 29, 29, 0.36), 0 46px 72px -32px rgba(29, 29, 29, 0.42); }
+.tab::before { content: ""; position: absolute; left: 50%; top: 4.500px; width: 5px; height: 5px; margin-left: -2.500px; border-radius: 50%; background: #2e2e33; }
+.tab__in { display: grid; gap: 14px; padding: 0 16px 18px; border-radius: 18px; overflow: hidden; background: #fff; }
+.tab__bar { display: flex; justify-content: space-between; align-items: center; height: 30px; margin-bottom: -6px; font-size: 11.500px; } .tab__bar span { display: flex; gap: 4px; align-items: center; } .tab__bar svg { height: 9px; width: auto; fill: currentColor; }
+.close__mark { position: absolute; left: 50%; top: 50%; width: min(64vw, 470px); translate: -50% -50%; color: var(--ink); }
+.close__mark svg { display: block; width: 100%; height: auto; }
+.close__dot { position: absolute; left: var(--dot-x); top: var(--dot-y); width: var(--dot-d); aspect-ratio: 1; translate: -50% -50%; }
+.close__clip { clip-path: circle(calc(var(--r0, 4.600vmin) + var(--p, 1) * var(--p, 1) * 140vmax) at var(--cx, 50%) var(--cy, 50%)); }
+.close__clip::after { display: none; }
+.close__wheel { left: var(--cx, 50%); top: var(--cy, 50%); }
+.intro__n { grid-area: 1 / 1; align-self: center; justify-self: center; translate: calc(min(74vw, 520px) * 0.5 - 100%) calc(min(74vw, 520px) * 0.11); font: 700 11px/1 var(--font); letter-spacing: 0.05em; color: var(--ink-2); counter-reset: n var(--n, 100); animation: intro-count 0.5s linear both; }
+.intro__n::after { content: counter(n, decimal-leading-zero); }
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes intro-count { from { --n: 0; } to { --n: 100; } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arvrik.com/"},{"@type":"ListItem","position":2,"name":"Trades","item":"https://arvrik.com/trades.html"},{"@type":"ListItem","position":3,"name":"Cleaning","item":"https://arvrik.com/trades/cleaning.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can people book a clean from the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. The chat on your website answers questions and books appointments."}},{"@type":"Question","name":"Will I know what came in each week?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get a report on day 7, then one every Friday, with your calls, leads, bookings and reviews."}},{"@type":"Question","name":"Do you work with cleaners outside Maine?","acceptedAnswer":{"@type":"Answer","text":"Yes. We’re in Portland, Maine, and we work with businesses anywhere in the US."}}]}</script>
@@ -691,9 +714,10 @@ at('plans', -0.4, wide ? 0.12 : 0.14, 0.5, 1);
 at('why', -0.4, wide ? 0.07 : 0.1, 0.6, 0.92);
 at('faq', -0.4, wide ? 0.2 : 0.8, 0.62, 0.6);
 at('who', -0.4, wide ? 0.74 : 0.5, 0.52, 0.78);
-at('go', -0.75, 0.5, 0.6, 0.4);      // then it drops into the small colour wheel, which is rising to the middle of the screen
-at('go', -0.26, 0.5, 0.76, 0.13);
-at('go', -0.03, 0.5, 0.53, 0.05, 0);
+var gd = dotPlace(), gx = gd ? gd[0] / W : 0.5, gy = gd ? gd[1] / H : 0.5, gr = gd ? (gd[2] * 2) / u : 0.05;
+at('go', -0.75, 0.5, 0.6, 0.4);
+at('go', -0.26, gx, gy + 0.26, Math.max(gr * 2.4, 0.1));
+at('go', -0.03, gx, gy + 0.03, Math.max(gr, 0.03), 0);
 } else {
 var rr = $('.sphere', roam).getBoundingClientRect(); D = (rr.width / (cur ? cur[2] : 1)) || 1;
 place(0, 0.86 * W, 0.34 * H, 0.5 * u); place(docH * 0.3, 0.06 * W, 0.62 * H, 0.85 * u); place(docH * 0.62, 0.92 * W, 0.5 * H, 0.62 * u);
@@ -702,6 +726,12 @@ var c = $('.close'); if (c) { place(top(c) - H * 0.7, 0.5 * W, 0.6 * H, 0.4 * u)
 stops.sort(function (a, b) { return a[0] - b[0]; });
 }
 var stale = 0; function replan() { if (stale) return; stale = 1; requestAnimationFrame(function () { stale = 0; plan(); measureClose(); measureBits(); }); } // measure once a frame at most
+function dotPlace() {
+var dotEl = closeEl && $('.close__dot', closeEl), st = closeEl && $('.close__stick', closeEl); if (!dotEl || !st) return null;
+var a = dotEl.getBoundingClientRect(), b = st.getBoundingClientRect(), g = [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top, a.width / 2];
+closeEl.style.setProperty('--cx', g[0].toFixed(1) + 'px'); closeEl.style.setProperty('--cy', g[1].toFixed(1) + 'px'); closeEl.style.setProperty('--r0', g[2].toFixed(1) + 'px');
+return g;
+}
 function want(y) {
 var i = 0, a, b, t; while (i < stops.length - 2 && stops[i + 1][0] <= y) i++;
 a = stops[i]; b = stops[i + 1] || a; t = b === a ? 0 : ease(clamp((y - a[0]) / Math.max(1, b[0] - a[0]), 0, 1));
@@ -799,7 +829,7 @@ var closeTop = 0, closeOn = closeEl && $('.close__clip', closeEl), topBar = $('.
 if (closeOn) closeEl.addEventListener('focusin', function () { if ((closeEl.__p || 0) < 0.98) w.scrollTo(0, closeTop + H * 1.12); }); // a key press that lands on its buttons brings the words in
 var sayTop = 1e7, picMid = [], moved = 0, pulling = 0;
 function measureBits() { var y = w.scrollY || 0; if (say) sayTop = say.getBoundingClientRect().top + y; picMid = pics.map(function (p) { var r = p.getBoundingClientRect(); return r.top + y - (p.__o || 0) + r.height / 2; }); }
-function measureClose() { if (closeOn) closeTop = closeEl.getBoundingClientRect().top + (w.scrollY || 0); }
+function measureClose() { if (closeOn) { closeTop = closeEl.getBoundingClientRect().top + (w.scrollY || 0); dotPlace(); } }
 /* One loop for all of it */
 function frame(now) {
 requestAnimationFrame(frame);
