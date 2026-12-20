@@ -139,7 +139,9 @@ a.go:hover, a:hover > .go { text-decoration-thickness: 2px; }
 .foot__mark { display: block; color: var(--parchment); }
 .foot__mark svg { display: block; width: 100%; height: auto; }
 .foot__in { display: flex; flex-wrap: wrap; gap: 4px 30px; align-items: center; justify-content: space-between; margin-top: 46px; padding-top: 10px; border-top: 1px solid #4a4a48; }
+.foot__legal { margin: 4px 0 0; color: #a9a8a3; font-size: 13px; line-height: 1.6; } .foot__legal a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 .foot__in a { min-height: 44px; display: inline-flex; align-items: center; margin-right: 16px; }
+.foot__in span:first-child a { margin-right: 0; } 
 .foot :focus-visible { outline-color: var(--parchment); }
 html.has-founding-tab .foot { padding-bottom: 76px; } 
 .founding-tab { position: fixed; right: 14px; bottom: 14px; z-index: 25; min-height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 400 15px/1 var(--font); cursor: pointer; }
@@ -376,7 +378,7 @@ background: linear-gradient(rgba(29, 29, 29, 0.06), rgba(29, 29, 29, 0.06)) 0 0 
 @media (min-width: 700px) { .plans { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1200px) { .plans { grid-template-columns: repeat(5, 1fr); gap: 12px; } }
 .plan { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; align-content: start; padding: 26px 22px 22px; background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); box-shadow: inset 0 0 0 1px var(--glass-line); }
-.plan h3 { font: 400 clamp(24px, 6vw, 28px)/1 var(--font); min-height: 2em; letter-spacing: -0.01em; text-transform: uppercase; }
+.plan__name { font: 400 clamp(24px, 6vw, 28px)/1 var(--font); min-height: 2em; letter-spacing: -0.01em; text-transform: uppercase; }
 .plan__line { color: var(--ink-2); font-size: 15px; }
 .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; align-content: start; font-size: 15px; }
 .plan ul li, .every li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; } .plan ul svg, .every svg { width: 20px; height: 20px; margin-top: 1px; }
@@ -440,6 +442,36 @@ box-shadow: inset 0 0 0 1px #77777d, inset 0 0 0 2.500px #09090a, 0 2px 3px rgba
 @media (hover: hover) { .us__shot:hover img { scale: 1.04; } }
 .us figcaption { grid-column: 1 / -1; margin-top: 2px; }
 .us--wide { max-width: 900px; }
+.ask { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; translate: -50% 0; transition: translate 0.7s var(--ease), opacity 0.4s ease; }
+.ask[hidden] { display: none; }
+.ask.is-off, .ask.is-shy { translate: -50% 150%; opacity: 0; pointer-events: none; }
+.intro-on .ask, html:has(details.menu[open]) .ask { opacity: 0; pointer-events: none; }
+.ask__btn { position: relative; display: flex; align-items: center; gap: 12px; width: min(330px, 100vw - 32px); height: 54px; padding: 0 9px 0 11px; border: 0; border-radius: 999px; cursor: pointer;
+background: rgba(29, 29, 29, 0.84); color: #f3f2ee; font: 400 16px/1 var(--font); letter-spacing: 0.005em; text-align: left;
+-webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+box-shadow: 0 1px 1px rgba(29, 29, 29, 0.12), 0 14px 30px -10px rgba(29, 29, 29, 0.45), 0 30px 60px -30px rgba(29, 29, 29, 0.4); transition: transform 0.35s var(--ease), background-color 0.3s ease; }
+.ask__btn::before { content: ""; position: absolute; inset: -1.5px; padding: 1.5px; border-radius: inherit; pointer-events: none; 
+background: conic-gradient(from var(--ask-a, 0deg), #9fcdee, #f4a8ca, #fbd764, #f4a8ca, #9fcdee);
+-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.ask__orb { flex: none; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.95) 0 6%, transparent 30%), conic-gradient(from 210deg, #9fcdee, #c9b6f2, #f4a8ca, #fbd764, #f7b58c, #9fcdee); box-shadow: inset 0 -5px 9px rgba(120, 80, 160, 0.28), 0 0 16px rgba(244, 168, 202, 0.45); }
+.ask__txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ask__go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #f3f2ee; color: var(--ink); transition: transform 0.35s var(--ease); }
+.ask__go svg { width: 14px; height: 12px; }
+.ask__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) { .ask__btn:hover { transform: translateY(-2px); background: rgba(29, 29, 29, 0.94); } .ask__btn:hover .ask__go { transform: translateX(2px); } }
+.ask__btn:active { transform: scale(0.98); }
+@property --ask-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+.ask__btn::before { animation: ask-ring 7s linear infinite; }
+.ask__orb { animation: ask-orb 9s linear infinite; }
+.ask.is-wait .ask__orb { animation-duration: 1.4s; }
+@keyframes ask-ring { to { --ask-a: 360deg; } }
+@keyframes ask-orb { to { rotate: 360deg; } }
+}
+@media (prefers-reduced-motion: reduce) { .ask { transition: none; } }
+@media (forced-colors: active) { .ask__btn { border: 1px solid ButtonText; } .ask__btn::before { display: none; } }
+@media print { .ask { display: none; } }
+.foot { padding-bottom: 96px; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arvrik.com/"},{"@type":"ListItem","position":2,"name":"Trades","item":"https://arvrik.com/trades.html"},{"@type":"ListItem","position":3,"name":"Roofing","item":"https://arvrik.com/trades/roofing.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I’m on roofs all day. What happens to the people who text back?","acceptedAnswer":{"@type":"Answer","text":"The first text goes out on its own, seconds after the missed call. Their reply lands in one app on your phone, ready for when you’re back on the ground."}},{"@type":"Question","name":"Can the site show my own roofs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Text us photos of your work, your crew and your trucks, and we build the site around them."}},{"@type":"Question","name":"I already have a roofing website.","acceptedAnswer":{"@type":"Answer","text":"We can add the lead replies, chat and booking to your current site, or build you a new one."}}]}</script>
@@ -684,10 +716,11 @@ pre(); // at once: this script sits right after the sphere, so the check runs be
   </nav>
   <a class="foot__mark" href="../" aria-label="Arvrik home"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 76" role="img" aria-label="Arvrik"><defs><filter id="mark-smooth" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1"/><feComponentTransfer><feFuncA type="linear" slope="18" intercept="-8.5"/></feComponentTransfer></filter></defs><use href="#mark" filter="url(#mark-smooth)"/></svg></a>
   <div class="foot__in">
-    <span>Portland, Maine · <a href="mailto:hello@arvrik.com">hello@arvrik.com</a></span>
+    <span>Portland, Maine · <a href="mailto:hello@arvrik.com">hello@arvrik.com</a> · <a href="tel:+12074079586">207-407-9586</a></span>
     <span><a href="../privacy.html#privacy">Privacy</a><a href="../privacy.html#terms">Terms</a></span>
     <span>We make no promises about income or results.</span>
   </div>
+  <p class="foot__legal">Arvrik is a trade name of S&amp;L Brothers Auto Detailing LLC, South Portland, ME.</p>
 </div></footer>
 <script>(function(){var D=[].slice.call(document.querySelectorAll('.top details')),M=window.matchMedia,H=M&&M('(hover:hover) and (pointer:fine)');function shut(x){D.forEach(function(d){if(d!==x&&d.open)d.open=false;});}D.forEach(function(d){var s=d.firstElementChild,t=0,at=0;d.addEventListener('toggle',function(){if(d.open)shut(d);});d.addEventListener('focusout',function(e){if(e.relatedTarget&&!d.contains(e.relatedTarget))d.open=false;});if(!d.classList.contains('drop'))return;d.addEventListener('mouseenter',function(){if(!H||!H.matches)return;clearTimeout(t);if(!d.open){d.open=true;at=Date.now();}});d.addEventListener('mouseleave',function(){if(!H||!H.matches)return;t=setTimeout(function(){d.open=false;},180);});s.addEventListener('click',function(e){if(e.detail&&d.open&&Date.now()-at<600)e.preventDefault();});});document.addEventListener('click',function(e){D.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;D.forEach(function(d){if(!d.open)return;var f=d.contains(document.activeElement);d.open=false;if(f)d.firstElementChild.focus();});});})();</script>
 <script>(function () {
@@ -826,6 +859,7 @@ if (fine) w.addEventListener('wheel', function (e) {
 if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 if (e.deltaMode === 0 && (Math.abs(e.deltaY) < 50 || e.deltaY % 1 !== 0)) return;      // a trackpad: smooth already
 if ($('dialog[open], details.menu[open]')) return;
+if (e.target && e.target.closest && e.target.closest('chat-widget, iframe')) return; // the chat scrolls itself
 for (var n = e.target; n && n.nodeType === 1 && n !== d.body; n = n.parentNode) { var o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 1) return; }
 e.preventDefault();
 if (!gliding) goal = w.scrollY || 0;
@@ -868,5 +902,7 @@ requestAnimationFrame(frame);
 if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
+<div class="ask is-off" role="complementary" aria-label="Chat" hidden><button type="button" class="ask__btn" aria-expanded="false"><i class="ask__orb" aria-hidden="true"></i><span class="ask__txt">Ask us a question</span><span class="ask__go" aria-hidden="true"><svg viewBox="0 0 14 12" focusable="false"><path d="M1 6h11M7.500 1.500 12 6l-4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+<script>(function(){var d=document,w=window,bar=d.querySelector('.ask'),btn=bar&&bar.querySelector('button'),host,st=0,want=0,was=0,veil;if(!btn)return;function api(){return w.leadConnector&&w.leadConnector.chatWidget;}function shy(){var t=d.querySelector('.hero .terms'),r=t&&t.getBoundingClientRect(),y=w.innerHeight-76,on=!!r&&w.scrollY<60&&r.bottom>y&&r.top<y+70;bar.classList.toggle('is-shy',on);return on;}function sync(){var on=!!host&&host.getAttribute('data-active')==='true';bar.classList.toggle('is-off',on);bar.classList.remove('is-wait');btn.setAttribute('aria-expanded',on?'true':'false');if(was&&!on)btn.focus({preventScroll:true});was=on;}function mute(){[].forEach.call(host.shadowRoot.querySelectorAll('chat-message'),function(m){var x;if(m.shadowRoot&&!m.__a){m.__a=1;x=d.createElement('style');x.textContent='img[src*="defaultAvatar"]{display:none!important}';m.shadowRoot.appendChild(x);}});}function dress(){var a=api(),s,stock;host=d.querySelector('chat-widget');if(!host||!host.shadowRoot||!a||!a.openWidget||!a.isLoaded)return 0;s=d.createElement('style');stock=!host.promptAvatar||/defaultAvatar/.test(host.promptAvatar);s.textContent=(stock?'.header-circular-image-container,.circular-image,':'')+'.lc_text-widget--prompt,#lc_text-widget--btn{display:none!important}#lc_text-widget{left:50%!important;right:auto!important;transform:translateX(-50%)!important}:host,#lc_text-widget{--chat-widget-header-color:#1d1d1d!important;--chat-widget-header-darken-color:#2c2c2c!important;--chat-widget-primary-color:#1d1d1d!important;--chat-widget-primary-solid-color:#1d1d1d!important;--chat-widget-active-color:#1d1d1d!important;--chat-widget-button-color:#1d1d1d!important;--chat-widget-bubble-color:#1d1d1d!important;--chat-widget-sender-message-color:#1d1d1d!important;--chat-widget-avatar-border-color:#1d1d1d!important;--ion-color-primary:#1d1d1d!important}';host.shadowRoot.appendChild(s);host.setAttribute('role','region');host.setAttribute('aria-label','Chat window');new MutationObserver(sync).observe(host,{attributes:true,attributeFilter:['data-active']});if(stock){new MutationObserver(function(){mute();setTimeout(mute,300);}).observe(host.shadowRoot,{childList:true,subtree:true});mute();}st=2;if(want){want=0;a.openWidget();}sync();return 1;}function load(){var s,n=0,t;if(st)return;st=1;veil=d.createElement('style');veil.textContent='chat-widget{visibility:hidden}';d.head.appendChild(veil);s=d.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');s.setAttribute('data-widget-id','6b283062cb54b82e9badffa0');d.body.appendChild(s);t=setInterval(function(){var ok=dress();if(ok||++n>150){clearInterval(t);veil.remove();if(!ok)bar.hidden=true;}},200);}btn.addEventListener('click',function(){var a=api();if(st===2&&a)a.openWidget();else{want=1;bar.classList.add('is-wait');load();}});addEventListener('load',function(){setTimeout(function(){bar.hidden=false;shy();addEventListener('scroll',shy,{passive:true});addEventListener('resize',shy);requestAnimationFrame(function(){requestAnimationFrame(function(){if(!was)bar.classList.remove('is-off');});});},d.documentElement.classList.contains('intro-on')?2700:700);setTimeout(load,3500);});})();</script>
 </body>
 </html>
