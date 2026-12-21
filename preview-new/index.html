@@ -6,16 +6,16 @@
 <script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className+=' orb-live'</script>
 <!-- PRIVATE PREVIEW of the arvrik.com rebuild. noindex; the live site is unchanged. -->
 <meta name="robots" content="noindex, nofollow">
-<title>Arvrik · A free custom website and every lead answered, for local businesses</title>
-<meta name="description" content="Arvrik builds local businesses a custom AI website, free, connected to a system that texts back every missed call, follows up every lead and asks every customer for a Google review. Portland, Maine. Free for 2 weeks, no contract.">
+<title>Web Design and Marketing Agency in the Greater Portland Area · Arvrik Media</title>
+<meta name="description" content="High-converting websites, systems, SEO and ads that bring Greater Portland, ME businesses more qualified leads. Free for 2 weeks, no contract.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arvrik">
-<meta property="og:title" content="Arvrik · A free custom website and every lead answered, for local businesses">
-<meta property="og:description" content="Arvrik builds local businesses a custom AI website, free, connected to a system that texts back every missed call, follows up every lead and asks every customer for a Google review. Portland, Maine. Free for 2 weeks, no contract.">
+<meta property="og:title" content="Web Design and Marketing Agency in the Greater Portland Area · Arvrik Media">
+<meta property="og:description" content="High-converting websites, systems, SEO and ads that bring Greater Portland, ME businesses more qualified leads. Free for 2 weeks, no contract.">
 <meta property="og:url" content="https://arvrik.com/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Arvrik · A free custom website and every lead answered, for local businesses">
-<meta name="twitter:description" content="Arvrik builds local businesses a custom AI website, free, connected to a system that texts back every missed call, follows up every lead and asks every customer for a Google review. Portland, Maine. Free for 2 weeks, no contract.">
+<meta name="twitter:title" content="Web Design and Marketing Agency in the Greater Portland Area · Arvrik Media">
+<meta name="twitter:description" content="High-converting websites, systems, SEO and ads that bring Greater Portland, ME businesses more qualified leads. Free for 2 weeks, no contract.">
 <meta name="twitter:url" content="https://arvrik.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23e5e4e0%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%231d1d1d%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -763,6 +763,15 @@ background: conic-gradient(from var(--ask-a, 0deg), #9fcdee, #f4a8ca, #fbd764, #
 @media print { .ask { display: none; } }
 .foot { padding-bottom: 96px; } 
 @media (min-width: 700px) { .hero { padding-block: 0 96px; --orb: clamp(300px, min(62vw, (100vh - 280px) / 1.32), 600px); } .hero__scroll { bottom: 34px; } }
+.hero .display { font-size: clamp(25px, min(8.1vw, 10.6vh), 116px); line-height: 0.92; }
+.hero__sub { position: relative; z-index: 1; max-width: 34em; margin: 14px auto 16px; color: var(--ink); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.45; text-wrap: balance; }
+.hero { --orb: clamp(200px, min(78vw, (100vh - 356px) / 1.46), 360px); }
+@supports (height: 1svh) { .hero { --orb: clamp(200px, min(78vw, (100svh - 356px) / 1.46), 360px); } }
+@media (min-width: 700px) { .hero { --orb: clamp(280px, min(62vw, (100vh - 352px) / 1.32), 600px); } .hero__sub { margin: 6px auto 0; } .hero .actions { margin-top: 20px; } }
+@media (prefers-reduced-motion: no-preference) {
+.hero .display .line:nth-child(4) { animation-delay: 0.26s; }
+.hero__sub { animation: hero-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
+}
 .intro__mark { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; color: var(--ink); animation: intro-out 0.41s cubic-bezier(0.25, 0.6, 0.3, 1) 0.57s both, intro-off 0s 0.98s both; }
 .intro__mark svg { grid-area: 1 / 1; width: min(74vw, 520px); height: auto; animation: intro-fill 0.41s cubic-bezier(0.45, 0, 0.35, 1) both; }
 .intro__mark svg:first-of-type { animation-name: intro-line; } 
@@ -775,6 +784,8 @@ background: conic-gradient(from var(--ask-a, 0deg), #9fcdee, #f4a8ca, #fbd764, #
 .intro .hero .display .line { animation-duration: 0.5s; animation-delay: 0.91s; } 
 .intro .hero .display .line:nth-child(2) { animation-delay: 0.95s; }
 .intro .hero .display .line:nth-child(3) { animation-delay: 0.99s; }
+.intro .hero .display .line:nth-child(4) { animation-delay: 1.03s; }
+.intro .hero__sub { animation-delay: 1.16s; }
 .intro .hero .actions { animation-delay: 1.22s; }
 .intro .hero .terms { animation-delay: 1.28s; }
 @keyframes intro-fill { from { clip-path: polygon(var(--intro-cut) 0, var(--intro-cut) 0, var(--intro-cut) 100%, var(--intro-cut) 100%); } to { clip-path: polygon(var(--intro-cut) 0, 108.5% 0, 100% 100%, var(--intro-cut) 100%); } } 
@@ -811,9 +822,10 @@ background: conic-gradient(from var(--ask-a, 0deg), #9fcdee, #f4a8ca, #fbd764, #
         </div><i class="sphere-home"></i>
       <svg class="ring" viewBox="0 0 200 200" fill="none" focusable="false"><circle cx="100" cy="100" r="99.5" vector-effect="non-scaling-stroke"/></svg><svg class="ring ring--b" viewBox="0 0 200 200" fill="none" focusable="false"><circle cx="100" cy="100" r="99.5" vector-effect="non-scaling-stroke"/></svg>
     </div>
-    <p class="label">For local businesses</p>
-    <h1 class="display" id="hero-title"><span class="line"><span class="line__ink">Never miss</span><span class="line__tint" aria-hidden="true" data-text="Never miss"></span></span><span class="line"><span class="line__ink">another</span><span class="line__tint" aria-hidden="true" data-text="another"></span></span><span class="line"><span class="line__ink">customer.</span><span class="line__tint" aria-hidden="true" data-text="customer."></span></span></h1>
+    <p class="label">Arvrik Media</p>
+    <h1 class="display" id="hero-title"><span class="line"><span class="line__ink">Web design and</span><span class="line__tint" aria-hidden="true" data-text="Web design and"></span></span><span class="line"><span class="line__ink">marketing agency</span><span class="line__tint" aria-hidden="true" data-text="marketing agency"></span></span><span class="line"><span class="line__ink">in the Greater</span><span class="line__tint" aria-hidden="true" data-text="in the Greater"></span></span><span class="line"><span class="line__ink">Portland area.</span><span class="line__tint" aria-hidden="true" data-text="Portland area."></span></span></h1>
   </div>
+  <p class="hero__sub">High-converting websites, systems, SEO and ads that bring Greater Portland, ME businesses more qualified leads.</p>
   <div class="actions"><a class="btn btn--solid" href="https://api.leadconnectorhq.com/widget/booking/wMbs5WKUtmR2TenAD4WJ">Book a 30-minute call</a><a class="btn" href="start.html">Start my free 2 weeks</a></div>
   <p class="label terms">Free for 2 weeks · No contract · Live in 72 hours</p>
 </div><p class="label hero__scroll" aria-hidden="true">Scroll <svg viewBox="0 0 10 12" focusable="false"><path d="M5 1v9.500M1.200 6.800 5 10.600l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></svg></p></section><script>(function(){var d=document,r=d.documentElement,h=d.querySelector('.sphere-home'),s=d.querySelector('.orbit .sphere');if(!h||!s||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var b=h.getBoundingClientRect(),m=d.createElement('div');m.className=r.classList.contains('intro-on')?'roam roam--intro':'roam';m.setAttribute('aria-hidden','true');m.style.setProperty('--orb',b.width+'px');m.__p=[b.left+b.width/2,b.top+b.height/2];m.style.transform='translate3d('+m.__p[0]+'px,'+m.__p[1]+'px,0)';d.body.insertBefore(m,d.body.firstChild);m.appendChild(s);})();</script>
@@ -1244,7 +1256,7 @@ pre(); // at once: this script sits right after the sphere, so the check runs be
     <li class="plan">
       
       <h3 class="plan__name">Everything</h3><p class="plan__line">Everything in Get Booked, plus:</p>
-      <ul><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>AI receptionist, 24/7</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>AI chat</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>Win-back</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>Referrals</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>Gift cards</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>Social posts</span></li></ul>
+      <ul><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>A custom website</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>AI receptionist, 24/7</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>AI chat</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>Win-back</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>Referrals</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>Gift cards</span></li><li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9"/><path d="M6.5 11.500l3 3 6-6.500"/></svg><span>Social posts</span></li></ul>
       <a class="btn" href="start.html">Start my free 2 weeks<span class="vh">: Everything</span></a>
     </li>
     <li class="plan">
