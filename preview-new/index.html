@@ -763,15 +763,12 @@ background: conic-gradient(from var(--ask-a, 0deg), #9fcdee, #f4a8ca, #fbd764, #
 @media print { .ask { display: none; } }
 .foot { padding-bottom: 96px; } 
 @media (min-width: 700px) { .hero { padding-block: 0 96px; --orb: clamp(300px, min(62vw, (100vh - 280px) / 1.32), 600px); } .hero__scroll { bottom: 34px; } }
-.hero .display { font-size: clamp(25px, min(8.1vw, 10.6vh), 116px); line-height: 0.92; }
-.hero__sub { position: relative; z-index: 1; max-width: 34em; margin: 14px auto 16px; color: var(--ink); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.45; text-wrap: balance; }
-.hero { --orb: clamp(200px, min(78vw, (100vh - 356px) / 1.46), 360px); }
-@supports (height: 1svh) { .hero { --orb: clamp(200px, min(78vw, (100svh - 356px) / 1.46), 360px); } }
-@media (min-width: 700px) { .hero { --orb: clamp(280px, min(62vw, (100vh - 352px) / 1.32), 600px); } .hero__sub { margin: 6px auto 0; } .hero .actions { margin-top: 20px; } }
-@media (prefers-reduced-motion: no-preference) {
-.hero .display .line:nth-child(4) { animation-delay: 0.26s; }
-.hero__sub { animation: hero-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
-}
+.hero__words { position: absolute; left: 0; right: 0; top: calc(var(--orb) * (var(--up) - var(--down))); bottom: 0; display: grid; align-content: center; justify-items: center; pointer-events: none; }
+.hero .display { position: relative; top: auto; left: auto; right: auto; transform: none; width: 100%; font-size: clamp(24px, 8.1vw, 40px); line-height: 0.95; }
+.hero .display .line { text-wrap: balance; }
+.hero__sub { max-width: 31em; margin: 12px auto 0; padding: 0 6px; color: var(--ink); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; font-weight: 500; text-wrap: balance; }
+@media (min-width: 700px) { .hero .display { font-size: clamp(28px, min(4.45vw, 8.4vh), 76px); } .hero .display .line { white-space: nowrap; } .hero__sub { margin-top: 14px; } }
+@media (prefers-reduced-motion: no-preference) { .hero__sub { animation: hero-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.26s both; } }
 .intro__mark { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; color: var(--ink); animation: intro-out 0.41s cubic-bezier(0.25, 0.6, 0.3, 1) 0.57s both, intro-off 0s 0.98s both; }
 .intro__mark svg { grid-area: 1 / 1; width: min(74vw, 520px); height: auto; animation: intro-fill 0.41s cubic-bezier(0.45, 0, 0.35, 1) both; }
 .intro__mark svg:first-of-type { animation-name: intro-line; } 
@@ -784,8 +781,7 @@ background: conic-gradient(from var(--ask-a, 0deg), #9fcdee, #f4a8ca, #fbd764, #
 .intro .hero .display .line { animation-duration: 0.5s; animation-delay: 0.91s; } 
 .intro .hero .display .line:nth-child(2) { animation-delay: 0.95s; }
 .intro .hero .display .line:nth-child(3) { animation-delay: 0.99s; }
-.intro .hero .display .line:nth-child(4) { animation-delay: 1.03s; }
-.intro .hero__sub { animation-delay: 1.16s; }
+.intro .hero__sub { animation-delay: 1.1s; }
 .intro .hero .actions { animation-delay: 1.22s; }
 .intro .hero .terms { animation-delay: 1.28s; }
 @keyframes intro-fill { from { clip-path: polygon(var(--intro-cut) 0, var(--intro-cut) 0, var(--intro-cut) 100%, var(--intro-cut) 100%); } to { clip-path: polygon(var(--intro-cut) 0, 108.5% 0, 100% 100%, var(--intro-cut) 100%); } } 
@@ -823,9 +819,8 @@ background: conic-gradient(from var(--ask-a, 0deg), #9fcdee, #f4a8ca, #fbd764, #
       <svg class="ring" viewBox="0 0 200 200" fill="none" focusable="false"><circle cx="100" cy="100" r="99.5" vector-effect="non-scaling-stroke"/></svg><svg class="ring ring--b" viewBox="0 0 200 200" fill="none" focusable="false"><circle cx="100" cy="100" r="99.5" vector-effect="non-scaling-stroke"/></svg>
     </div>
     <p class="label">Arvrik Media</p>
-    <h1 class="display" id="hero-title"><span class="line"><span class="line__ink">Web design and</span><span class="line__tint" aria-hidden="true" data-text="Web design and"></span></span><span class="line"><span class="line__ink">marketing agency</span><span class="line__tint" aria-hidden="true" data-text="marketing agency"></span></span><span class="line"><span class="line__ink">in the Greater</span><span class="line__tint" aria-hidden="true" data-text="in the Greater"></span></span><span class="line"><span class="line__ink">Portland area.</span><span class="line__tint" aria-hidden="true" data-text="Portland area."></span></span></h1>
+    <div class="hero__words"><h1 class="display" id="hero-title"><span class="line"><span class="line__ink">Web design and marketing agency</span><span class="line__tint" aria-hidden="true" data-text="Web design and marketing agency"></span></span><span class="line"><span class="line__ink">in the Greater Portland area.</span><span class="line__tint" aria-hidden="true" data-text="in the Greater Portland area."></span></span></h1><p class="hero__sub">High-converting websites, systems, SEO and ads that bring Greater Portland, ME businesses more qualified leads.</p></div>
   </div>
-  <p class="hero__sub">High-converting websites, systems, SEO and ads that bring Greater Portland, ME businesses more qualified leads.</p>
   <div class="actions"><a class="btn btn--solid" href="https://api.leadconnectorhq.com/widget/booking/wMbs5WKUtmR2TenAD4WJ">Book a 30-minute call</a><a class="btn" href="start.html">Start my free 2 weeks</a></div>
   <p class="label terms">Free for 2 weeks · No contract · Live in 72 hours</p>
 </div><p class="label hero__scroll" aria-hidden="true">Scroll <svg viewBox="0 0 10 12" focusable="false"><path d="M5 1v9.500M1.200 6.800 5 10.600l3.800-3.800" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></svg></p></section><script>(function(){var d=document,r=d.documentElement,h=d.querySelector('.sphere-home'),s=d.querySelector('.orbit .sphere');if(!h||!s||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var b=h.getBoundingClientRect(),m=d.createElement('div');m.className=r.classList.contains('intro-on')?'roam roam--intro':'roam';m.setAttribute('aria-hidden','true');m.style.setProperty('--orb',b.width+'px');m.__p=[b.left+b.width/2,b.top+b.height/2];m.style.transform='translate3d('+m.__p[0]+'px,'+m.__p[1]+'px,0)';d.body.insertBefore(m,d.body.firstChild);m.appendChild(s);})();</script>
