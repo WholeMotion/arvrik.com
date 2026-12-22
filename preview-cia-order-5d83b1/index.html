@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Order for pickup | Cia Cafe · Knightville, South Portland</title>
+<meta name="description" content="Order breakfast or lunch ahead from Cia Cafe and pick it up at 72 Ocean St, Suite 103, in Mill Cove Landing, Knightville. Call 207-747-4414.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..900,100,1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Cia Cafe · order for pickup (preview). Built by Atelier, Dec 22 2026, for Lucas's Dec 23 meeting.
+   Look: artsy, a little retro, fun. Colours are the logo's own: orange, blue, green on a black oval, set on warm cream.
+   Two fonts: Fraunces (soft and a little wonky, for the retro feel) and Karla. Words on colour are always ink, so they read.
+   Motion is small and stops under reduced motion. Photos are the cafe's own; no made-up food pictures. */
+:root { --cream: #f7efe1; --paper: #fffaf0; --ink: #17120f; --espresso: #2a1c14; --mute: #5d5048; --line: #17120f;
+  --orange: #f58220; --blue: #1ba3ea; --green: #5cba3c; --sun: #ffd35c;
+  --disp: "Fraunces", Georgia, serif; --text: "Karla", system-ui, sans-serif; --pop: 4px 4px 0 var(--ink); --r: 18px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 132px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 30; background: var(--cream); border-bottom: 2px solid var(--line); }
+.top__in { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.top__logo { flex: none; display: block; width: 84px; }
+.top__title { flex: 1; min-width: 0; font: 700 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); font: 700 16px/1 var(--text); text-decoration: none; box-shadow: var(--pop); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn--orange { background: var(--orange); } .btn--green { background: var(--green); } .btn--blue { background: var(--blue); }
+.btn--plain { box-shadow: none; } .btn--plain:hover { transform: none; box-shadow: none; background: var(--sun); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: var(--pop); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* hero */
+.hero { position: relative; overflow: clip; border-bottom: 2px solid var(--line); background: var(--sun); }
+.hero__rays { position: absolute; left: 50%; top: 50%; width: 220vmax; aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(from 0deg, rgba(255, 250, 240, 0.55) 0 7.5deg, transparent 7.5deg 15deg); }
+.hero__in { position: relative; display: grid; gap: 22px; padding-block: 34px 30px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 700 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; }
+.dots { display: inline-flex; gap: 4px; } .dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--orange); } .dots i:nth-child(2) { background: var(--blue); } .dots i:nth-child(3) { background: var(--green); }
+h1 { margin: 6px 0 0; font: 900 clamp(40px, 11vw, 88px)/0.92 var(--disp); letter-spacing: -0.02em; }
+h1 em { font-style: italic; font-weight: 600; }
+.hero p.lead { margin: 12px 0 0; max-width: 34em; font-size: 18px; }
+.sticker { display: inline-block; padding: 7px 14px 6px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); font: 700 14px/1.1 var(--text); box-shadow: 3px 3px 0 var(--ink); rotate: -3deg; }
+.sticker--open { background: var(--green); } .sticker--closed { background: var(--paper); }
+.hero__card { display: grid; gap: 10px; padding: 16px; border: 2px solid var(--line); border-radius: var(--r); background: var(--paper); box-shadow: var(--pop); }
+.hero__card label { font: 700 13px/1.2 var(--text); letter-spacing: 0.1em; text-transform: uppercase; }
+select, input[type=text], input[type=tel], textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+textarea { min-height: 76px; resize: vertical; }
+.hero__where { margin: 0; color: var(--mute); font-size: 15px; }
+.hero__photo { display: none; }
+.checker { height: 18px; border-bottom: 2px solid var(--line); background: repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0 / 18px 18px; }
+.ticker { overflow: hidden; border-bottom: 2px solid var(--line); background: var(--ink); color: var(--cream); font: 600 italic 18px/1 var(--disp); white-space: nowrap; }
+.ticker__run { display: inline-block; padding: 12px 0; animation: run 38s linear infinite; }
+.ticker b { font-style: normal; font-weight: 700; margin: 0 14px; color: var(--orange); } .ticker b:nth-of-type(3n+2) { color: var(--blue); } .ticker b:nth-of-type(3n) { color: var(--green); }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* chips */
+.chips { position: sticky; top: 66px; z-index: 20; background: var(--cream); border-bottom: 2px solid var(--line); }
+.chips__in { display: flex; gap: 8px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; } .chips__in::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-height: 40px; padding: 0 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); font: 700 15px/1 var(--text); text-decoration: none; display: inline-flex; align-items: center; }
+.chip:hover, .chip.is-on { background: var(--ink); color: var(--cream); }
+
+/* layout */
+.shop { display: grid; gap: 28px; padding-block: 26px 120px; }
+.usual { display: none; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; border: 2px solid var(--line); border-radius: var(--r); background: var(--blue); box-shadow: var(--pop); }
+.usual.is-on { display: flex; } .usual p { flex: 1; min-width: 200px; margin: 0; } .usual b { font: 700 20px/1.1 var(--disp); display: block; }
+.sec { scroll-margin-top: 132px; }
+.sec__head { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: end; margin-bottom: 16px; }
+.sec__photo { position: relative; border: 2px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--pop); aspect-ratio: 16 / 9; background: var(--espresso); }
+.sec__photo img { width: 100%; height: 100%; object-fit: cover; }
+.sec h2 { margin: 0; font: 900 clamp(30px, 7vw, 46px)/0.95 var(--disp); letter-spacing: -0.015em; }
+.sec__note { margin: 6px 0 0; color: var(--mute); }
+.sec h3 { margin: 22px 0 10px; font: 700 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.sec h3::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+.items { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.item { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 14px 14px 16px; border: 2px solid var(--line); border-radius: var(--r); background: var(--paper); }
+.item__name { margin: 0; font: 700 21px/1.1 var(--disp); }
+.item__tags { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: 3px; }
+.tag { padding: 3px 8px 2px; border: 1.5px solid var(--line); border-radius: 999px; font: 700 11px/1.2 var(--text); letter-spacing: 0.08em; text-transform: uppercase; background: var(--orange); } .tag--pop { background: var(--sun); }
+.item__what { grid-column: 1; margin: 0; color: var(--mute); font-size: 15.5px; line-height: 1.4; }
+.item__warn { grid-column: 1; margin: 0; font-size: 14px; font-style: italic; }
+.item__price { grid-column: 2; grid-row: 1; align-self: start; font: 700 18px/1.2 var(--text); white-space: nowrap; }
+.item__add { grid-column: 2; grid-row: 2 / span 2; align-self: end; justify-self: end; min-height: 44px; min-width: 76px; padding: 0 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--green); font: 700 15px/1 var(--text); box-shadow: 3px 3px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.item__add:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); } .item__add:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.item.is-off { opacity: 0.55; } .item.is-off .item__add { background: var(--paper); box-shadow: none; cursor: not-allowed; }
+.counter { display: grid; gap: 4px; padding: 16px; border: 2px dashed var(--line); border-radius: var(--r); background: transparent; }
+.counter b { font: 700 20px/1.15 var(--disp); }
+
+/* order panel */
+.cart { display: none; }
+.cart__box { border: 2px solid var(--line); border-radius: var(--r); background: var(--paper); box-shadow: var(--pop); overflow: hidden; }
+.cart__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: var(--orange); border-bottom: 2px solid var(--line); }
+.cart__head h2 { margin: 0; font: 900 26px/1 var(--disp); }
+.cart__body { padding: 14px 16px 16px; display: grid; gap: 14px; }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding-bottom: 12px; border-bottom: 1.5px dashed var(--line); }
+.line b { font: 700 17px/1.2 var(--disp); } .line small { grid-column: 1; color: var(--mute); font-size: 14px; }
+.qty { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.qty button { width: 40px; height: 40px; border: 2px solid var(--line); border-radius: 50%; background: var(--paper); font: 700 20px/1 var(--text); }
+.qty button:hover { background: var(--sun); } .qty span { min-width: 22px; text-align: center; font-weight: 700; }
+.pickrow { display: flex; align-items: center; gap: 12px; } .pickrow .qty { flex: none; } .pickrow .btn { flex: 1; min-width: 0; white-space: nowrap; padding: 0 12px; }
+.qty .rm { margin-left: auto; width: auto; height: 40px; padding: 0 12px; border-radius: 999px; font-size: 14px; }
+.empty { margin: 0; color: var(--mute); }
+.sum { display: flex; justify-content: space-between; align-items: baseline; font: 700 20px/1.2 var(--disp); }
+.fine { margin: 0; color: var(--mute); font-size: 14px; }
+.form { display: grid; gap: 12px; } .form label { display: grid; gap: 5px; font: 700 13px/1.2 var(--text); letter-spacing: 0.08em; text-transform: uppercase; } .form label span { font: 400 14px/1.3 var(--text); letter-spacing: 0; text-transform: none; color: var(--mute); }
+.err { margin: 0; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--sun); font-weight: 700; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); background: var(--cream); border-top: 2px solid var(--line); display: flex; gap: 10px; }
+.bar .btn { flex: 1; min-width: 0; white-space: nowrap; gap: 5px; padding: 0 12px; font-size: 15px; } .bar .btn--call { flex: none; }
+dialog { width: min(560px, 100% - 20px); max-height: calc(100dvh - 20px); padding: 0; border: 2px solid var(--line); border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+dialog::backdrop { background: rgba(23, 18, 15, 0.55); }
+.dlg__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 16px 12px; border-bottom: 2px solid var(--line); background: var(--sun); position: sticky; top: 0; }
+.dlg__head h2 { margin: 0; font: 900 26px/1.05 var(--disp); } .dlg__head p { margin: 4px 0 0; }
+.x { flex: none; width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 50%; background: var(--paper); font: 700 20px/1 var(--text); }
+.dlg__body { padding: 14px 16px 16px; display: grid; gap: 14px; }
+fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; } legend { padding: 0; margin-bottom: 4px; font: 700 13px/1.2 var(--text); letter-spacing: 0.1em; text-transform: uppercase; }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.opt input { width: 20px; height: 20px; accent-color: var(--ink); } .opt:has(input:checked) { background: var(--green); }
+.thanks { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 26px 18px; }
+.thanks h2 { margin: 0; font: 900 clamp(34px, 9vw, 52px)/0.95 var(--disp); } .thanks .sticker { rotate: 3deg; background: var(--orange); }
+.thanks ul { list-style: none; margin: 0; padding: 0; text-align: left; width: 100%; display: grid; gap: 6px; }
+.foot { border-top: 2px solid var(--line); background: var(--ink); color: var(--cream); padding: 34px 0 110px; font-size: 15.5px; }
+.foot__in { display: grid; gap: 22px; } .foot h2 { margin: 0 0 6px; font: 700 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sun); } .foot p { margin: 0; } .foot a { text-underline-offset: 3px; }
+.foot__small { color: #b8aca2; font-size: 13.5px; }
+
+@media (min-width: 720px) {
+  .hero__in { grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 36px; padding-block: 52px 46px; }
+  .items { grid-template-columns: 1fr 1fr; }
+  .sec__head { grid-template-columns: 1fr 300px; }
+  .foot__in { grid-template-columns: 1.2fr 1fr 1fr; }
+}
+@media (min-width: 1040px) {
+  .shop { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; gap: 34px; padding-bottom: 60px; }
+  .cart { display: block; position: sticky; top: 132px; }
+  .bar { display: none; } .foot { padding-bottom: 40px; }
+  .cart__body { max-height: calc(100dvh - 240px); overflow: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ticker__run { animation: none; } .btn, .item__add { transition: none; } }
+@media (prefers-reduced-motion: no-preference) { .hero__rays { animation: spin 120s linear infinite; } @keyframes spin { to { rotate: 360deg; } } }
+@media print { .top, .chips, .bar, .ticker, .checker { display: none; } }
+</style>
+</head>
+<body>
+<a class="vh" href="#menu">Skip to the menu</a>
+<header class="top"><div class="wrap top__in">
+  <a class="top__logo" href="#top" aria-label="Cia Cafe"><img src="img/logo.png" alt="Cia Cafe" width="300" height="183"></a>
+  <p class="top__title">Order for pickup</p>
+  <a class="btn btn--plain" href="tel:+12077474414" aria-label="Call Cia Cafe, 207-747-4414"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1"><div class="hero__rays" aria-hidden="true"></div><div class="wrap hero__in">
+  <div>
+    <p class="kicker"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Cia Cafe · Knightville, South Portland</p>
+    <h1 id="h1">Order ahead.<br>Pick up. <em>See-ya.</em></h1>
+    <p class="lead">Breakfast served all day, and lunch. Pick your food, pick a time, and it&rsquo;s waiting at the counter.</p>
+    <p style="margin:16px 0 0"><span class="sticker" id="open">Hours: Mon&ndash;Sat 7 AM&ndash;2 PM &middot; Sun 8 AM&ndash;1 PM</span></p>
+  </div>
+  <div class="hero__card">
+    <label for="when">When do you want it?</label>
+    <select id="when" aria-describedby="where"></select>
+    <p class="hero__where" id="where">Pick up at 72 Ocean St, Suite 103, in Mill Cove Landing. Pay at the counter.</p>
+    <a class="btn btn--orange" href="#menu">Start my order</a>
+  </div>
+</div></section>
+<div class="checker" aria-hidden="true"></div>
+<div class="ticker" aria-hidden="true"><span class="ticker__run" id="ticker"></span></div>
+
+<nav class="chips" aria-label="Menu sections"><div class="wrap chips__in" id="chips"></div></nav>
+
+<div class="wrap shop">
+  <div id="menu">
+    <div class="usual" id="usual"><p><b>Welcome back.</b><span id="usualWhat"></span></p><button class="btn" type="button" id="usualBtn">Order my usual</button></div>
+    <div id="sections"></div>
+    <div class="counter" style="margin-top:28px"><b>Coffee, tea and ice cream</b><span>Not on the online menu yet. Add them at the counter when you pick up.</span><span>Ask about our gluten free options.</span></div>
+  </div>
+  <aside class="cart" aria-label="Your order"><div class="cart__box"><div class="cart__head"><h2>Your order</h2><span class="sticker" data-count>0 items</span></div><div class="cart__body" data-cart></div></div></aside>
+</div>
+</main>
+
+<nav class="bar" aria-label="Your order and call"><a class="btn btn--call btn--plain" href="tel:+12077474414" aria-label="Call Cia Cafe, 207-747-4414"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a><button class="btn btn--orange" type="button" id="openCart"><span>View order</span><span aria-hidden="true">&middot;</span><span data-count>0 items</span><span aria-hidden="true">&middot;</span><span data-total>$0.00</span></button></nav>
+
+<footer class="foot"><div class="wrap foot__in">
+  <div><h2>Cia Cafe</h2><p>coffee &middot; sandwiches &middot; art</p><p>A community cafe promoting local bakers, makers, and artists.</p></div>
+  <div><h2>Hours</h2><p>Monday to Saturday, 7 AM to 2 PM</p><p>Sunday, 8 AM to 1 PM, breakfast only</p></div>
+  <div><h2>Find us</h2><p>72 Ocean St, Suite 103, South Portland, ME 04106</p><p>In Mill Cove Landing, Knightville</p><p><a href="tel:+12077474414">207-747-4414</a> &middot; <a href="https://www.facebook.com/ciacafemaine">Facebook</a> &middot; <a href="https://www.instagram.com/ciacafemaine">Instagram</a></p></div>
+  <p class="foot__small" style="grid-column:1/-1">Preview made for Cia Cafe by Arvrik. Not published. Orders placed here are not sent to the cafe yet.</p>
+</div></footer>
+
+<dialog id="pick" aria-labelledby="pickName"><form method="dialog" id="pickForm">
+  <div class="dlg__head"><div><h2 id="pickName"></h2><p id="pickWhat"></p></div><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg__body"><div id="pickOpts"></div>
+    <label class="form" style="display:grid;gap:5px"><span style="font:700 13px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)">Anything to tell us?</span><input type="text" id="pickNote" maxlength="120" placeholder="No onions, extra napkins&hellip;"></label>
+    <div class="pickrow"><div class="qty"><button type="button" id="pickLess" aria-label="One fewer">&minus;</button><span id="pickQty" aria-live="polite">1</span><button type="button" id="pickMore" aria-label="One more">+</button></div><button class="btn btn--green" type="submit" id="pickAdd">Add to order</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dlg__head" style="background:var(--orange)"><div><h2 id="sheetTitle">Your order</h2></div><button class="x" type="button" data-close aria-label="Close">&times;</button></div><div class="dlg__body" data-cart></div></dialog>
+
+<script>
+/* The menu is Cia Cafe's own 2026 menu, word for word, prices in cents. new: marked new on their menu. pop: named by
+   guests (Google "Popular", and a review that loves "the SoPo and Smokey"). No drink or ice cream prices exist, so none here.
+   To send real orders: put the GoHighLevel form's id in ORDER_FORM and its field names in FIELDS (see the project notes). */
+var ORDER_FORM = '';
+var FIELDS = { name: 'full_name', phone: 'phone', when: 'pickup_time', order: 'order', total: 'order_total', notes: 'order_notes' };
+var LEAD_MIN = 15, STEP_MIN = 10;
+var HOURS = { 0: [8 * 60, 13 * 60], 1: [7 * 60, 14 * 60], 2: [7 * 60, 14 * 60], 3: [7 * 60, 14 * 60], 4: [7 * 60, 14 * 60], 5: [7 * 60, 14 * 60], 6: [7 * 60, 14 * 60] };
+var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+var BREAD_B = { label: 'On', choices: ['Homemade english muffin', 'Croissant', 'Bagel', 'Biscuit'] };
+var BREAD_L = { label: 'On', choices: ['Sourdough', 'Wheat', 'Marble rye', 'Wrap'] };
+var SPREAD = { label: 'Cream cheese', choices: ['Plain', 'Olive', 'Chive', 'Veggie'] };
+var MENU = [
+  { id: 'breakfast', chip: 'Breakfast', title: 'Breakfast', note: 'Breakfast served all day. Egg sandwiches on homemade english muffin, croissant, bagel or biscuit.', photo: ['img/egg-sandwich.webp', 'An egg sandwich on an english muffin with tomato and greens'], lunch: false, groups: [
+    { name: 'Egg sandwiches', opt: BREAD_B, items: [
+      ['Bien Special (no egg)', 725, 'Sausage, grilled onions, fresh spinach & chipotle sauce', { new: 1 }],
+      ['Cowboy', 925, '2 eggs, hashbrown, bacon, grilled peppers & onions, spinach, cheddar & chipotle sauce', { new: 1 }],
+      ['The Maple', 825, '2 eggs, cabot cheddah, sausage, apple slices & maple butter'],
+      ['The Mill', 825, '2 eggs, avocado, arugula & pickled onions'],
+      ['The Sopo', 810, '2 eggs, swiss & provolone cheese, arugula, tomato & sopo sauce', { pop: 1 }],
+      ['The Saco', 845, '2 eggs, bacon, tomato, guacamole & cabot cheddah'],
+      ['The Smokey', 830, '2 eggs, onion, spinach, smokey chipotle, swiss & provolone cheese', { pop: 1, warn: 'Chipotle sauce contains tomato.' }],
+      ['The Willard', 830, '2 eggs, grilled onion, spinach, muenster, swiss, arugula, tomato, vermainer sauce', { warn: 'Vermainer sauce contains nuts.' }],
+      ['Bacon Egg & Cheese', 810, '2 eggs, bacon, swiss & provolone cheese'],
+      ['Sausage Egg & Cheese', 810, '2 eggs, sausage, swiss & provolone cheese'],
+      ['Ham Egg & Cheese', 810, '2 eggs, ham, swiss & provolone cheese'],
+      ['Egg and Cheese', 760, '2 eggs, swiss & provolone cheese'],
+      ['Veggie White', 960, '2 egg whites, veggie sausage, guac & pickled onions'],
+      ['Veggie Maple', 960, '2 eggs, veggie sausage, maple butter, cheddah & apple']
+    ] }
+  ] },
+  { id: 'other', chip: 'Bagels & more', title: '& … other stuff', note: 'Bagels and a biscuit.', photo: ['img/bagels-coffee.webp', 'Seeded bagels beside a mug of coffee'], lunch: false, groups: [
+    { name: 'Bagels and biscuit', items: [
+      ['Bagel with cream cheese', 495, 'Plain, olive, chive or veggie', { opt: SPREAD }],
+      ['Bagel with hummus & cucumber', 495, ''],
+      ['Bagel Guac & Hummus', 710, 'Add veggies .65 each', { veg: 65 }],
+      ['Biscuit with butter and strawberry jam', 385, '']
+    ] }
+  ] },
+  { id: 'lunch', chip: 'Lunch', title: 'Lunch', note: 'Sandwiches served on sourdough, wheat, marble rye or wraps.', photo: ['img/pressed-sandwich.webp', 'A hot pressed sandwich cut in half on a plate'], lunch: true, groups: [
+    { name: 'Cold', opt: BREAD_L, items: [
+      ['Chicken Salad', 1105, 'Chicken, walnuts, pecans, craisins & mayo'],
+      ['Tuna Salad', 1105, 'All white albacore tuna, mayo, celery, dill & seasonings'],
+      ['Bill’s Egg Salad', 890, 'Eggs, mayo, mustard & seasonings'],
+      ['Apple Turkey Cheddah', 1210, 'Hand carved turkey, cabot cheddah, apple, arugula & bills mustard'],
+      ['Sunny Day Wrap', 1195, 'Turkey, shredded carrots, cucumber, sopo sauce', { new: 1, opt: 0 }],
+      ['Veggie Wrap', 1145, 'Lettuce, carrots, cucumber, guacamole, peppers, onions, provolone, hummus', { opt: 0 }],
+      ['Turkey Classic', 1095, 'Hand carved turkey, lettuce, tomato & mayo']
+    ] },
+    { name: 'Toasted', opt: BREAD_L, items: [
+      ['Turkey Avocado BLT', 1260, 'Hand carved turkey, bacon, guac, lettuce, tomato & sopo sauce'],
+      ['The Downeaster', 1260, 'Hand carved turkey, bacon, tomato, swiss, baby spinach & sopo sauce'],
+      ['BLT', 1145, 'Bacon, lettuce, tomato & sopo sauce']
+    ] },
+    { name: 'Hot pressed', opt: BREAD_L, items: [
+      ['The Rachel', 1195, 'Hand carved turkey, swiss, coleslaw & thousand island', { new: 1 }],
+      ['Apple Bacon Cheddah', 1230, 'Apple slices, bacon, cabot cheddah & bills mustard'],
+      ['Casco Bay Club', 1210, 'Hand carved turkey, bacon, tomato & guacamole'],
+      ['Grilled Reuben', 1210, 'Pastrami, swiss cheese, sauerkraut & smokey russian dressing'],
+      ['Caprese', 1225, 'Fresh mozzarella, fresh chopped basil, tomato, balsamic glaze', { new: 1 }],
+      ['Vermainer', 1210, 'Hand carved turkey, apple slices, cabot cheddah & vermainer sauce', { warn: 'Vermainer sauce contains nuts.' }],
+      ['Cia Cubano', 1210, 'Black forest ham, swiss, mustard, sliced pickles'],
+      ['Tuna Melt w/arugula & tomato', 1210, 'All white albacore tuna, swiss, arugula & tomato'],
+      ['The Chipotle', 1210, 'Hand carved turkey, muenster, tomato, house chipotle sauce'],
+      ['Grilled Cheese', 890, 'With provolone & muenster']
+    ] }
+  ] }
+];
+
+(function () {
+  var d = document, $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var money = function (c) { return '$' + (c / 100).toFixed(2); };
+  var ITEMS = {}, cart = [], slot = null, sunday = false, pick = null, sent = null;
+  try { cart = JSON.parse(sessionStorage.getItem('ciaCart') || '[]'); } catch (e) {}
+
+  /* the cafe's clock, wherever the visitor is */
+  function cafeNow() { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: (+p.hour) * 60 + (+p.minute) }; }
+  function clock(m) { var h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + ':' + (mm < 10 ? '0' : '') + mm + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function slots() { var n = cafeNow(), out = [], add, start, m, day, label;
+    for (add = 0; add < 7 && out.length < 2; add++) { day = (n.day + add) % 7; start = HOURS[day][0] + LEAD_MIN; if (!add) start = Math.max(start, Math.ceil((n.min + LEAD_MIN) / STEP_MIN) * STEP_MIN);
+      label = add === 0 ? 'Today' : add === 1 ? 'Tomorrow' : DAYS[day]; var g = { label: label + (day === 0 ? ' (Sunday, breakfast only)' : ''), day: day, times: [] };
+      for (m = start; m <= HOURS[day][1] - 10; m += STEP_MIN) g.times.push(m);
+      if (g.times.length) out.push(g); }
+    return out; }
+  function fillWhen() { var w = $('#when'), g = slots(), n = cafeNow(), open = n.min >= HOURS[n.day][0] && n.min < HOURS[n.day][1], o = $('#open');
+    w.innerHTML = g.map(function (x) { return '<optgroup label="' + esc(x.label) + '">' + x.times.map(function (m) { return '<option value="' + x.day + '|' + m + '|' + esc(x.label.split(' (')[0]) + '">' + esc(x.label.split(' (')[0]) + ', ' + clock(m) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+    o.textContent = open ? 'Open now · until ' + clock(HOURS[n.day][1]) : 'Closed now · order for ' + (g[0] ? g[0].label.split(' (')[0].toLowerCase() : 'later');
+    o.className = 'sticker ' + (open ? 'sticker--open' : 'sticker--closed'); readWhen(); }
+  function readWhen() { var v = ($('#when').value || '').split('|'); slot = v.length === 3 ? { day: +v[0], min: +v[1], text: v[2] + ', ' + clock(+v[1]) } : null; sunday = !!slot && slot.day === 0; paintOff(); paintCart(); }
+
+  /* menu */
+  function build() { var chips = '', html = '';
+    MENU.forEach(function (sec) { chips += '<a class="chip" href="#' + sec.id + '">' + esc(sec.chip) + '</a>';
+      html += '<section class="sec" id="' + sec.id + '" aria-labelledby="h-' + sec.id + '"' + (sec.lunch ? ' data-lunch' : '') + '><div class="sec__head"><div><h2 id="h-' + sec.id + '">' + esc(sec.title) + '</h2><p class="sec__note">' + esc(sec.note) + '</p>' + (sec.lunch ? '<p class="sec__note" data-sun hidden><b>Sunday is breakfast only.</b> Pick another day for lunch.</p>' : '') + '</div><div class="sec__photo"><img src="' + sec.photo[0] + '" alt="' + esc(sec.photo[1]) + '" loading="lazy" decoding="async"></div></div>';
+      sec.groups.forEach(function (g) { html += '<h3>' + esc(g.name) + '</h3><ul class="items">';
+        g.items.forEach(function (it) { var x = it[3] || {}, id = (sec.id + '-' + it[0]).toLowerCase().replace(/[^a-z0-9]+/g, '-'), opt = x.opt === 0 ? null : (x.opt || g.opt || null);
+          ITEMS[id] = { id: id, name: it[0], price: it[1], what: it[2], opt: opt, veg: x.veg || 0, lunch: !!sec.lunch, warn: x.warn || '' };
+          html += '<li class="item" data-id="' + id + '"><p class="item__name">' + esc(it[0]) + (x.new || x.pop ? '<span class="item__tags">' + (x.new ? '<span class="tag">New</span>' : '') + (x.pop ? '<span class="tag tag--pop">Popular</span>' : '') + '</span>' : '') + '</p><span class="item__price">' + money(it[1]) + '</span>' + (it[2] ? '<p class="item__what">' + esc(it[2]) + '</p>' : '') + (x.warn ? '<p class="item__warn">' + esc(x.warn) + '</p>' : '') + '<button class="item__add" type="button" data-add="' + id + '" aria-label="Add ' + esc(it[0]) + ', ' + money(it[1]) + '">Add</button></li>'; });
+        html += '</ul>'; });
+      html += '</section>'; });
+    $('#chips').innerHTML = chips; $('#sections').innerHTML = html;
+    var t = ''; for (var i = 0; i < 2; i++) t += 'Coffee <b>●</b> Sandwiches <b>●</b> Art <b>●</b> Breakfast served all day <b>●</b> Keeping it local <b>●</b> Keeping it tasty <b>●</b> Keeping it real <b>●</b> Where the fun never ends <b>●</b> '; $('#ticker').innerHTML = t; }
+  function paintOff() { $$('[data-lunch] .item').forEach(function (li) { li.classList.toggle('is-off', sunday); var b = $('.item__add', li); b.disabled = sunday; }); $$('[data-sun]').forEach(function (p) { p.hidden = !sunday; }); }
+
+  /* choosing an item */
+  function openPick(id) { var it = ITEMS[id], h = ''; if (!it) return; pick = { id: id, qty: 1 };
+    $('#pickName').textContent = it.name; $('#pickWhat').textContent = [it.what, it.warn].filter(Boolean).join(' ');
+    if (it.opt) h += '<fieldset><legend>' + esc(it.opt.label) + '</legend>' + it.opt.choices.map(function (c, i) { return '<label class="opt"><input type="radio" name="opt" value="' + esc(c) + '"' + (i ? '' : ' checked') + '>' + esc(c) + '</label>'; }).join('') + '</fieldset>';
+    if (it.veg) h += '<label class="form" style="display:grid;gap:5px"><span style="font:700 13px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)">Add veggies, ' + money(it.veg) + ' each</span><select id="pickVeg"><option value="0">None</option><option value="1">1 veggie</option><option value="2">2 veggies</option><option value="3">3 veggies</option><option value="4">4 veggies</option></select></label>';
+    $('#pickOpts').innerHTML = h; $('#pickNote').value = ''; $('#pickNote').placeholder = it.veg ? 'Which veggies? Anything else?' : 'No onions, extra napkins…'; paintPick(); $('#pick').showModal(); }
+  function paintPick() { var it = ITEMS[pick.id], v = $('#pickVeg'), each = it.price + (v ? +v.value * it.veg : 0); $('#pickQty').textContent = pick.qty; $('#pickAdd').textContent = 'Add to order · ' + money(each * pick.qty); }
+  function addPicked() { var it = ITEMS[pick.id], o = $('input[name=opt]:checked', $('#pick')), v = $('#pickVeg'), n = v ? +v.value : 0, parts = [];
+    if (o) parts.push(it.opt.label + ' ' + o.value.toLowerCase()); if (n) parts.push('+ ' + n + (n > 1 ? ' veggies' : ' veggie')); var note = $('#pickNote').value.trim(); if (note) parts.push('“' + note + '”');
+    var line = { id: it.id, name: it.name, each: it.price + n * it.veg, qty: pick.qty, detail: parts.join(' · '), lunch: it.lunch }, same = cart.filter(function (c) { return c.id === line.id && c.detail === line.detail; })[0];
+    if (same) same.qty += line.qty; else cart.push(line); save(); paintCart(); }
+  function save() { try { sessionStorage.setItem('ciaCart', JSON.stringify(cart)); } catch (e) {} }
+
+  /* the order */
+  function total() { return cart.reduce(function (s, c) { return s + c.each * c.qty; }, 0); }
+  function count() { return cart.reduce(function (s, c) { return s + c.qty; }, 0); }
+  function paintCart() { var n = count(), t = total(), bad = sunday && cart.some(function (c) { return c.lunch; }), h;
+    $$('[data-count]').forEach(function (e) { e.textContent = n + (n === 1 ? ' item' : ' items'); }); $$('[data-total]').forEach(function (e) { e.textContent = money(t); });
+    if (sent) h = '<div class="thanks"><span class="sticker">Preview</span><h2>See-ya soon, ' + esc(sent.first) + '.</h2><p>' + (ORDER_FORM ? 'Your order is in.' : '<b>This is a preview.</b> The order was not sent to the cafe.') + '</p><p>Pickup: <b>' + esc(sent.when) + '</b><br>72 Ocean St, Suite 103. Pay at the counter.</p><ul>' + sent.lines.map(function (c) { return '<li><b>' + c.qty + ' × ' + esc(c.name) + '</b>' + (c.detail ? '<br><small>' + esc(c.detail) + '</small>' : '') + '</li>'; }).join('') + '</ul><p class="sum" style="width:100%"><span>Total</span><span>' + money(sent.total) + '</span></p><button class="btn btn--green" type="button" data-new>Start a new order</button></div>';
+    else if (!n) h = '<p class="empty">Nothing here yet. Tap <b>Add</b> on anything that looks good.</p><p class="fine">Pickup only. Pay at the counter.</p>';
+    else h = '<ul class="lines">' + cart.map(function (c, i) { return '<li class="line"><b>' + esc(c.name) + '</b><span>' + money(c.each * c.qty) + '</span>' + (c.detail ? '<small>' + esc(c.detail) + '</small>' : '') + '<div class="qty"><button type="button" data-less="' + i + '" aria-label="One fewer ' + esc(c.name) + '">−</button><span>' + c.qty + '</span><button type="button" data-more="' + i + '" aria-label="One more ' + esc(c.name) + '">+</button><button class="rm" type="button" data-rm="' + i + '">Remove</button></div></li>'; }).join('') + '</ul><p class="sum"><span>Total</span><span>' + money(t) + '</span></p><p class="fine">Pay at the counter when you pick up. Tax is added there.</p>' +
+      '<form class="form" data-send novalidate><label>Pickup time<span>' + esc(slot ? slot.text : 'Pick a time at the top of the page') + '</span></label><label>Your name<input type="text" name="name" autocomplete="name" required maxlength="60"></label><label>Mobile number<span>So the cafe can reach you about this order.</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="20"></label><label>Anything else?<textarea name="notes" maxlength="200"></textarea></label>' + (bad ? '<p class="err">Sunday is breakfast only. Remove the lunch items or pick another day.</p>' : '') + '<p class="err" data-err hidden></p><button class="btn btn--orange" type="submit"' + (bad || !slot ? ' disabled' : '') + '>Send my order · ' + money(t) + '</button></form>';
+    $$('[data-cart]').forEach(function (e) { var keep = {}; $$('input,textarea', e).forEach(function (i) { keep[i.name] = i.value; }); e.innerHTML = h; $$('input,textarea', e).forEach(function (i) { if (keep[i.name]) i.value = keep[i.name]; }); }); }
+  function send(form) { var name = form.name.value.trim(), phone = form.phone.value.replace(/\D/g, ''), err = $('[data-err]', form);
+    if (!name || phone.length < 10) { err.textContent = !name ? 'Please add your name.' : 'Please add a mobile number with area code.'; err.hidden = false; (!name ? form.name : form.phone).focus(); return; }
+    sent = { first: name.split(' ')[0], when: slot.text, lines: cart.slice(), total: total() };
+    try { localStorage.setItem('ciaUsual', JSON.stringify(cart)); } catch (e) {}
+    if (ORDER_FORM) { var q = {}; q[FIELDS.name] = name; q[FIELDS.phone] = form.phone.value.trim(); q[FIELDS.when] = slot.text; q[FIELDS.total] = money(sent.total); q[FIELDS.notes] = form.notes.value.trim(); q[FIELDS.order] = cart.map(function (c) { return c.qty + ' x ' + c.name + (c.detail ? ' (' + c.detail + ')' : ''); }).join('; '); sent.url = 'https://api.leadconnectorhq.com/widget/form/' + ORDER_FORM + '?' + Object.keys(q).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }).join('&'); }
+    cart = []; save(); paintCart(); if (sent.url) w.open(sent.url, '_blank', 'noopener'); }
+  var w = window;
+
+  /* your usual */
+  function usual() { var u; try { u = JSON.parse(localStorage.getItem('ciaUsual') || 'null'); } catch (e) {} if (!u || !u.length || cart.length) return;
+    $('#usualWhat').textContent = ' Last time: ' + u.map(function (c) { return c.qty + ' × ' + c.name; }).join(', ') + '.'; $('#usual').classList.add('is-on');
+    $('#usualBtn').onclick = function () { cart = u.filter(function (c) { return ITEMS[c.id]; }); save(); paintCart(); $('#usual').classList.remove('is-on'); if (matchMedia('(max-width: 1039px)').matches) $('#sheet').showModal(); }; }
+
+  build(); fillWhen(); usual();
+  $('#when').addEventListener('change', readWhen);
+  d.addEventListener('click', function (e) { var t = e.target.closest('button, a'); if (!t) return; var a;
+    if ((a = t.getAttribute('data-add'))) openPick(a);
+    else if (t.hasAttribute('data-close')) t.closest('dialog').close();
+    else if ((a = t.getAttribute('data-less')) !== null) { cart[a].qty--; if (cart[a].qty < 1) cart.splice(a, 1); save(); paintCart(); }
+    else if ((a = t.getAttribute('data-more')) !== null) { cart[a].qty++; save(); paintCart(); }
+    else if ((a = t.getAttribute('data-rm')) !== null) { cart.splice(a, 1); save(); paintCart(); }
+    else if (t.hasAttribute('data-new')) { sent = null; paintCart(); if ($('#sheet').open) $('#sheet').close(); w.scrollTo(0, 0); }
+    else if (t.id === 'openCart') $('#sheet').showModal();
+    else if (t.id === 'pickLess') { pick.qty = Math.max(1, pick.qty - 1); paintPick(); }
+    else if (t.id === 'pickMore') { pick.qty = Math.min(12, pick.qty + 1); paintPick(); } });
+  d.addEventListener('change', function (e) { if (e.target.id === 'pickVeg') paintPick(); });
+  $('#pickForm').addEventListener('submit', function () { addPicked(); });
+  d.addEventListener('submit', function (e) { if (e.target.hasAttribute('data-send')) { e.preventDefault(); send(e.target); } });
+  $$('dialog').forEach(function (g) { g.addEventListener('click', function (e) { if (e.target === g) g.close(); }); });
+  setInterval(function () { if (!cart.length && !sent && !$('#pick').open) { var v = $('#when').value; fillWhen(); if ([].some.call($('#when').options, function (o) { return o.value === v; })) { $('#when').value = v; readWhen(); } } }, 60000);
+})();
+</script>
+</body>
+</html>
