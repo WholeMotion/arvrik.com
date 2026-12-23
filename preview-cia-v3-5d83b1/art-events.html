@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Art &amp; Events | Cia Cafe · Knightville, South Portland</title>
+<meta name="description" content="Local art for sale, local makers and the Knightville Holiday Stroll at Cia Cafe in Mill Cove Landing, South Portland.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>/* Cia Cafe · version 3, "painted zine" (Atelier, Dec 22 2026).
+   Flat painted bands in the logo's orange, blue and green on cream paper. No shadows anywhere.
+   Two fonts: Fraunces (chunky headlines, and the reading text) and Space Mono (typewriter labels, prices, buttons).
+   Words on a colour are always ink, so they read. Motion is small and stops under reduced motion. */
+:root { --paper: #fff9f2; --linen: #f6ede3; --white: #fff; --ink: #17120f; --mute: #5d5048; --hair: #dccfc4;
+  --orange: #f58220; --blue: #1ba3ea; --green: #5cba3c; --sun: #ffd35c; --sky: #d0eaf4;
+  --disp: "Fraunces", Georgia, serif; --mono: "Space Mono", ui-monospace, Menlo, monospace; --toph: 112px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--toph) + 70px); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--disp); font-variation-settings: "SOFT" 0, "WONK" 0; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+p, h1, h2, h3, dl, dd, figure, blockquote { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vh:focus { position: fixed; z-index: 99; left: 12px; top: 12px; width: auto; height: auto; clip-path: none; padding: 10px 14px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 999px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.foot :focus-visible { outline-color: var(--paper); }
+.wrap { width: min(1200px, 100% - 36px); margin-inline: auto; }
+
+/* labels: the typewriter voice */
+.label, .top__nav a, .top__tel, .pill, .chip, .meta, .data dt, .sheet dt, .tag, .stamp, .price, .row__price, .ticker, .bleed figcaption, .rating, .review__who, .foot h2, .foot__small, .fav__no, .formcard label, .formcard legend, .formcard__small, .msec h3, .cite footer { font-family: var(--mono); }
+.label { display: flex; align-items: center; gap: 9px; font-size: 12.5px; line-height: 1.3; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.dots { display: inline-flex; gap: 4px; flex: none; } .dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--orange); } .dots i:nth-child(2) { background: var(--blue); } .dots i:nth-child(3) { background: var(--green); }
+.band--orange .dots i, .band--blue .dots i, .band--green .dots i { background: var(--paper); }
+h1 { margin-top: 14px; font: 900 clamp(50px, 13.5vw, 118px)/0.86 var(--disp); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.04em; text-wrap: balance; }
+h1 em, h2 em, .foot__big em { font-style: italic; font-weight: 500; }
+h2 { font: 900 clamp(32px, 7.4vw, 56px)/0.94 var(--disp); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.03em; text-wrap: balance; }
+.lead { margin-top: 16px; max-width: 30em; font-size: clamp(18px, 4.6vw, 21px); line-height: 1.4; }
+.eyebrow { font: 500 clamp(15px, 3.8vw, 20px)/1.3 var(--disp); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.display { margin: 18px auto 0; max-width: 21em; font: 600 clamp(27px, 6.2vw, 46px)/1.08 var(--disp); font-variation-settings: "SOFT" 100, "WONK" 0; letter-spacing: -0.02em; text-wrap: balance; }
+.sub { margin: 18px auto 0; max-width: 34em; color: var(--mute); }
+
+/* pills */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease; }
+.pill:hover { background: var(--ink); color: var(--paper); }
+.pill--ink { background: var(--ink); color: var(--paper); } .pill--ink:hover { background: var(--paper); color: var(--ink); }
+.pill--big { min-height: 54px; padding: 0 28px; font-size: 14px; } .pill--small { min-height: 44px; padding: 0 18px; }
+.pill svg { width: 17px; height: 17px; flex: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* top: links left, logo in the middle, call and order right. On phones the links sit in a row under the logo. */
+.top { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1.5px solid var(--ink); }
+.top__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding-top: 8px; }
+.top__logo { flex: none; display: block; width: 80px; order: 1; }
+.top__act { order: 2; display: flex; align-items: center; gap: 16px; }
+.top__tel { display: none; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; } .top__tel svg { width: 16px; height: 16px; } .top__tel:hover { text-decoration: underline; }
+.top__nav { order: 3; flex: 1 0 100%; display: flex; justify-content: space-between; gap: 4px; margin-top: 8px; border-top: 1.5px solid var(--ink); }
+.top__nav a { display: grid; place-items: center; min-height: 44px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; border-bottom: 4px solid transparent; }
+.top__nav a:hover { border-bottom-color: var(--blue); } .top__nav a[aria-current] { border-bottom-color: var(--orange); }
+
+/* painted bands */
+.band--orange { background: var(--orange); } .band--blue { background: var(--blue); } .band--green { background: var(--green); } .band--sun { background: var(--sun); } .band--sky { background: var(--sky); }
+.sec { padding-block: clamp(54px, 9vw, 100px); }
+.sec--center { text-align: center; }
+.sec--line { border-top: 1.5px solid var(--ink); }
+.hero, .phead { overflow: clip; }
+.hero__in, .phead__in { display: grid; gap: 34px; align-items: center; padding-block: 38px 46px; }
+.hero__say { margin-top: 16px; font: 500 italic clamp(21px, 5.6vw, 28px)/1.2 var(--disp); }
+.meta { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; padding: 8px 14px 8px 12px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.meta__dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); } .meta.is-open .meta__dot { background: var(--green); } .band--green .meta.is-open .meta__dot { background: var(--orange); }
+.phead h1 { font-size: clamp(50px, 13vw, 104px); }
+.phead .seal { display: none; }
+
+/* the seal: a slow ring of words around a line drawing */
+.seal { position: relative; width: min(430px, 82vw); aspect-ratio: 1; justify-self: center; }
+.seal__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 70s linear infinite; }
+.seal__ring text { font: 700 19.5px var(--mono); letter-spacing: 0.02em; fill: var(--ink); }
+.seal__disc { position: absolute; inset: 13.5%; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); display: grid; place-items: center; overflow: hidden; }
+.seal__art { width: 84%; height: 84%; background: var(--ink); -webkit-mask: url(img/skate.png) center / contain no-repeat; mask: url(img/skate.png) center / contain no-repeat; }
+.seal__art--none { -webkit-mask: none; mask: none; background: url(img/logo.png) center / 78% auto no-repeat; }
+@keyframes spin { to { rotate: 360deg; } }
+
+.ticker { overflow: hidden; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.ticker__run { display: inline-block; padding: 14px 0; animation: run 52s linear infinite; }
+.ticker b { margin: 0 14px; color: var(--orange); } .ticker b:nth-of-type(3n+2) { color: var(--blue); } .ticker b:nth-of-type(3n) { color: var(--green); }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* facts row and fact sheets: hairlines, typewriter labels */
+.data { display: grid; gap: 0; margin-top: 40px; border-top: 1.5px solid var(--ink); text-align: left; }
+.data > div { padding: 18px 0; border-bottom: 1.5px solid var(--ink); }
+.data dt, .sheet dt { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.data dd { font-size: 18px; line-height: 1.4; }
+.sheet { border-top: 1.5px solid var(--ink); }
+.sheet > div { display: grid; gap: 4px; padding: 20px 0; border-bottom: 1.5px solid var(--ink); }
+.sheet dd { font-size: 18px; line-height: 1.5; } .sheet--tight { margin-top: 26px; } .sheet--tight dd { font-size: 17px; }
+.sheet__big { font: 900 clamp(30px, 8vw, 40px)/1.1 var(--disp); letter-spacing: -0.02em; text-decoration: none; } .sheet__big:hover { text-decoration: underline; }
+
+/* photos keep their own edges; small ones get a small corner */
+.bleed { position: relative; border-block: 1.5px solid var(--ink); background: var(--ink); }
+.bleed img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.bleed figcaption { position: absolute; left: 0; bottom: 0; padding: 9px 14px; background: var(--ink); color: var(--paper); font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.photo { border: 1.5px solid var(--ink); background: var(--linen); overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo--sm { border-radius: 8px; aspect-ratio: 4 / 3; }
+.pair { display: grid; gap: 30px; align-items: center; }
+.pair h2 { margin: 12px 0 18px; }
+.pair .photo { max-width: 560px; width: 100%; justify-self: center; }
+.story { font-size: clamp(18px, 4.4vw, 20px); line-height: 1.55; } .story + .cite, .cite + p { margin-top: 20px; }
+.cite { padding-left: 16px; border-left: 5px solid var(--orange); font-size: 20px; font-style: italic; } .cite footer { margin-top: 8px; font-size: 12px; font-style: normal; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+
+/* favourites: white cards on a painted wall, each with a round stamp */
+.shead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
+.shead h2 { margin-top: 12px; }
+.favs, .reviews, .keep, .trio, .rows { list-style: none; margin: 0; padding: 0; }
+.favs { display: grid; gap: 16px; }
+.fav { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 22px 20px 20px; border: 1.5px solid var(--ink); border-radius: 20px; background: var(--white); }
+.fav__no { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--mute); }
+.fav h3 { font: 800 27px/1 var(--disp); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; padding-right: 74px; }
+.fav__what { color: var(--mute); font-size: 16px; line-height: 1.4; }
+.fav__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 14px; border-top: 1.5px dashed var(--ink); }
+.price { font-size: 19px; font-weight: 700; }
+.stamp { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 70px; height: 70px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--sun); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; rotate: 12deg; }
+.stamp--new { background: var(--orange); rotate: -10deg; }
+.stamp--flat { position: static; rotate: -6deg; background: var(--sun); }
+.tags { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: 3px; }
+.tag { padding: 3px 8px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; background: var(--orange); } .tag--pop { background: var(--sun); }
+
+.keep { display: grid; gap: 34px; }
+.keep li { display: grid; gap: 10px; align-content: start; }
+.keep .label { margin-top: 8px; color: var(--mute); }
+.keep h2 { font-size: clamp(30px, 6.6vw, 40px); } .keep p:last-child { color: var(--mute); }
+.quote__p { margin-top: 18px; max-width: 19em; font: 900 clamp(32px, 7.6vw, 66px)/0.98 var(--disp); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.03em; text-wrap: balance; }
+.quote__p--sm { font-size: clamp(30px, 6.6vw, 46px); margin-bottom: 16px; }
+.quote__in { display: grid; gap: 26px; align-items: center; }
+.doodle { width: min(250px, 60vw); aspect-ratio: 1; justify-self: center; background: var(--ink); -webkit-mask: url(img/skate.png) center / contain no-repeat; mask: url(img/skate.png) center / contain no-repeat; rotate: 6deg; }
+.rating { font-size: 12.5px; line-height: 1.7; letter-spacing: 0.04em; text-transform: uppercase; }
+.reviews { display: grid; gap: 16px; }
+.review { display: grid; gap: 16px; align-content: space-between; padding: 22px 20px; border: 1.5px solid var(--ink); border-radius: 20px; background: var(--white); }
+.review:nth-child(5n+2) { background: var(--sun); } .review:nth-child(5n+3) { background: var(--green); } .review:nth-child(5n+4) { background: var(--orange); } .review:nth-child(5n) { background: var(--paper); }
+.review p:first-child { font-size: 19px; line-height: 1.38; }
+.review__who { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; } .review__who b { text-decoration: underline; text-underline-offset: 3px; }
+.trio { display: grid; gap: 16px; }
+.tile { padding: 26px 22px; border: 1.5px solid var(--ink); border-radius: 20px; } .tile h2 { margin: 14px 0 12px; font-size: clamp(30px, 6.6vw, 40px); }
+.tile--orange { background: var(--orange); } .tile--blue { background: var(--blue); } .tile--sun { background: var(--sun); }
+.cta { border-top: 1.5px solid var(--ink); padding-block: clamp(46px, 8vw, 84px); }
+.cta__in { display: grid; gap: 6px; } .cta h2 { margin-bottom: 12px; font-size: clamp(36px, 8.4vw, 68px); } .cta p { max-width: 32em; font-size: 18px; }
+
+/* menu: rows with dotted leaders, like a printed card */
+.chips { position: sticky; top: var(--toph); z-index: 20; background: var(--paper); border-bottom: 1.5px solid var(--ink); }
+.chips__in { display: flex; gap: 8px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; } .chips__in::-webkit-scrollbar { display: none; }
+.chip { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+.chip:hover { background: var(--ink); color: var(--paper); }
+.menu { display: grid; gap: 56px; padding-block: 40px 60px; }
+.msec__head { display: grid; gap: 18px; align-items: end; margin-bottom: 4px; }
+.msec__head .label { color: var(--mute); } .msec__head h2 { margin: 10px 0 8px; font-size: clamp(40px, 9vw, 68px); }
+.msec__note { color: var(--mute); } .msec__head .photo { aspect-ratio: 16 / 9; }
+.msec h3 { display: flex; align-items: center; gap: 12px; margin: 34px 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.msec h3::after { content: ""; flex: 1; height: 1.5px; background: var(--ink); }
+.rows { display: grid; column-gap: 48px; }
+.row { padding: 16px 0 15px; border-bottom: 1.5px solid var(--hair); }
+.row__top { display: flex; align-items: baseline; gap: 10px; }
+.row__name { font: 800 21px/1.15 var(--disp); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.015em; }
+.row__lead { flex: 1; min-width: 18px; border-bottom: 2px dotted var(--ink); opacity: 0.4; translate: 0 -4px; }
+.row__price { font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+.row__what { margin-top: 4px; color: var(--mute); font-size: 16px; line-height: 1.4; max-width: 34em; }
+.row__warn { margin-top: 3px; font-size: 14.5px; font-style: italic; }
+.counter { padding: 18px 20px; border: 1.5px dashed var(--ink); border-radius: 20px; } .counter b { font-weight: 800; margin-right: 6px; }
+
+/* join the team */
+.join__photo { margin-top: 26px; max-width: 420px; }
+.formcard { padding: 26px 22px; border: 1.5px solid var(--ink); border-radius: 20px; background: var(--white); }
+.formcard form { display: grid; gap: 8px; } .formcard h2 { font-size: clamp(32px, 7vw, 44px); }
+.formcard__note { color: var(--mute); margin-bottom: 8px; }
+.formcard label, .formcard legend { margin-top: 10px; padding: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; } .formcard label span { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--mute); }
+.formcard input[type=text], .formcard input[type=tel], .formcard input[type=email] { width: 100%; min-height: 50px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); font: 400 16px var(--mono); }
+.formcard textarea { width: 100%; padding: 14px 20px; border: 1.5px solid var(--ink); border-radius: 20px; background: var(--paper); font: 400 16px/1.5 var(--mono); resize: vertical; }
+.formcard fieldset { margin: 0; padding: 0; border: 0; } .checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.formcard .check { margin: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px 0 14px; border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; white-space: nowrap; letter-spacing: 0.06em; }
+.formcard .check span { color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); } .check:has(input:checked) { background: var(--green); }
+.formcard .pill { margin-top: 16px; justify-self: start; }
+.formcard__small { margin-top: 6px; font-size: 12px; color: var(--mute); }
+.err { margin-top: 10px; padding: 12px 16px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--sun); font-weight: 700; }
+.done { display: grid; gap: 14px; justify-items: start; } .done[hidden], form[hidden] { display: none; }
+
+/* bottom */
+.foot { background: var(--ink); color: var(--paper); padding: 40px 0 112px; font-size: 16px; }
+.foot__big { font: 900 clamp(56px, 16.6vw, 232px)/0.82 var(--disp); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.05em; padding-bottom: 0.14em; border-bottom: 1.5px solid var(--paper); margin-bottom: 30px; white-space: nowrap; }
+.foot__big em { color: var(--orange); }
+.foot__in { display: grid; gap: 24px; } .foot h2 { margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sun); }
+.foot__logo { width: 116px; margin-bottom: 12px; } .foot p + p { margin-top: 4px; }
+.foot__small { margin-top: 30px; color: #b8aca2; font-size: 11.5px; line-height: 2; letter-spacing: 0.04em; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 10px; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1.5px solid var(--ink); }
+.bar .pill { flex: 1; min-width: 0; } .bar .pill:first-child { flex: 0 0 34%; }
+
+.js .rise { opacity: 0; translate: 0 18px; transition: opacity 0.5s ease, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.js .rise.is-in { opacity: 1; translate: 0 0; }
+
+@media (min-width: 600px) {
+  .favs, .reviews { grid-template-columns: 1fr 1fr; }
+  .data { grid-template-columns: repeat(3, 1fr); } .data > div { padding: 22px 22px 22px 0; } .data > div + div { padding-left: 22px; border-left: 1.5px solid var(--ink); }
+  .bleed img { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 820px) {
+  :root { --toph: 78px; }
+  .top__in { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; min-height: 76px; padding-top: 0; }
+  .top__nav { order: 0; justify-content: flex-start; gap: 22px; margin: 0; border: 0; } .top__nav a { min-height: 76px; font-size: 12px; }
+  .top__logo { order: 0; width: 96px; } .top__act { order: 0; justify-self: end; }
+  .hero__in { grid-template-columns: 1.15fr 0.85fr; gap: 40px; padding-block: 64px 74px; min-height: min(78vh, 760px); }
+  .phead__in { grid-template-columns: 1fr auto; padding-block: 56px 60px; } .phead .seal { display: block; width: 250px; } .phead .seal__ring text { font-size: 20px; }
+  .bleed img { aspect-ratio: 21 / 9; }
+  .pair { grid-template-columns: 0.9fr 1.1fr; gap: 60px; } .pair--flip { grid-template-columns: 1.1fr 0.9fr; } .pair--top { align-items: start; grid-template-columns: 1fr 1fr; }
+  .keep, .trio { grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .rows { grid-template-columns: 1fr 1fr; }
+  .msec__head { grid-template-columns: 1fr 340px; }
+  .cta__in { grid-template-columns: 1fr auto; align-items: center; gap: 30px; } .cta .actions { margin-top: 0; }
+  .rating { text-align: right; }
+  .quote__in { grid-template-columns: 1fr auto; gap: 50px; } .doodle { width: 290px; }
+  .foot__in { grid-template-columns: 1.2fr 1fr 1fr; }
+  .formcard { padding: 36px 34px; }
+}
+@media (min-width: 1040px) {
+  .top__tel { display: inline-flex; }
+  .favs { grid-template-columns: repeat(4, 1fr); }
+  .reviews { grid-template-columns: repeat(6, 1fr); } .review { grid-column: span 2; } .review:nth-child(4) { grid-column: 2 / span 2; }
+  .bar { display: none; } .foot { padding-bottom: 40px; }
+}
+@media (max-width: 819px) { .pair--flip .photo { order: 2; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .seal__ring, .ticker__run { animation: none; }
+  .pill { transition: none; }
+  .js .rise { opacity: 1; translate: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="vh" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap top__in">
+  <nav class="top__nav" aria-label="Pages"><a href="menu.html">Menu</a><a href="art-events.html" aria-current="page">Art &amp; Events</a><a href="visit.html">Visit</a><a href="join.html">Join the team</a></nav>
+  <a class="top__logo" href="index.html" aria-label="Cia Cafe, home"><img src="img/logo.png" alt="Cia Cafe" width="300" height="183" fetchpriority="high" decoding="async"></a>
+  <div class="top__act"><a class="top__tel" href="tel:+12077474414" aria-label="Call Cia Cafe, 207-747-4414"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>207-747-4414</span></a><a class="pill pill--ink" href="order/">Order online</a></div>
+</div></header>
+<main id="main">
+<section class="phead band band--green"><div class="wrap phead__in"><div><p class="label"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Local art · Community</p><h1>Art &amp; <em>events.</em></h1><p class="lead">We wanted to provide a cafe that serves local art, real food and fun.</p></div><div class="seal" aria-hidden="true"><svg class="seal__ring" viewBox="0 0 400 400"><defs><path id="ring" d="M200,200 m-172,0 a172,172 0 1,1 344,0 a172,172 0 1,1 -344,0"/></defs><text><textPath href="#ring" textLength="1070" lengthAdjust="spacing">CIA · SAID SEE-YA · KNIGHTVILLE · SOPO · MAINE · COFFEE · SANDWICHES · ART · </textPath></text></svg><div class="seal__disc"><div class="seal__art seal__art--none"></div></div></div></div></section>
+<div class="ticker" aria-hidden="true"><span class="ticker__run">Knightville, SoPo <b>●</b> The best of Maine <b>●</b> Coffee <b>●</b> Sandwiches <b>●</b> Art <b>●</b> Breakfast served all day <b>●</b> Keeping it local <b>●</b> Keeping it tasty <b>●</b> Keeping it real <b>●</b> Where the fun never ends <b>●</b> Knightville, SoPo <b>●</b> The best of Maine <b>●</b> Coffee <b>●</b> Sandwiches <b>●</b> Art <b>●</b> Breakfast served all day <b>●</b> Keeping it local <b>●</b> Keeping it tasty <b>●</b> Keeping it real <b>●</b> Where the fun never ends <b>●</b> </span></div>
+<section class="sec"><div class="wrap pair pair--flip">
+  <div class="rise"><p class="label"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Local art</p><h2>Art you can <em>take home.</em></h2>
+    <p class="story">Have a seat or roam around and take in the local art.</p>
+    <blockquote class="cite"><p>&ldquo;Love the local art you can purchase as well!&rdquo;</p><footer>Isabel &middot; Google review</footer></blockquote>
+    <p>From our Facebook page: &ldquo;Cia in Sopo makes local art accessible.&rdquo;</p></div>
+  <figure class="photo rise"><img src="img/canvas-bags.webp" alt="Canvas bags with rope handles on a shelf at Cia Cafe" width="960" height="458" loading="lazy" decoding="async"></figure>
+</div></section>
+<section class="sec sec--line"><div class="wrap">
+  <ul class="trio">
+    <li class="tile tile--orange rise" style="--i:0"><p class="label">01</p><h2>Local <em>makers</em></h2><p>We&rsquo;re a community cafe promoting local bakers, makers, and artists.</p></li>
+    <li class="tile tile--blue rise" style="--i:1"><p class="label">02</p><h2>Even <em>weddings</em></h2><p>People have met here, people have fallen in love here and we even had weddings here.</p></li>
+    <li class="tile tile--sun rise" style="--i:2"><p class="label">03</p><h2>Knightville <em>Holiday Stroll</em></h2><p>Cia is a Knightville Holiday Stroll partner.</p></li>
+  </ul>
+</div></section>
+<section class="sec"><div class="wrap pair">
+  <figure class="photo rise"><img src="img/skates.webp" alt="Roller skates marked Knightville on the cafe floor" width="600" height="338" loading="lazy" decoding="async"></figure>
+  <div class="rise"><p class="label"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> In our words</p><p class="quote__p quote__p--sm">&ldquo;If it&rsquo;s not fun, then why do it? We are humans being human.&rdquo;</p><p>Stories have been told here.</p></div>
+</div></section>
+<section class="band band--orange cta"><div class="wrap cta__in rise"><div><h2>Want to know <em>more?</em></h2><p>Call us or stop by.</p></div><p class="actions"><a class="pill pill--big" href="tel:+12077474414"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call 207-747-4414</span></a><a class="pill pill--big" href="visit.html">Find us</a></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p class="foot__big" aria-hidden="true">See-ya <em>soon.</em></p>
+  <div class="foot__in">
+    <div><img class="foot__logo" src="img/logo.png" alt="Cia Cafe" width="300" height="183" loading="lazy" decoding="async"><p>coffee &middot; sandwiches &middot; art</p><p>A community cafe promoting local bakers, makers, and artists.</p></div>
+    <div><h2>Hours</h2><p>Monday to Saturday, 7 AM to 2 PM</p><p>Sunday, 8 AM to 1 PM, breakfast only</p><p>Dine-in &middot; Takeout &middot; Delivery</p></div>
+    <div><h2>Find us</h2><p>72 Ocean St, Suite 103<br>South Portland, ME 04106</p><p>In Mill Cove Landing, Knightville</p><p><a href="tel:+12077474414">207-747-4414</a></p><p><a href="https://www.facebook.com/ciacafemaine">Facebook</a> &middot; <a href="https://www.instagram.com/ciacafemaine">Instagram</a></p></div>
+  </div>
+  <p class="foot__small"><a href="index.html">Home</a> &middot; <a href="menu.html">Menu</a> &middot; <a href="art-events.html">Art &amp; Events</a> &middot; <a href="visit.html">Visit</a> &middot; <a href="join.html">Join the team</a> &middot; <a href="order/">Order online</a><br>Preview made for Cia Cafe by Arvrik. Not published.</p>
+</div></footer>
+<nav class="bar" aria-label="Call or order"><a class="pill" href="tel:+12077474414" aria-label="Call Cia Cafe, 207-747-4414"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a><a class="pill pill--ink" href="order/">Order online</a></nav>
+<script>(function(){var d=document,r=d.documentElement;r.classList.add('js');
+function now(){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{day:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),min:(+p.hour)*60+(+p.minute)}}
+var H={0:[480,780],1:[420,840],2:[420,840],3:[420,840],4:[420,840],5:[420,840],6:[420,840]},n=now(),open=n.min>=H[n.day][0]&&n.min<H[n.day][1],next=n.min<H[n.day][0]?n.day:(n.day+1)%7;
+function t(m){var h=Math.floor(m/60);return((h+11)%12+1)+(m%60?':'+('0'+m%60).slice(-2):'')+' '+(h<12?'AM':'PM')}
+[].forEach.call(d.querySelectorAll('[data-open]'),function(e){e.textContent=open?'Open now · until '+t(H[n.day][1]):'Closed now · opens '+t(H[next][0])+(next===n.day?'':' tomorrow');e.parentNode.classList.add(open?'is-open':'is-closed')});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});[].forEach.call(d.querySelectorAll('.rise'),function(e){io.observe(e)})}else[].forEach.call(d.querySelectorAll('.rise'),function(e){e.classList.add('is-in')});
+var f=d.getElementById('joinForm');if(f)f.addEventListener('submit',function(e){e.preventDefault();var err=d.getElementById('joinErr'),nm=f.elements.name.value.trim(),ph=f.elements.phone.value.replace(/\D/g,'');
+if(!nm||ph.length<10){err.textContent=!nm?'Please add your name.':'Please add a phone number with area code.';err.hidden=false;(!nm?f.elements.name:f.elements.phone).focus();return}
+err.hidden=true;var ok=d.getElementById('joinDone');ok.querySelector('b').textContent='Thanks, '+nm.split(' ')[0]+'.';f.hidden=true;ok.hidden=false;ok.focus()});
+})();</script>
+</body>
+</html>
